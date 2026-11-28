@@ -20,6 +20,7 @@ const buttonClass =
 const socialClass =
   "flex w-full items-center justify-center gap-3 rounded-full border border-line bg-surface-raised px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-action";
 const linkClass = "text-action hover:underline";
+const checkboxClass = "mt-0.5 h-4 w-4 cursor-pointer accent-action disabled:cursor-not-allowed";
 
 // Reasons the backend sends back after a Google or Patreon sign-in did not finish (/login?error=...)
 const PROVIDER_ERRORS = {
@@ -180,7 +181,7 @@ export function SignUpPanel({ next, modal = false, onSwitch }) {
   const { busy, error, submit } = useSubmit(async (form) => {
     const email = form.get("email");
     const res = await authRequest("/register", {
-      body: { name: form.get("name"), email, password: form.get("password") },
+      body: { name: form.get("name"), email, password: form.get("password"), marketingOptIn: form.get("marketingOptIn") === "on" },
     });
     if (res.ok) setSentTo(email);
     return res;
@@ -220,6 +221,10 @@ export function SignUpPanel({ next, modal = false, onSwitch }) {
         <Field label="Name (optional)" id="name" type="text" autoComplete="name" maxLength={100} />
         <Field label="Email" id="email" type="email" autoComplete="email" required placeholder="you@example.com" />
         <Field label="Password" id="password" type="password" autoComplete="new-password" required minLength={8} placeholder="At least 8 characters" />
+        <div className="flex items-start gap-2.5 text-xs text-fg-secondary">
+          <input id="marketingOptIn" name="marketingOptIn" type="checkbox" className={checkboxClass} />
+          <label htmlFor="marketingOptIn" className="cursor-pointer">Send me new models, news and offers by email. You can unsubscribe anytime.</label>
+        </div>
         {error && <Message>{error}</Message>}
         <button type="submit" disabled={busy} className={buttonClass}>
           {busy ? "Creating account..." : "Create account"}
@@ -662,6 +667,8 @@ function MembershipCard({ user }) {
 function ProfileCard({ user, setUser }) {
   const [saved, setSaved] = useState(false);
   const [resent, setResent] = useState("");
+  const [mailBusy, setMailBusy] = useState(false);
+  const [mailError, setMailError] = useState("");
   const { busy, error, submit } = useSubmit(async (form) => {
     setSaved(false);
     const res = await authRequest("/profile", { body: { name: form.get("name") } });
@@ -675,6 +682,16 @@ function ProfileCard({ user, setUser }) {
   const resend = async () => {
     const res = await authRequest("/resend-verification", { body: { email: user.email } });
     setResent(res.ok ? "We sent another link." : res.message);
+  };
+
+  // The box follows user.marketingOptIn, so a failed save leaves it unchanged
+  const setMarketing = async (optIn) => {
+    setMailBusy(true);
+    setMailError("");
+    const res = await authRequest("/marketing", { body: { optIn } });
+    if (res.ok) setUser(res.data.user);
+    else setMailError(res.message || "Something went wrong. Please try again.");
+    setMailBusy(false);
   };
 
   return (
@@ -707,6 +724,22 @@ function ProfileCard({ user, setUser }) {
           )}
         </div>
         {resent && <p className="mt-2 text-xs text-fg-secondary">{resent}</p>}
+      </Row>
+      <Row label="Emails" hint="News, new models and offers.">
+        <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+          <input
+            type="checkbox"
+            className={checkboxClass}
+            checked={!!user.marketingOptIn}
+            disabled={mailBusy}
+            onChange={(e) => setMarketing(e.target.checked)}
+          />
+          Send me news, new models and offers by email
+        </label>
+        {user.marketingOptIn && !user.emailVerified && (
+          <p className="mt-2 text-xs text-fg-secondary">We&apos;ll start once your email is confirmed.</p>
+        )}
+        {mailError && <div className="mt-3"><Message>{mailError}</Message></div>}
       </Row>
     </div>
   );
