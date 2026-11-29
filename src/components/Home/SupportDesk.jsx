@@ -128,7 +128,7 @@ export default function SupportDesk() {
         {/* Subtle Specular Sheen & Corner Depth Accents */}
         <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-action/[0.06] rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-extension/[0.03] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-pro/[0.03] rounded-full blur-3xl pointer-events-none" />
 
         {/* Interactive emerald lighting layer */}
         <div

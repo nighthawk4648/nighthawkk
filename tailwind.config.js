@@ -38,7 +38,7 @@ module.exports = {
           tintLine: '#2E5C40',
           tintFg: '#95E4B4',
         },
-        extension: {
+        pro: {
           DEFAULT: '#E8C96A',
           hover: '#EBCF7A',
           pressed: '#E2C05B',

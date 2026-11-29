@@ -767,7 +767,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   ASSET #{assetDetails?.id || "SKP"}
                 </span>
                 {assetDetails?.access_type === "paid" ? (
-                  <span className="glass-panel px-3 py-1 rounded-full text-xs font-semibold text-extension border border-extension-tintLine bg-extension-tintBg/80 font-mono">
+                  <span className="glass-panel px-3 py-1 rounded-full text-xs font-semibold text-pro border border-pro-tintLine bg-pro-tintBg/80 font-mono">
                     PRO
                   </span>
                 ) : (
@@ -845,7 +845,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       type="button"
                       onClick={handleDownload}
                       disabled={isDownloading}
-                      className="w-full bg-gradient-to-r from-extension to-action hover:brightness-110 active:scale-[0.99] text-canvas font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-extension/10 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
+                      className="w-full bg-gradient-to-r from-pro to-action hover:brightness-110 active:scale-[0.99] text-canvas font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-pro/10 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
                     >
                       <FiDownload className="w-4 h-4" />
                       <span>{isDownloading ? "Downloading..." : "Download PRO .SKP Model"}</span>
@@ -989,7 +989,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 
             <div className="relative z-10 space-y-4">
               {!freeLimit && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-extension-tintLine bg-extension-tintBg px-3 py-1 font-mono text-xs text-extension">
+              <div className="inline-flex items-center gap-2 rounded-full border border-pro-tintLine bg-pro-tintBg px-3 py-1 font-mono text-xs text-pro">
                 <span>PRO Asset</span>
               </div>
               )}
@@ -1428,7 +1428,7 @@ function RelatedAssetCard({
           {/* Top-Left Pricing Badge */}
           <div className="absolute top-2 left-2 z-10 pointer-events-none">
             {asset?.access_type === "paid" ? (
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-extension-tintBg text-extension border border-extension-tintLine shadow-sm">
+              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-pro-tintBg text-pro border border-pro-tintLine shadow-sm">
                 PRO
               </span>
             ) : (

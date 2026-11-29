@@ -75,7 +75,7 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
                 <span
                   className={`absolute top-2 left-2 px-1.5 py-0.5 rounded-full text-[9px] font-semibold font-mono border backdrop-blur-sm ${
                     isPaid
-                      ? "text-extension-tintFg border-extension-tintLine bg-extension-tintBg/90"
+                      ? "text-pro-tintFg border-pro-tintLine bg-pro-tintBg/90"
                       : "text-action border-action-tintLine bg-action-tintBg/90"
                   }`}
                 >

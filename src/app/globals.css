@@ -49,7 +49,7 @@
   --text-secondary: var(--primitive-ink-300);
   --text-muted: var(--primitive-ink-500);
   --text-brand: var(--primitive-green-400);
-  --text-extension: var(--primitive-honey-400);
+  --text-pro: var(--primitive-honey-400);
 
   --border-subtle: var(--primitive-ink-700);
   --border-strong: var(--primitive-ink-600);
@@ -94,7 +94,7 @@
   --shadow-elevation-low: 0 4px 12px rgba(0, 0, 0, 0.25);
   --shadow-elevation-high: 0 24px 80px rgba(0, 0, 0, 0.38);
   --shadow-button-primary: 0 0 30px -5px rgba(79, 219, 134, 0.25);
-  --shadow-button-extension: 0 0 30px -5px rgba(232, 201, 106, 0.20);
+  --shadow-button-pro: 0 0 30px -5px rgba(232, 201, 106, 0.20);
   --glow-hero: radial-gradient(circle, rgba(79, 219, 134, 0.16) 0%, rgba(10, 16, 12, 0) 70%);
   --glow-interactive-card: radial-gradient(circle, rgba(79, 219, 134, 0.24) 0%, rgba(79, 219, 134, 0.08) 45%, transparent 70%);
 
