@@ -4,12 +4,14 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import AuthModal from '@/components/Auth/AuthModal';
 import AdBlockWall from '@/components/Shared/GoogleAdsense/AdBlockWall';
 import CookieNotice from '@/components/Shared/CookieNotice';
+import MarketingPrompt from '@/components/Shared/MarketingPrompt';
 
 export default function Providers({ children }) {
   return (
     <AuthProvider>
       {children}
       <CookieNotice />
+      <MarketingPrompt />
       <AdBlockWall />
       <AuthModal />
     </AuthProvider>
