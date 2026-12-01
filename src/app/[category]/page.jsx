@@ -4,6 +4,7 @@ import SubCategory from "@/components/SubCategory/SubCategory/SubCategory";
 import { notFound, redirect } from "next/navigation";
 import getData from "@/utils/getData";
 import { buildAssetPath } from "@/utils/buildAssetPath";
+import { loadTextures, isTextureCategory, catalogTextures, withTextureCounts } from "@/utils/polyhaven";
 import { validateCategory, notFoundMeta } from "@/utils/validateSlug";
 import {
   JsonLd,
@@ -73,7 +74,16 @@ const Page = async ({ params, searchParams }) => {
   );
 
   // 3. Filter & Sort on server
-  const filteredAssets = filterAndSortAssets(rawAssets, activeFilters);
+  // Textures category: Poly Haven items follow the own assets, filtered and sorted the same way
+  const subCategories = categoryData.data.sub_categories || [];
+  const textureList = await loadTextures(); // also for the menu counts; never throws
+  const textureItems = isTextureCategory(categoryData.data)
+    ? catalogTextures(categoryData.data, subCategories, textureList)
+    : [];
+  const filteredAssets = [
+    ...filterAndSortAssets(rawAssets, activeFilters),
+    ...filterAndSortAssets(textureItems, activeFilters),
+  ];
   const totalCount = filteredAssets.length;
   const totalPages = totalCount === 0 ? 0 : Math.ceil(totalCount / ITEMS_PER_PAGE);
 
@@ -111,7 +121,7 @@ const Page = async ({ params, searchParams }) => {
     pathname: `/${category}`,
     items: paginatedAssets.map((asset) => ({
       name: asset.name,
-      url: buildAssetPath(asset),
+      url: asset.href || buildAssetPath(asset),
     })),
   });
 
@@ -121,7 +131,7 @@ const Page = async ({ params, searchParams }) => {
       <JsonLd data={breadcrumbsSchema} />
       <SubCategory
         subCategoriesByCategoryId={{ data: catalogCategory }}
-        navCategories={navData?.data || []}
+        navCategories={withTextureCounts(navData?.data || [], textureList)}
         serverAssets={paginatedAssets}
         currentPage={currentPage}
         totalPages={totalPages}

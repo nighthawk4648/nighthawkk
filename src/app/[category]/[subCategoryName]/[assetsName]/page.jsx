@@ -1,11 +1,22 @@
 export const revalidate = 300;
 
+import { cache } from "react";
 import SubCategoryDetails from "@/components/SubCategory/SubCategoryDetails/SubCategoryDetails";
 import { notFound, redirect, permanentRedirect } from "next/navigation";
 import getData from "@/utils/getData";
 import { buildPageMetadata, cleanText } from "@/utils/seo";
-import { validateAsset, notFoundMeta } from "@/utils/validateSlug";
+import { validateAsset, notFoundMeta, safeDecode } from "@/utils/validateSlug";
 import buildAssetPath from "@/utils/buildAssetPath";
+import {
+  INDEXED_SLUGS,
+  describeTexture,
+  findTexture,
+  findTexturesSub,
+  loadTextures,
+  texturePath,
+  textureThumbnail,
+} from "@/utils/polyhaven";
+import TexturePage from "@/components/FreeTextures/TexturePage";
 import {
   JsonLd,
   generateAssetSchema,
@@ -26,9 +37,50 @@ function executeRedirect(targetUrl, searchParamsObj = {}) {
   }
 }
 
+// Poly Haven textures live under the Textures category. Own assets end in -<id>, so this never matches one
+const TEXTURE_SEGMENT = /^[a-z0-9-]+-texture$/i;
+const isTextureSegment = (segment) => TEXTURE_SEGMENT.test(safeDecode(segment) ?? "");
+
+// One lookup per request, shared by generateMetadata and Page. null = no such texture (404)
+const resolveTexture = cache(async (category, subCategoryName, assetsName) => {
+  const list = await loadTextures();
+  // An outage must be a 500, never a 404 that deindexes the page
+  if (!list) throw new Error("Poly Haven textures are unavailable");
+  const slug = safeDecode(assetsName).toLowerCase().slice(0, -"-texture".length);
+  const texture = findTexture(list, slug);
+  if (!texture) return null;
+  const nav = await getData("categories/nav");
+  const found = findTexturesSub(nav?.data, texture.sub);
+  if (!found) return null;
+
+  const canonicalPath = texturePath(found.category, found.sub, texture);
+  const requested = [category, subCategoryName, assetsName].map(safeDecode).join("/");
+  return {
+    texture,
+    list,
+    ...found,
+    canonicalPath,
+    redirectUrl: requested === canonicalPath.slice(1) ? null : canonicalPath,
+  };
+});
+
 export async function generateMetadata({ params, searchParams }) {
   const { assetsName, category, subCategoryName } = await params;
   const resolvedSearchParams = searchParams ? await searchParams : {};
+
+  if (isTextureSegment(assetsName)) {
+    const view = await resolveTexture(category, subCategoryName, assetsName);
+    if (!view) return notFoundMeta;
+    if (view.redirectUrl) executeRedirect(view.redirectUrl, resolvedSearchParams);
+    return buildPageMetadata({
+      title: `${view.texture.name} – Free PBR Texture for SketchUp`,
+      description: describeTexture(view.texture),
+      pathname: view.canonicalPath,
+      image: textureThumbnail(view.texture, 1024),
+      imageAlt: view.texture.name,
+      noIndex: !INDEXED_SLUGS.has(view.texture.slug),
+    });
+  }
 
   const assetData = await validateAsset(category, subCategoryName, assetsName);
   if (!assetData) return notFoundMeta;
@@ -75,6 +127,13 @@ export async function generateMetadata({ params, searchParams }) {
 const Page = async ({ params, searchParams }) => {
   const { assetsName, category, subCategoryName } = await params;
   const resolvedSearchParams = searchParams ? await searchParams : {};
+
+  if (isTextureSegment(assetsName)) {
+    const view = await resolveTexture(category, subCategoryName, assetsName);
+    if (!view) notFound();
+    if (view.redirectUrl) executeRedirect(view.redirectUrl, resolvedSearchParams);
+    return <TexturePage texture={view.texture} category={view.category} sub={view.sub} list={view.list} />;
+  }
 
   const assetData = await validateAsset(category, subCategoryName, assetsName);
   if (!assetData) notFound();

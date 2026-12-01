@@ -897,14 +897,17 @@ export default function CatalogLayout({
             {displayAssets.length > 0 ? (
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
                 {displayAssets.map((asset, index) => {
-                  const formattedSize = formatAssetSize(asset);
+                  // Poly Haven textures carry their own size text, address and CDN thumbnail
+                  const formattedSize = asset.source ? asset.size : formatAssetSize(asset);
 
-                  const href = buildAssetPath(asset, {
-                    categorySlug: currentCategory?.slug,
-                    categoryName: currentCategory?.name,
-                    subCategorySlug: currentSubCategory?.slug,
-                    subCategoryName: currentSubCategory?.name,
-                  });
+                  const href =
+                    asset.href ||
+                    buildAssetPath(asset, {
+                      categorySlug: currentCategory?.slug,
+                      categoryName: currentCategory?.name,
+                      subCategorySlug: currentSubCategory?.slug,
+                      subCategoryName: currentSubCategory?.name,
+                    });
 
                   return (
                     <React.Fragment key={asset.id}>
@@ -912,9 +915,21 @@ export default function CatalogLayout({
                         {/* Top 4:3 Image Stage */}
                         <Link
                           href={href}
+                          prefetch={asset.source ? false : undefined}
                           className="aspect-[4/3] w-full bg-canvas/40 overflow-hidden relative flex items-center justify-center p-2.5"
                         >
-                          {asset.cover ? (
+                          {asset.thumbnail ? (
+                            // Plain img: loads straight from the Poly Haven CDN and keeps our image optimizer out of it
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={asset.thumbnail}
+                              width={384}
+                              height={384}
+                              alt={asset.name}
+                              loading={index === 0 ? "eager" : "lazy"}
+                              className="absolute inset-0 w-full h-full object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
+                            />
+                          ) : asset.cover ? (
                             <Image
                               src={getOriginalImageUrl(asset.cover)}
                               alt={asset.cover_alt?.trim() || asset.name}
@@ -943,11 +958,23 @@ export default function CatalogLayout({
                               </span>
                             )}
                           </div>
+
+                          {asset.source && (
+                            <div className="absolute top-2 right-2 z-10 pointer-events-none">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-surface/70 text-fg-secondary border border-white/15 shadow-sm">
+                                {asset.source}
+                              </span>
+                            </div>
+                          )}
                         </Link>
 
                         {/* Bottom Metadata Block (p-2.5) */}
                         <div className="p-2.5 flex flex-col justify-between flex-1 bg-surface/10">
-                          <Link href={href} className="block group">
+                          <Link
+                            href={href}
+                            prefetch={asset.source ? false : undefined}
+                            className="block group"
+                          >
                             <h3
                               className="text-xs font-medium text-fg truncate group-hover:text-action transition-colors font-sans"
                               title={asset.name}

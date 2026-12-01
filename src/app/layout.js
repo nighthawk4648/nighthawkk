@@ -10,6 +10,7 @@ import { AUTH_NOTE_SCRIPT } from "@/utils/authNote";
 import localFont from "next/font/local";
 import { cleanText } from "@/utils/seo";
 import { JsonLd, generateWebsiteAndOrgSchema } from "@/utils/schema";
+import { loadTextures, withTextureCounts } from "@/utils/polyhaven";
 
 const geistSans = localFont({
   src: "../../public/fonts/geist-latin.woff2",
@@ -67,14 +68,17 @@ export default async function RootLayout({ children }) {
   const footerPagesPromise = getData("pages");
   const socialsPromise = getData("social");
   const settingsPromise = getOptional("general/application-settings");
+  // Never throws or waits long: only adds the Poly Haven textures to the menu counts
+  const texturesPromise = loadTextures();
 
   // Parallel fetch data required by Navbar and Footer
-  const [categories, featuredAsset, footerPages, socials, settings] = await Promise.all([
+  const [categories, featuredAsset, footerPages, socials, settings, textures] = await Promise.all([
     categoriesPromise,
     featuredAssetPromise,
     footerPagesPromise,
     socialsPromise,
     settingsPromise,
+    texturesPromise,
   ]);
 
   // The Navbar is a client component: send only the fields its featured card reads
@@ -131,7 +135,7 @@ export default async function RootLayout({ children }) {
         <JsonLd data={generateWebsiteAndOrgSchema(socialUrls, { description })} />
         <Providers>
           <Navbar
-            categories={categories?.data || []}
+            categories={withTextureCounts(categories?.data || [], textures)}
             featuredAsset={featuredCard || null}
           />
 

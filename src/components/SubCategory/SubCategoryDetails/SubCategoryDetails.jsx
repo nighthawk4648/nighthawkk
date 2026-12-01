@@ -35,18 +35,9 @@ import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import LinkedAssetsSection from "@/components/Shared/LinkedAssets/LinkedAssetsSection";
 import InFeedAd from "@/components/Shared/GoogleAdsense/InFeedAd";
 import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
-import { formatAssetSize } from "@/utils/formatAssetSize";
+import { formatAssetSize, formatLabel } from "@/utils/formatAssetSize";
 import { EXTENSION_VERSION } from "@/utils/constants";
-import { canDownloadFree, countFreeDownload } from "@/utils/freeDownloads";
-
-// Reading window.localStorage can itself throw in some browsers
-const getStore = () => {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-};
+import { canDownloadFree, countFreeDownload, getStore } from "@/utils/freeDownloads";
 
 const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
   const [mounted, setMounted] = useState(false);
@@ -812,7 +803,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     <FiBox className="w-3.5 h-3.5 text-action" />
                     <span>Format</span>
                   </div>
-                  <span className="font-bold text-fg">.SKP Native / Universal</span>
+                  <span className="font-bold text-fg">{formatLabel(categoryName)}</span>
                 </div>
               </div>
 

@@ -1,3 +1,5 @@
+import { unitFor } from "./llms.js";
+
 /**
  * Formats the file size of a 3D asset dynamically.
  * Prioritizes actual byte size from the uploaded file when available,
@@ -57,6 +59,10 @@ export function formatAssetSize(asset) {
 
   return "Native .SKP";
 }
+
+// File format shown on the download card, by category name
+export const formatLabel = (categoryName) =>
+  ({ textures: ".ZIP / Universal", plugins: ".RBZ" })[unitFor(categoryName)] ?? ".SKP Native / Universal";
 
 export default formatAssetSize;
 

@@ -310,6 +310,26 @@ export function generateCollectionSchema({ name, description, pathname = "/", it
 }
 
 /**
+ * Generates Schema.org CreativeWork for a free CC0 texture.
+ * Not a Product and no offers, brand or publisher: we neither own nor sell it.
+ */
+export function generateTextureSchema({ name, description, pathname, image, authors = [] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: cleanText(name, 150),
+    description: cleanText(description, 250),
+    url: absoluteUrl(pathname),
+    ...(image && { image }),
+    license: "https://creativecommons.org/publicdomain/zero/1.0/",
+    isAccessibleForFree: true,
+    ...(authors.length > 0 && { creator: authors.map((author) => ({ "@type": "Person", name: author })) }),
+    sourceOrganization: { "@type": "Organization", name: "Poly Haven", url: "https://polyhaven.com" },
+    isPartOf: WEBSITE_REF,
+  };
+}
+
+/**
  * Generates one Schema.org Product per membership plan, with a monthly and a yearly offer
  */
 export function generatePlanSchemas(plans = []) {

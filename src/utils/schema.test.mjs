@@ -9,6 +9,7 @@ import {
   generateWebPageSchema,
   generateCollectionSchema,
   generatePlanSchemas,
+  generateTextureSchema,
   priceValidUntil,
   ORG_REF,
   WEBSITE_REF,
@@ -200,6 +201,40 @@ test("generateCollectionSchema lists items as an ItemList with positions and abs
 test("generateCollectionSchema has no mainEntity without items", () => {
   const collection = generateCollectionSchema({ name: "Empty", description: "x", pathname: "/e", items: [] });
   assert.equal(collection.mainEntity, undefined);
+});
+
+test("generateTextureSchema is a CC0 CreativeWork credited to Poly Haven, not a Product", () => {
+  const texture = generateTextureSchema({
+    name: "Oak <b>Veneer</b> 01",
+    description: "A free texture.",
+    pathname: "/textures/wood/oak-veneer-01-texture",
+    image: "https://cdn.polyhaven.com/a.png?width=1024",
+    authors: ["Rob Tuytel", "Dimitrios Savva"],
+  });
+
+  assert.equal(texture["@type"], "CreativeWork");
+  assert.equal(texture.name, "Oak Veneer 01");
+  assert.equal(texture.url, "https://www.sketchshaper.com/textures/wood/oak-veneer-01-texture");
+  assert.equal(texture.image, "https://cdn.polyhaven.com/a.png?width=1024");
+  assert.equal(texture.license, "https://creativecommons.org/publicdomain/zero/1.0/");
+  assert.equal(texture.isAccessibleForFree, true);
+  assert.deepEqual(texture.creator, [
+    { "@type": "Person", name: "Rob Tuytel" },
+    { "@type": "Person", name: "Dimitrios Savva" },
+  ]);
+  assert.deepEqual(texture.sourceOrganization, {
+    "@type": "Organization",
+    name: "Poly Haven",
+    url: "https://polyhaven.com",
+  });
+  assert.deepEqual(texture.isPartOf, WEBSITE_REF);
+  for (const key of ["offers", "brand", "publisher"]) assert.equal(key in texture, false);
+});
+
+test("generateTextureSchema leaves out image and creator when there are none", () => {
+  const texture = generateTextureSchema({ name: "Plain", description: "x", pathname: "/textures/wood/plain-texture" });
+  assert.equal("image" in texture, false);
+  assert.equal("creator" in texture, false);
 });
 
 test("generatePlanSchemas builds a Product per plan with monthly and yearly offers", () => {

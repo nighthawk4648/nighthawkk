@@ -2,6 +2,7 @@ import getData from "@/utils/getData";
 import { buildAssetPath } from "@/utils/buildAssetPath";
 import { categoryPath, subCategoryPath, blogPath } from "@/utils/paths";
 import { cleanText } from "@/utils/seo";
+import { INDEXED, findTexturesSub, texturePath } from "@/utils/polyhaven";
 
 // Revalidate sitemap dynamically every 24 hours
 export const revalidate = 86400;
@@ -135,6 +136,16 @@ export default async function sitemap() {
     },
   ];
 
+  // From the fixed list, no Poly Haven call: an outage must not break the sitemap. Skips a sub-category the site lacks
+  const textureRoutes = Object.entries(INDEXED).flatMap(([key, slugs]) => {
+    const found = findTexturesSub(categories, key);
+    return (found ? slugs : []).map((slug) => ({
+      url: `${baseUrl}${texturePath(found.category, found.sub, { slug })}`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
+  });
+
   // Lookup maps for fast and accurate hierarchy traversal
   const categoryMap = new Map();
   for (const cat of categories) {
@@ -262,7 +273,7 @@ export default async function sitemap() {
 
   // Deduplicate all entries by URL
   const seenUrls = new Set();
-  const allRoutes = [...staticRoutes, ...dynamicRoutes].filter((entry) => {
+  const allRoutes = [...staticRoutes, ...textureRoutes, ...dynamicRoutes].filter((entry) => {
     if (seenUrls.has(entry.url)) return false;
     seenUrls.add(entry.url);
     return true;
