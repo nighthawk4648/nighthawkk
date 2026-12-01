@@ -173,7 +173,7 @@ export function generateAssetSchema(asset, { category, subCategory, pathname }) 
     "@type": ["Product", "3DModel"],
     name: title,
     description,
-    image: images.length > 0 ? images : [`${SITE_URL}/assets/seo/social-card.png`],
+    image: images.length > 0 ? images : [`${SITE_URL}/assets/seo/social-card-v2.jpg`],
     category: `${catName} > ${subName}`,
     brand: {
       "@type": "Brand",

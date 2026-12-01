@@ -1,5 +1,5 @@
 const SITE_URL = "https://www.sketchshaper.com";
-const DEFAULT_IMAGE = "/assets/seo/social-card.png";
+const DEFAULT_IMAGE = "/assets/seo/social-card-v2.jpg";
 const DEFAULT_DESCRIPTION =
   "Free and pro 3D models, textures, and plugins for SketchUp.";
 

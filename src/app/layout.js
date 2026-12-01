@@ -35,7 +35,7 @@ export async function generateMetadata() {
   const description =
     cleanText(applicationSettings?.data?.site_description, 160) ||
     "Free and pro 3D models, textures, and plugins for SketchUp.";
-  const defaultImage = "/assets/seo/social-card.png";
+  const defaultImage = "/assets/seo/social-card-v2.jpg";
 
   return {
     metadataBase: new URL("https://www.sketchshaper.com"),
