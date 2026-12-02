@@ -2,5 +2,5 @@
 export const EXTENSION_DOWNLOAD_BASELINE = 39350;
 
 // The extension offered for download; the file lives in public/assets/rbz/
-export const EXTENSION_VERSION = "1.8.0";
+export const EXTENSION_VERSION = "1.8.5";
 export const EXTENSION_FILE = `sketchshaper-${EXTENSION_VERSION}.rbz`;
