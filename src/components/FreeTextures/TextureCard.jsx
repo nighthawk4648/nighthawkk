@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { textureSizeText, textureThumbnail } from "@/utils/polyhaven";
 
@@ -13,9 +14,11 @@ export default function TextureCard({ texture, href }) {
     >
       <div className="aspect-square bg-canvas/60">
         {image && (
-          // Plain img: loads straight from the Poly Haven CDN. The name below is the text, so alt is empty
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} width={384} height={384} alt="" loading="lazy" className="w-full h-full object-cover" />
+          <ViewTransition name={`asset-img-ph-${texture.id}`} share="morph" default="none">
+            {/* Plain img: loads straight from the Poly Haven CDN. The name below is the text, so alt is empty */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={image} width={384} height={384} alt="" loading="lazy" className="w-full h-full object-cover" />
+          </ViewTransition>
         )}
       </div>
       <div className="p-3 space-y-0.5">

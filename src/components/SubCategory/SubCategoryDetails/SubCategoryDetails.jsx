@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useMemo, useRef } from "react";
+import React, { useEffect, useState, useMemo, useRef, ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { optimizedImageUrl, getOriginalImageUrl } from "@/utils/imageUrl";
@@ -602,30 +602,32 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 </div>
 
                 {/* Model Render Image Container with Zoom & Pan Transforms */}
-                <div
-                  className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none"
-                  style={{
-                    transform: `scale(${zoomLevel}) translate(${panPosition.x / zoomLevel}px, ${panPosition.y / zoomLevel}px)`,
-                    transition: isDragging ? "none" : "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-                  }}
-                >
-                  <Image
-                    key={activeImage?.image || activeImageIndex}
-                    src={getOriginalImageUrl(activeImage?.image)}
-                    alt={activeImage?.alt?.trim() || assetDetails?.name || "3D Model Render"}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 65vw"
-                    priority
-                    fetchPriority="high"
-                    loading="eager"
-                    onLoad={() => setIsAngleLoading(false)}
-                    onError={() => setIsAngleLoading(false)}
-                    style={shaderFilterStyle}
-                    className={`object-contain drop-shadow-[0_16px_36px_rgba(0,0,0,0.85)] select-none transition-all duration-300 ${
-                      isAngleLoading ? "opacity-30 scale-[0.98]" : "opacity-100 scale-100"
-                    }`}
-                  />
-                </div>
+                <ViewTransition name={`asset-img-${assetDetails.id}`} share="morph" default="none">
+                  <div
+                    className="relative z-10 w-full h-full flex items-center justify-center pointer-events-none"
+                    style={{
+                      transform: `scale(${zoomLevel}) translate(${panPosition.x / zoomLevel}px, ${panPosition.y / zoomLevel}px)`,
+                      transition: isDragging ? "none" : "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+                    }}
+                  >
+                    <Image
+                      key={activeImage?.image || activeImageIndex}
+                      src={getOriginalImageUrl(activeImage?.image)}
+                      alt={activeImage?.alt?.trim() || assetDetails?.name || "3D Model Render"}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 65vw"
+                      priority
+                      fetchPriority="high"
+                      loading="eager"
+                      onLoad={() => setIsAngleLoading(false)}
+                      onError={() => setIsAngleLoading(false)}
+                      style={shaderFilterStyle}
+                      className={`object-contain drop-shadow-[0_16px_36px_rgba(0,0,0,0.85)] select-none transition-all duration-300 ${
+                        isAngleLoading ? "opacity-30 scale-[0.98]" : "opacity-100 scale-100"
+                      }`}
+                    />
+                  </div>
+                </ViewTransition>
 
                 {/* Angle Switching Loading Pill Indicator */}
                 {isAngleLoading && (

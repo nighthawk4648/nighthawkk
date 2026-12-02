@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -919,27 +919,33 @@ export default function CatalogLayout({
                           className="aspect-[4/3] w-full bg-canvas/40 overflow-hidden relative flex items-center justify-center p-2.5"
                         >
                           {asset.thumbnail ? (
-                            // Plain img: loads straight from the Poly Haven CDN and keeps our image optimizer out of it
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={asset.thumbnail}
-                              width={384}
-                              height={384}
-                              alt={asset.name}
-                              loading={index === 0 ? "eager" : "lazy"}
-                              className="absolute inset-0 w-full h-full object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
-                            />
+                            <ViewTransition name={`asset-img-${asset.id}`} share="morph" default="none">
+                              {/* Plain img: loads straight from the Poly Haven CDN and keeps our image optimizer out of it */}
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={asset.thumbnail}
+                                width={384}
+                                height={384}
+                                alt={asset.name}
+                                loading={index === 0 ? "eager" : "lazy"}
+                                className="absolute inset-0 w-full h-full object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
+                              />
+                            </ViewTransition>
                           ) : asset.cover ? (
-                            <Image
-                              src={getOriginalImageUrl(asset.cover)}
-                              alt={asset.cover_alt?.trim() || asset.name}
-                              fill
-                              priority={index === 0}
-                              loading={index === 0 ? "eager" : "lazy"}
-                              fetchPriority={index === 0 ? "high" : "auto"}
-                              sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                              className="object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
-                            />
+                            <ViewTransition name={`asset-img-${asset.id}`} share="morph" default="none">
+                              <div className="absolute inset-0">
+                                <Image
+                                  src={getOriginalImageUrl(asset.cover)}
+                                  alt={asset.cover_alt?.trim() || asset.name}
+                                  fill
+                                  priority={index === 0}
+                                  loading={index === 0 ? "eager" : "lazy"}
+                                  fetchPriority={index === 0 ? "high" : "auto"}
+                                  sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                  className="object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
+                                />
+                              </div>
+                            </ViewTransition>
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                               .SKP

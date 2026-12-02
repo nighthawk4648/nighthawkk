@@ -146,6 +146,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
       <header
         ref={headerRef}
         className="sticky top-4 z-40 px-4 md:px-[0.5in] w-full transition-all duration-200 mb-4 sm:mb-6"
+        style={{ viewTransitionName: "site-header" }}
       >
         <div className="h-14 rounded-full px-3.5 sm:px-6 flex items-center justify-between relative w-full">
           {/* The glass is its own layer: a blur on this bar itself would stop the dropdowns inside it from blurring the page */}

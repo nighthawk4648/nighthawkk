@@ -14,6 +14,7 @@ import {
   similarTextures,
   textureMaps,
   textureSizeText,
+  tiledSizeText,
   textureSlug,
   textureThumbnail,
   texturePath,
@@ -192,6 +193,14 @@ test("textureSizeText uses cm below 10 m and metres from 10 m up", () => {
   assert.equal(textureSizeText([30000, 30000]), "30 × 30 m");
   assert.equal(textureSizeText([9999, 9999]), "999.9 × 999.9 cm");
   assert.equal(textureSizeText(undefined), "");
+});
+
+test("tiledSizeText is the size of an n by n grid", () => {
+  assert.equal(tiledSizeText([2000, 2000], 3), "600 × 600 cm");
+  assert.equal(tiledSizeText([2000, 2000], 4), "800 × 800 cm");
+  assert.equal(tiledSizeText([600, 300], 2), "120 × 60 cm");
+  assert.equal(tiledSizeText([5000, 5000], 3), "15 × 15 m");
+  assert.equal(tiledSizeText(undefined, 2), "");
 });
 
 test("describeTexture is our own text and never uses the Poly Haven description", () => {

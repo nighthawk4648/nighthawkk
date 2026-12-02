@@ -231,6 +231,12 @@ export function textureSizeText(dimensions) {
   return `${fmt(w)} × ${fmt(h)} ${metres ? "m" : "cm"}`;
 }
 
+// Size of an n by n grid of the texture, in the same format
+export const tiledSizeText = (dimensions, n) => {
+  const [w, h] = dimensions ?? [];
+  return textureSizeText([w * n, h * n]);
+};
+
 // Our own words from facts only: texture.description is copyrighted, tags are unreliable
 export function describeTexture(texture) {
   const clean = (value) => [].concat(value ?? []).join(", ").replace(/_/g, " ").toLowerCase();

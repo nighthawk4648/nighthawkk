@@ -10,6 +10,7 @@ import {
   textureThumbnail,
 } from "@/utils/polyhaven";
 import TextureDownload from "@/components/FreeTextures/TextureDownload";
+import TexturePreview from "@/components/FreeTextures/TexturePreview";
 import TextureCard from "@/components/FreeTextures/TextureCard";
 import InFeedAd from "@/components/Shared/GoogleAdsense/InFeedAd";
 import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
@@ -69,13 +70,7 @@ export default function TexturePage({ texture, category, sub, list }) {
 
         {/* One DOM order (picture, card, info) so phones read in that order; on lg the card sits in the right column */}
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-8 items-start">
-          {image && (
-            <div className="lg:col-span-8 bg-surface/50 border border-line rounded-panel overflow-hidden">
-              {/* Plain img: loads straight from the Poly Haven CDN and keeps our image optimizer out of it */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} width={1024} height={1024} alt={name} className="w-full h-auto max-h-[70vh] object-contain" />
-            </div>
-          )}
+          {image && <TexturePreview id={id} name={name} image={image} dimensions={texture.dimensions} />}
 
           <div className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24">
             <div className={card}>
