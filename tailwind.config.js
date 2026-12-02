@@ -13,10 +13,7 @@ module.exports = {
         mono: ['var(--font-geist-mono)', 'Geist Mono', 'JetBrains Mono', 'monospace'],
       },
       colors: {
-        primary: '#141414',
-        secondary: '#000000',
         canvas: '#070B14',
-        band: '#0E1611',
         surface: {
           DEFAULT: '#15201A',
           raised: '#1D2B23',
@@ -29,6 +26,7 @@ module.exports = {
         fg: {
           DEFAULT: '#EEF3E6',
           secondary: '#9DB0A2',
+          muted: '#84998B', // meta/caption text, 4.5:1 on canvas, surface and surface-raised
         },
         action: {
           DEFAULT: '#4FDB86',
@@ -40,41 +38,39 @@ module.exports = {
         },
         pro: {
           DEFAULT: '#E8C96A',
-          hover: '#EBCF7A',
-          pressed: '#E2C05B',
           tintBg: '#322B15',
           tintLine: '#5F5125',
           tintFg: '#EDD58C',
         },
         danger: '#F28B82',
+        hairline: {
+          DEFAULT: 'rgba(255, 255, 255, 0.08)',
+          strong: 'rgba(255, 255, 255, 0.16)',
+        },
+        tint: {
+          1: 'rgba(255, 255, 255, 0.03)',
+          2: 'rgba(255, 255, 255, 0.06)',
+          3: 'rgba(255, 255, 255, 0.10)',
+          4: 'rgba(255, 255, 255, 0.16)',
+        },
       },
+      // 6, 10, 16, 26: each is the sum of the two before, so nesting works (26px panel + 10px padding holds 16px tiles)
       borderRadius: {
-        'card': '1.25rem',
-        'panel': '1.75rem',
-        'full': '9999px',
+        tag: '6px',
+        control: '10px',
+        tile: '16px',
+        panel: '26px',
+        full: '9999px',
+      },
+      boxShadow: {
+        raise: '0 6px 16px rgba(0, 0, 0, 0.45)',
+        float: '0 20px 48px rgba(0, 0, 0, 0.7)',
+        glow: '0 0 30px -5px rgba(79, 219, 134, 0.25)',
       },
       letterSpacing: {
         'tight-title': '-0.04em',
         'tight-h2': '-0.02em',
         'tight-brand': '-0.03em',
-      },
-      spacing: {
-        'phi-2xs': '0.375rem',
-        'phi-xs': '0.625rem',
-        'phi-sm': '1rem',
-        'phi-md': '1.625rem',
-        'phi-lg': '2.625rem',
-        'phi-xl': '4.25rem',
-        'phi-2xl': '6.875rem',
-      },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translate3d(0, 0, 0)' },
-          '100%': { transform: 'translate3d(-100%, 0, 0)' },
-        },
-      },
-      animation: {
-        marquee: 'marquee 55s linear infinite',
       },
     },
     container: {

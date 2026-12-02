@@ -57,7 +57,7 @@ const breadcrumbsSchema = generateBreadcrumbSchema([
 ]);
 
 const panelClass =
-  "bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-6 sm:p-8 shadow-2xl shadow-black/40";
+  "bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-6 sm:p-8";
 
 const AboutUs = async () => {
   return (
@@ -91,7 +91,7 @@ const AboutUs = async () => {
             // { img: img5, name: "Shuvo", designation: "Frontend Developer" } // New team member
           ].map((item) => (
             <div key={item.name} className={`${panelClass} flex flex-col items-center text-center`}>
-              <div className="relative w-[150px] h-[150px] rounded-card overflow-hidden border border-white/10">
+              <div className="relative w-[150px] h-[150px] rounded-tile overflow-hidden border border-hairline">
                 <Image
                   src={item.img}
                   alt={item.name}
@@ -112,7 +112,7 @@ const AboutUs = async () => {
         <div className="grid grid-cols-1 md:grid-cols-[1.618fr_1fr] gap-4">
           <div className={panelClass}>
             <h3 className="text-xl font-semibold text-fg">Our Vision</h3>
-            <p className="text-xs font-mono uppercase tracking-wider text-action mt-1">
+            <p className="text-xs font-mono uppercase tracking-wide text-action mt-1">
               What We Offer
             </p>
             <p className="text-sm text-fg-secondary leading-relaxed mt-4">

@@ -27,19 +27,19 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
   return (
     <section
       aria-label={title}
-      className={`bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-4 sm:p-5 shadow-2xl shadow-black/40 overflow-hidden relative space-y-4 ${className}`}
+      className={`bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-4 sm:p-5 overflow-hidden relative space-y-4 ${className}`}
     >
       <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
 
-      <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] relative z-10">
-        <h2 className="text-xs font-mono uppercase tracking-wider text-action font-semibold flex items-center gap-2 min-w-0">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-hairline relative z-10">
+        <h2 className="text-xs font-mono uppercase tracking-wide text-action font-semibold flex items-center gap-2 min-w-0">
           <span className="w-2 h-2 rounded-full bg-action flex-shrink-0" />
           <FiLayers className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="truncate">{title}</span>
-          <span className="text-fg-secondary/60 font-normal">· {items.length}</span>
+          <span className="text-fg-muted font-normal">· {items.length}</span>
         </h2>
         {eyebrow && (
-          <span className="hidden sm:inline text-[10px] font-mono text-fg-secondary/70 uppercase flex-shrink-0">
+          <span className="hidden sm:inline text-[11px] font-mono text-fg-muted uppercase flex-shrink-0">
             {eyebrow}
           </span>
         )}
@@ -56,7 +56,7 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
           return (
             <li
               key={item.id}
-              className="group flex flex-col rounded-xl overflow-hidden border border-white/10 bg-canvas/60 shadow-md shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:border-action/40 hover:shadow-lg hover:shadow-action/5"
+              className="group flex flex-col rounded-tile overflow-hidden border border-hairline bg-canvas/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-action/40 hover:shadow-raise"
             >
               <Link
                 href={href}
@@ -73,7 +73,7 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
                   />
                 )}
                 <span
-                  className={`absolute top-2 left-2 px-1.5 py-0.5 rounded-full text-[9px] font-semibold font-mono border backdrop-blur-sm ${
+                  className={`absolute top-2 left-2 px-1.5 py-0.5 rounded-full text-[11px] font-semibold font-mono border backdrop-blur-sm ${
                     isPaid
                       ? "text-pro-tintFg border-pro-tintLine bg-pro-tintBg/90"
                       : "text-action border-action-tintLine bg-action-tintBg/90"
@@ -83,17 +83,17 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
                 </span>
               </Link>
 
-              <div className="flex flex-1 flex-col gap-1.5 p-2 border-t border-white/[0.06]">
+              <div className="flex flex-1 flex-col gap-1.5 p-2 border-t border-hairline">
                 <Link
                   href={href}
-                  className={`text-xs text-fg font-medium leading-snug line-clamp-2 rounded-sm transition-colors hover:text-action ${focusRing}`}
+                  className={`text-xs text-fg font-medium leading-snug line-clamp-2 rounded-tag transition-colors hover:text-action ${focusRing}`}
                 >
                   {name}
                 </Link>
                 {subName && subHref && (
                   <Link
                     href={subHref}
-                    className={`self-end mt-auto inline-flex items-center gap-1 max-w-full text-xs font-mono text-fg-secondary rounded-sm transition-colors hover:text-action ${focusRing}`}
+                    className={`self-end mt-auto inline-flex items-center gap-1 max-w-full text-xs font-mono text-fg-secondary rounded-tag transition-colors hover:text-action ${focusRing}`}
                   >
                     <span className="truncate">{subName}</span>
                     <FiArrowRight className="w-3 h-3 flex-shrink-0" />

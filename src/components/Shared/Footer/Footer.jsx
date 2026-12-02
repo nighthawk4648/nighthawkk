@@ -99,7 +99,7 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social?.name || "Social link"}
-                      className="w-9 h-9 rounded-full bg-surface border border-line flex items-center justify-center text-fg-secondary hover:text-canvas hover:bg-action hover:border-action transition-all duration-200 transform hover:scale-105 shadow-sm"
+                      className="w-9 h-9 rounded-full bg-surface border border-line flex items-center justify-center text-fg-secondary hover:text-canvas hover:bg-action hover:border-action transition-all duration-200 transform hover:scale-105"
                     >
                       {getSocialIcon(social?.name)}
                     </Link>
@@ -109,14 +109,14 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
             </div>
 
             {/* Copyright integrated on the left side */}
-            <div className="mt-8 font-mono text-xs text-fg-secondary/60">
+            <div className="mt-8 font-mono text-xs text-fg-muted">
               &copy; {new Date().getFullYear()} Sketch shaper. All rights reserved.
             </div>
           </div>
 
           {/* 2. Library Assets */}
           <div>
-            <span className="text-lg font-mono font-bold uppercase tracking-wider text-fg-secondary block mb-4">
+            <span className="text-lg font-mono font-bold uppercase tracking-wide text-fg-secondary block mb-4">
               Library Assets
             </span>
             <ul className="space-y-2.5 font-sans">
@@ -135,7 +135,7 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
 
           {/* 3. Company & Legal */}
           <div>
-            <span className="text-lg font-mono font-bold uppercase tracking-wider text-fg-secondary block mb-4">
+            <span className="text-lg font-mono font-bold uppercase tracking-wide text-fg-secondary block mb-4">
               Company & Legal
             </span>
             <ul className="space-y-2.5 font-sans">
@@ -173,7 +173,7 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
 
           {/* 4. Studio Contact */}
           <div>
-            <span className="text-lg font-mono font-bold uppercase tracking-wider text-fg-secondary block mb-4">
+            <span className="text-lg font-mono font-bold uppercase tracking-wide text-fg-secondary block mb-4">
               Contact Studio
             </span>
             <div className="space-y-3.5 font-sans">

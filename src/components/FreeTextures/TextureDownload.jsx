@@ -112,7 +112,7 @@ export default function TextureDownload({ id, name }) {
               onChange={() => setResolution(res)}
               className="sr-only peer"
             />
-            <span className="block text-center py-2 rounded-xl border border-white/10 bg-white/[0.03] text-fg-secondary transition-colors peer-checked:bg-action/10 peer-checked:border-action peer-checked:text-action peer-focus-visible:ring-2 peer-focus-visible:ring-action">
+            <span className="block text-center py-2 rounded-control border border-hairline bg-tint-1 text-fg-secondary transition-colors peer-checked:bg-action/10 peer-checked:border-action peer-checked:text-action peer-focus-visible:ring-2 peer-focus-visible:ring-action">
               {res.toUpperCase()}
             </span>
           </label>
@@ -123,7 +123,7 @@ export default function TextureDownload({ id, name }) {
         type="button"
         onClick={handleDownload}
         disabled={busy}
-        className="w-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-action/20 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans disabled:cursor-not-allowed disabled:opacity-70"
+        className="w-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm py-3.5 px-4 rounded-full shadow-glow flex items-center justify-center gap-2 transition-all cursor-pointer font-sans disabled:cursor-not-allowed disabled:opacity-70"
       >
         <FiDownload className="w-4 h-4" />
         <span>{busy ? "Downloading..." : "Download"}</span>
@@ -146,14 +146,14 @@ export default function TextureDownload({ id, name }) {
             <button
               type="button"
               onClick={() => openAuth("login")}
-              className="flex-1 py-2 rounded-lg border border-white/10 text-fg hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="flex-1 py-2 rounded-full border border-hairline text-fg hover:bg-tint-2 transition-colors cursor-pointer"
             >
               Sign in
             </button>
             <button
               type="button"
               onClick={() => openAuth("signup")}
-              className="flex-1 py-2 rounded-lg bg-action hover:bg-action-hover text-canvas font-semibold transition-colors cursor-pointer"
+              className="flex-1 py-2 rounded-full bg-action hover:bg-action-hover text-canvas font-semibold transition-colors cursor-pointer"
             >
               Create account
             </button>

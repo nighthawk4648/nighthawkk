@@ -174,7 +174,7 @@ export default function AdUnit({
   return (
     <div
       ref={containerRef}
-      className={`ad-slot rounded-panel bg-surface/30 backdrop-blur-2xl border border-white/[0.08] shadow-xl relative w-full block ${minHeight} ${className}`}
+      className={`ad-slot rounded-panel bg-surface/30 backdrop-blur-2xl border border-hairline relative w-full block ${minHeight} ${className}`}
     >
       {/* Specular sheen gradient (pointer-events-none, never obscures ad) */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent pointer-events-none rounded-panel" />

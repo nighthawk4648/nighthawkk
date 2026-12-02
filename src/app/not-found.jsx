@@ -13,7 +13,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-canvas px-4 py-16 text-fg">
-      <div className="relative max-w-xl w-full mx-auto p-8 sm:p-12 rounded-[28px] bg-surface/80 border border-line shadow-2xl backdrop-blur-md text-center">
+      <div className="relative max-w-xl w-full mx-auto p-8 sm:p-12 rounded-panel bg-surface/80 border border-line backdrop-blur-md text-center">
         {/* Subtle decorative CAD grid glow */}
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-40 h-40 bg-action/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -37,7 +37,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm transition-all shadow-lg shadow-action/15 hover:scale-105"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm transition-all shadow-glow hover:scale-105"
           >
             <FiHome className="w-4 h-4" />
             <span>Return to Homepage</span>
@@ -51,7 +51,7 @@ export default function NotFound() {
           </Link>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-line/60 text-xs text-fg-secondary/70 font-mono">
+        <div className="mt-8 pt-6 border-t border-line/60 text-xs text-fg-muted font-mono">
           Looking for a specific asset? Try searching directly from the search bar above.
         </div>
       </div>

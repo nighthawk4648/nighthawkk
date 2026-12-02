@@ -52,8 +52,8 @@ const Page = async ({ params }) => {
 
   return (
     <div className="w-full min-h-[70vh] text-fg font-sans py-8 sm:py-12 px-4 md:px-[0.5in]">
-      <div className="max-w-4xl mx-auto bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-6 sm:p-10 lg:p-12 shadow-2xl shadow-black/40">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight-h2 text-fg pb-6 mb-8 border-b border-white/[0.08]">
+      <div className="max-w-4xl mx-auto bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-6 sm:p-10 lg:p-12">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight-h2 text-fg pb-6 mb-8 border-b border-hairline">
           {footerPage.data.title || footerPage.data.name}
         </h1>
         {footerPage?.data?.content && (

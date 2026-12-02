@@ -93,12 +93,12 @@ export default async function LicensePage() {
         </nav>
 
         {/* Main Architectural Glass Panel Container */}
-        <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-6 sm:p-10 lg:p-12 shadow-2xl shadow-black/40 relative overflow-hidden">
+        <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-6 sm:p-10 lg:p-12 relative overflow-hidden">
           {/* Subtle Specular Sheen Gradient Wash */}
           <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none" />
 
           {/* Header Row */}
-          <header className="relative z-10 pb-6 mb-8 border-b border-white/[0.08]">
+          <header className="relative z-10 pb-6 mb-8 border-b border-hairline">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight-h2 text-fg font-sans mb-3">
               {page.title || "License"}
             </h1>
@@ -114,7 +114,7 @@ export default async function LicensePage() {
           <div className="relative z-10">
             {cleanContent ? (
               <div
-                className="whitespace-normal break-words text-fg/90 text-sm sm:text-base leading-relaxed [&_p]:mb-4 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_li]:mb-1.5 [&_h1]:text-2xl sm:[&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:text-fg [&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-3 [&_h2]:text-fg [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-fg [&_a]:text-action [&_a]:underline hover:[&_a]:text-action-hover [&_blockquote]:border-l-2 [&_blockquote]:border-action [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-white/10 [&_th]:p-2.5 [&_td]:border [&_td]:border-white/10 [&_td]:p-2.5 [&_.icon]:inline-flex [&_.icon]:items-center [&_.icon]:gap-1 [&_.icon]:align-middle [&_.icon]:mx-1 [&_.icon_img]:w-5 [&_.icon_img]:h-5 [&_.icon_img]:inline-block [&_.icon_img]:align-middle [&_.icon_img]:my-0 [&_img[src*='license']]:w-5 [&_img[src*='license']]:h-5 [&_img[src*='license']]:inline-block [&_img[src*='license']]:align-middle [&_img[src*='license']]:my-0 [&_img[src*='cc-']]:w-5 [&_img[src*='cc-']]:h-5 [&_img[src*='cc-']]:inline-block [&_img[src*='cc-']]:align-middle [&_img[src*='cc-']]:my-0"
+                className="whitespace-normal break-words text-fg/90 text-sm sm:text-base leading-relaxed [&_p]:mb-4 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_li]:mb-1.5 [&_h1]:text-2xl sm:[&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:text-fg [&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-3 [&_h2]:text-fg [&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-fg [&_a]:text-action [&_a]:underline hover:[&_a]:text-action-hover [&_blockquote]:border-l-2 [&_blockquote]:border-action [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:my-4 [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-hairline [&_th]:p-2.5 [&_td]:border [&_td]:border-hairline [&_td]:p-2.5 [&_.icon]:inline-flex [&_.icon]:items-center [&_.icon]:gap-1 [&_.icon]:align-middle [&_.icon]:mx-1 [&_.icon_img]:w-5 [&_.icon_img]:h-5 [&_.icon_img]:inline-block [&_.icon_img]:align-middle [&_.icon_img]:my-0 [&_img[src*='license']]:w-5 [&_img[src*='license']]:h-5 [&_img[src*='license']]:inline-block [&_img[src*='license']]:align-middle [&_img[src*='license']]:my-0 [&_img[src*='cc-']]:w-5 [&_img[src*='cc-']]:h-5 [&_img[src*='cc-']]:inline-block [&_img[src*='cc-']]:align-middle [&_img[src*='cc-']]:my-0"
                 dangerouslySetInnerHTML={{ __html: cleanContent }}
               />
             ) : (

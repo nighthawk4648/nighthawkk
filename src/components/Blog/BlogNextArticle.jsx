@@ -26,7 +26,7 @@ export default function BlogNextArticle({ article }) {
       {/* Section eyebrow label */}
       <div className="flex items-center gap-2 mb-3.5 px-1">
         <span className="w-2 h-2 rounded-full bg-action animate-pulse flex-shrink-0" />
-        <span className="text-xs font-mono uppercase tracking-wider text-action font-semibold">
+        <span className="text-xs font-mono uppercase tracking-wide text-action font-semibold">
           Next Article
         </span>
       </div>
@@ -39,10 +39,10 @@ export default function BlogNextArticle({ article }) {
       */}
       <Link
         href={href}
-        className="group block rounded-card border border-white/[0.08] hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-5 sm:p-7 transition-[border-color,box-shadow] duration-300 shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-action/10 relative"
+        className="group block rounded-tile border border-hairline hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-5 sm:p-7 transition-[border-color,box-shadow] duration-300 hover:shadow-raise relative"
       >
         {/* Decorative specular sheen — pointer-events disabled */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.03] pointer-events-none rounded-card" />
+        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.03] pointer-events-none rounded-tile" />
 
         {/*
           Fix #3: `items-stretch` lets the right column's flex h-full resolve
@@ -56,7 +56,7 @@ export default function BlogNextArticle({ article }) {
             The outer card has no overflow-hidden so both radius layers don't
             fight each other during the scale transform.
           */}
-          <div className="aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-canvas/80 border border-white/10 relative shadow-inner flex-shrink-0">
+          <div className="aspect-[16/10] w-full rounded-tile overflow-hidden bg-canvas/80 border border-hairline relative flex-shrink-0">
             {article.image ? (
               <Image
                 src={getOriginalImageUrl(article.image)}
@@ -70,7 +70,7 @@ export default function BlogNextArticle({ article }) {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-fg-secondary/50 font-mono text-xs">
+              <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                 Next Article
               </div>
             )}
@@ -90,7 +90,7 @@ export default function BlogNextArticle({ article }) {
               )}
             </div>
 
-            <div className="pt-3 border-t border-white/[0.08] flex items-center justify-end text-xs font-mono">
+            <div className="pt-3 border-t border-hairline flex items-center justify-end text-xs font-mono">
               {/*
                 Fix #2: `duration-300` added to match the card's border/shadow
                 transition so the arrow slides in sync with the card settle.

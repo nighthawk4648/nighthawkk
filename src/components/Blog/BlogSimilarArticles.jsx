@@ -19,8 +19,8 @@ export default function BlogSimilarArticles({ articles = [] }) {
   return (
     <section aria-label="Similar articles" className="my-10">
       {/* Section header */}
-      <div className="flex items-center gap-2 pb-3 mb-6 border-b border-white/[0.08]">
-        <h2 className="text-xs font-mono uppercase tracking-wider text-action font-semibold flex items-center gap-2">
+      <div className="flex items-center gap-2 pb-3 mb-6 border-b border-hairline">
+        <h2 className="text-xs font-mono uppercase tracking-wide text-action font-semibold flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-action flex-shrink-0" />
           <FiLayers className="w-3.5 h-3.5 flex-shrink-0" />
           <span>Similar Articles</span>
@@ -35,15 +35,15 @@ export default function BlogSimilarArticles({ articles = [] }) {
             <Link
               key={item.id}
               href={href}
-              className="group flex flex-col justify-between rounded-card border border-white/[0.08] hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-4 sm:p-5 transition-[border-color,box-shadow] duration-300 shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-action/10 relative"
+              className="group flex flex-col justify-between rounded-tile border border-hairline hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-4 sm:p-5 transition-[border-color,box-shadow] duration-300 hover:shadow-raise relative"
             >
               {/* Decorative specular sheen */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none rounded-card" />
+              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none rounded-tile" />
 
               <div className="relative z-10 flex flex-col h-full justify-between">
                 <div>
                   {/* Image wrapper is the only clip boundary */}
-                  <div className="aspect-[16/10] w-full rounded-[12px] overflow-hidden mb-4 bg-canvas/80 border border-white/10 relative shadow-inner">
+                  <div className="aspect-[16/10] w-full rounded-tile overflow-hidden mb-4 bg-canvas/80 border border-hairline relative">
                     {item.image ? (
                       <Image
                         src={getOriginalImageUrl(item.image)}
@@ -57,7 +57,7 @@ export default function BlogSimilarArticles({ articles = [] }) {
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-fg-secondary/50 font-mono text-xs">
+                      <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                         Article
                       </div>
                     )}
@@ -71,7 +71,7 @@ export default function BlogSimilarArticles({ articles = [] }) {
                 </div>
 
                 {/* Footer CTA — styled text with animated arrow; card handles link navigation */}
-                <div className="mt-4 pt-3 border-t border-white/[0.08] text-xs font-mono text-action flex items-center justify-between flex-shrink-0">
+                <div className="mt-4 pt-3 border-t border-hairline text-xs font-mono text-action flex items-center justify-between flex-shrink-0">
                   <span className="flex items-center gap-1 group-hover:translate-x-0.5 transition-transform duration-300">
                     <span>Read guide</span>
                     <span>&rarr;</span>

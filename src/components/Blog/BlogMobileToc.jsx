@@ -22,19 +22,19 @@ export default function BlogMobileToc({ tocItems = [] }) {
   };
 
   return (
-    <div className="xl:hidden my-6 rounded-card bg-surface/30 backdrop-blur-2xl border border-white/[0.08] shadow-lg overflow-hidden">
+    <div className="xl:hidden my-6 rounded-tile bg-surface/30 backdrop-blur-2xl border border-hairline overflow-hidden">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between p-4 text-left transition-colors hover:bg-white/[0.02]"
+        className="w-full flex items-center justify-between p-4 text-left transition-colors hover:bg-tint-1"
         aria-expanded={isOpen}
       >
         <div className="flex items-center gap-2.5">
           <FiList className="w-4 h-4 text-action" />
-          <span className="font-mono text-xs uppercase tracking-wider text-fg font-medium">
+          <span className="font-mono text-xs uppercase tracking-wide text-fg font-medium">
             Table of Contents
           </span>
-          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-action-tintBg text-action border border-action-tintLine">
+          <span className="px-1.5 py-0.5 rounded-full text-[11px] font-mono bg-action-tintBg text-action border border-action-tintLine">
             {tocItems.length}
           </span>
         </div>
@@ -48,7 +48,7 @@ export default function BlogMobileToc({ tocItems = [] }) {
       {isOpen && (
         <nav
           aria-label="Mobile table of contents"
-          className="border-t border-white/[0.08] p-3 space-y-1 max-h-[50vh] overflow-y-auto scrollbar-thin"
+          className="border-t border-hairline p-3 space-y-1 max-h-[50vh] overflow-y-auto scrollbar-thin"
         >
           {tocItems.map((item) => {
             const isSub = item.level === "h3" || item.level === "h4";
@@ -58,9 +58,9 @@ export default function BlogMobileToc({ tocItems = [] }) {
                 key={item.id}
                 type="button"
                 onClick={() => handleScrollToHeading(item.id)}
-                className={`w-full text-left py-1.5 px-2 rounded text-xs transition-colors block truncate ${
+                className={`w-full text-left py-1.5 px-2 rounded-control text-xs transition-colors block truncate ${
                   isSub
-                    ? "pl-5 text-fg-secondary/70 hover:text-fg text-[11px]"
+                    ? "pl-5 text-fg-muted hover:text-fg text-[11px]"
                     : "text-fg/90 font-medium hover:text-action"
                 }`}
                 title={item.text}

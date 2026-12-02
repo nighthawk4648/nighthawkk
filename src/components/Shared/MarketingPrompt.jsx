@@ -33,7 +33,7 @@ export default function MarketingPrompt() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="marketing-title"
-        className="my-auto w-full max-w-md rounded-[28px] border border-line bg-surface/95 p-6 text-fg shadow-2xl backdrop-blur-2xl sm:p-10"
+        className="my-auto w-full max-w-md rounded-panel border border-line bg-surface/95 p-6 text-fg shadow-float backdrop-blur-2xl sm:p-10"
       >
         <h2 id="marketing-title" className="text-xl font-bold">Stay in the loop?</h2>
         <p className="mt-3 text-sm leading-relaxed text-fg-secondary">

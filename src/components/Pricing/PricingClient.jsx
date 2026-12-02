@@ -11,7 +11,7 @@ import ManageBillingButton from "./ManageBillingButton";
 
 const planButton = (popular) =>
   `mt-6 w-full rounded-full px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
-    popular ? "bg-action text-canvas hover:bg-action-hover" : "bg-white/10 text-fg hover:bg-white/15"
+    popular ? "bg-action text-canvas hover:bg-action-hover" : "bg-tint-3 text-fg hover:bg-tint-4"
   }`;
 
 export default function PricingClient() {
@@ -86,7 +86,7 @@ export default function PricingClient() {
         </h1>
 
         {paid && (
-          <div role="status" className="mx-auto mt-6 max-w-xl rounded-xl border border-action bg-black/20 px-4 py-3 text-center text-sm">
+          <div role="status" className="mx-auto mt-6 max-w-xl rounded-tile border border-action bg-black/20 px-4 py-3 text-center text-sm">
             {live ? (
               "You're all set. Your membership is active."
             ) : slow ? (
@@ -136,10 +136,10 @@ export default function PricingClient() {
             return (
               <div
                 key={plan.id}
-                className={`relative flex flex-col rounded-xl border bg-black/20 p-6 backdrop-blur-md transition-all ${
+                className={`relative flex flex-col rounded-tile border bg-black/20 p-6 backdrop-blur-md transition-all ${
                   popular
-                    ? "border-action shadow-[0_0_32px_rgba(79,219,134,0.18)] md:-translate-y-2"
-                    : "border-white/10"
+                    ? "border-action shadow-glow md:-translate-y-2"
+                    : "border-hairline"
                 }`}
               >
                 {popular && (

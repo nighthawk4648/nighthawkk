@@ -14,7 +14,7 @@ import { cleanConnectCode, forgetConnect, recallConnectPath, rememberConnect } f
 import { safeReturnPath } from "@/utils/safeReturnPath";
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-surface-raised/50 hover:border-white/20 px-4 py-3 text-sm text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-2 focus:ring-action/10";
+  "w-full rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong px-4 py-3 text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-2 focus:ring-action/10";
 const buttonClass =
   "w-full rounded-full bg-action px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-action-hover active:bg-action-pressed disabled:cursor-not-allowed disabled:opacity-60";
 const socialClass =
@@ -41,7 +41,7 @@ const PROVIDER_ERRORS = {
 function AuthCard({ title, subtitle, children, footer }) {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12 sm:py-16 text-fg">
-      <div className="w-full max-w-md rounded-[28px] bg-surface/80 border border-line p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+      <div className="w-full max-w-md rounded-panel bg-surface/80 border border-line p-6 sm:p-10 backdrop-blur-md">
         <Panel title={title} subtitle={subtitle} footer={footer}>{children}</Panel>
       </div>
     </div>
@@ -75,7 +75,7 @@ function Field({ label, id, ...props }) {
 const Message = ({ type = "error", children }) => (
   <p
     role={type === "error" ? "alert" : "status"}
-    className={`rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed ${
+    className={`rounded-tile border px-3.5 py-2.5 text-xs leading-relaxed ${
       type === "error"
         ? "border-danger/30 bg-danger/10 text-danger"
         : "border-action-tintLine bg-action-tintBg text-action-tintFg"
@@ -113,7 +113,7 @@ function SocialOptions({ next }) {
           <SiPatreon className="h-4 w-4 text-[#FF424D]" /> Continue with Patreon
         </a>
       </div>
-      <div className="my-6 flex items-center gap-3 text-[11px] font-mono uppercase text-fg-secondary/70">
+      <div className="my-6 flex items-center gap-3 text-[11px] font-mono uppercase text-fg-muted">
         <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
       </div>
     </>
@@ -238,7 +238,7 @@ export function SignUpPanel({ next, modal = false, onSwitch }) {
 function PageShell({ children }) {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-12 sm:py-16 text-fg">
-      <div className="w-full max-w-md rounded-[28px] bg-surface/80 border border-line p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+      <div className="w-full max-w-md rounded-panel bg-surface/80 border border-line p-6 sm:p-10 backdrop-blur-md">
         {children}
       </div>
     </div>
@@ -519,7 +519,7 @@ export function ResetPasswordForm() {
 }
 
 // /account: membership, profile and password for a signed-in member
-const cardClass = "rounded-xl border border-line bg-black/20 p-5 backdrop-blur-md sm:p-6";
+const cardClass = "rounded-panel border border-line bg-black/20 p-5 backdrop-blur-md sm:p-6";
 const primaryBtn =
   "inline-flex items-center justify-center rounded-full bg-action px-4 py-2 text-sm font-semibold text-canvas transition-colors hover:bg-action-hover cursor-pointer disabled:opacity-60";
 const secondaryBtn =
@@ -557,7 +557,7 @@ function AccountShell({ subtitle, children, narrow = false }) {
 function Section({ id, title, children }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <h2 className="mb-3 font-mono text-[11px] uppercase tracking-wider text-fg-secondary">{title}</h2>
+      <h2 className="mb-3 font-mono text-[11px] uppercase tracking-wide text-fg-secondary">{title}</h2>
       {children}
     </section>
   );
@@ -590,7 +590,7 @@ function IdentityCard({ user }) {
         {(badge || status) && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {badge && (
-              <span className={`rounded px-2 py-0.5 font-mono text-[11px] font-semibold ${badge === "AD-FREE" ? "border border-action text-action" : "bg-action text-canvas"}`}>
+              <span className={`rounded-tag px-2 py-0.5 font-mono text-[11px] font-semibold ${badge === "AD-FREE" ? "border border-action text-action" : "bg-action text-canvas"}`}>
                 {badge}
               </span>
             )}
@@ -853,7 +853,7 @@ export function AccountPage() {
           <IdentityCard user={user} />
           <nav aria-label="Account sections" className={`${cardClass} hidden !p-2 lg:block`}>
             {[["membership", "Membership"], ["profile", "Profile"], ["security", "Security"]].map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="block rounded-lg px-3 py-2 text-sm text-fg-secondary hover:bg-surface-raised hover:text-fg">{label}</a>
+              <a key={id} href={`#${id}`} className="block rounded-control px-3 py-2 text-sm text-fg-secondary hover:bg-surface-raised hover:text-fg">{label}</a>
             ))}
           </nav>
         </div>

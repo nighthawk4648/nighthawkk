@@ -2,115 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Primitive Ink Scale */
-  --primitive-ink-950: #070B14;
-  --primitive-ink-900: #0E1611;
-  --primitive-ink-850: #15201A;
-  --primitive-ink-800: #1D2B23;
-  --primitive-ink-700: #2A3A30;
-  --primitive-ink-600: #3A4F42;
-  --primitive-ink-500: #667E70;
-  --primitive-ink-300: #9DB0A2;
-  --primitive-ink-50: #EEF3E6;
-
-  /* Primitive Action Green Scale */
-  --primitive-green-400: #4FDB86;
-  --primitive-green-300: #6BE199;
-  --primitive-green-500: #2BD46D;
-  --primitive-green-900: #162C1F;
-  --primitive-green-700: #2E5C40;
-  --primitive-green-100: #95E4B4;
-
-  /* Primitive Extension Honey Scale */
-  --primitive-honey-400: #E8C96A;
-  --primitive-honey-300: #EBCF7A;
-  --primitive-honey-500: #E2C05B;
-  --primitive-honey-900: #322B15;
-  --primitive-honey-700: #5F5125;
-  --primitive-honey-100: #EDD58C;
-
-  /* Primitive Status & Brand */
-  --primitive-danger: #F28B82;
-  --primitive-patreon: #FF424D;
-
-  /* Semantic Roles */
-  --bg-canvas: var(--primitive-ink-950);
-  --bg-band: var(--primitive-ink-900);
-  --bg-surface-1: var(--primitive-ink-850);
-  --bg-surface-elevated: var(--primitive-ink-800);
-  --bg-glass: rgba(21, 32, 26, 0.72);
-  --bg-overlay: rgba(7, 11, 20, 0.82);
-
-  --glass-blur: 14px;
-  --overlay-blur: 16px;
-
-  --text-primary: var(--primitive-ink-50);
-  --text-secondary: var(--primitive-ink-300);
-  --text-muted: var(--primitive-ink-500);
-  --text-brand: var(--primitive-green-400);
-  --text-pro: var(--primitive-honey-400);
-
-  --border-subtle: var(--primitive-ink-700);
-  --border-strong: var(--primitive-ink-600);
-  --border-control: var(--primitive-ink-500);
-  --border-glass: rgba(255, 255, 255, 0.09);
-  --border-focus: var(--primitive-green-400);
-
-  /* Tier Semantics */
-  --tier-free-bg: var(--primitive-green-900);
-  --tier-free-border: var(--primitive-green-700);
-  --tier-free-text: var(--primitive-green-100);
-
-  --tier-supporter-bg: #14292B;
-  --tier-supporter-border: #245B5F;
-  --tier-supporter-text: #6EE7B7;
-
-  --tier-pro-bg: var(--primitive-green-400);
-  --tier-pro-text: var(--primitive-ink-950);
-
-  --tier-studio-bg: #281A3C;
-  --tier-studio-border: #5B378C;
-  --tier-studio-text: #C4B5FD;
-
-  /* Golden-Ratio Spacing Scale (phi = 1.618) */
-  --space-phi-2xs: 0.375rem; /* 6px */
-  --space-phi-xs: 0.625rem;  /* 10px */
-  --space-phi-sm: 1rem;      /* 16px */
-  --space-phi-md: 1.625rem;  /* 26px */
-  --space-phi-lg: 2.625rem;  /* 42px */
-  --space-phi-xl: 4.25rem;   /* 68px */
-  --space-phi-2xl: 6.875rem; /* 110px */
-
-  /* Component Radii */
-  --radius-tag: 0.375rem;
-  --radius-input: 0.75rem;
-  --radius-card: 1.25rem;
-  --radius-card-lg: 1.375rem;
-  --radius-panel: 1.75rem;
-  --radius-pill: 9999px;
-
-  /* Shadows & Ambient Lighting */
-  --shadow-elevation-low: 0 4px 12px rgba(0, 0, 0, 0.25);
-  --shadow-elevation-high: 0 24px 80px rgba(0, 0, 0, 0.38);
-  --shadow-button-primary: 0 0 30px -5px rgba(79, 219, 134, 0.25);
-  --shadow-button-pro: 0 0 30px -5px rgba(232, 201, 106, 0.20);
-  --glow-hero: radial-gradient(circle, rgba(79, 219, 134, 0.16) 0%, rgba(10, 16, 12, 0) 70%);
-  --glow-interactive-card: radial-gradient(circle, rgba(79, 219, 134, 0.24) 0%, rgba(79, 219, 134, 0.08) 45%, transparent 70%);
-
-  /* Fluid Scaling Clamps */
-  --font-fluid-hero: clamp(2.5rem, 1.43rem + 2.67vw, 3.85rem);
-  --font-fluid-h2: clamp(1.75rem, 1.41rem + 0.85vw, 2.25rem);
-  --bento-category-row: clamp(170px, 11.5vw, 185px);
-  --bento-asset-row: clamp(190px, 13vw, 210px);
-  --page-gutter: 0.5in; /* 48px margin on left and right */
-  --content-max: none;  /* Full-bleed fluid desktop */
-}
-
 body {
   font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text-primary);
-  background-color: #070B14;
+  @apply text-fg bg-canvas;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   position: relative;
@@ -146,18 +40,8 @@ body::after {
 
 /* Glass Panel Styling */
 .glass-panel {
-  background: var(--bg-glass);
-  /* Via Tailwind: a hand-written pair gets its standard line dropped by the CSS minifier */
-  @apply backdrop-blur-[var(--glass-blur)];
-  border: 1px solid var(--border-glass);
-}
-
-/* Card image zoom effect */
-.media-card {
-  transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
-}
-.group:hover .media-card {
-  transform: scale(1.04);
+  /* Via Tailwind: a hand-written blur pair gets its standard line dropped by the CSS minifier */
+  @apply bg-surface/[0.72] backdrop-blur-[14px] border border-hairline;
 }
 
 /* Seamless Infinite Marquee */
@@ -186,39 +70,9 @@ body::after {
   animation-play-state: paused;
 }
 
-@keyframes marquee {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-100%, 0, 0); }
-}
-
-.animate-marquee {
-  animation: marquee 55s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
-/* Shimmer Skeleton Loader */
-@keyframes cadShimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.skeleton-cad {
-  background: linear-gradient(
-    90deg,
-    #15201A 25%,
-    #1D2B23 50%,
-    #15201A 75%
-  );
-  background-size: 200% 100%;
-  animation: cadShimmer 1.8s infinite ease-in-out;
-  border-radius: var(--radius-card);
-}
-
 /* Accessibility - Focus visible */
 :focus-visible {
-  outline: 2px solid var(--primitive-green-400);
+  outline: 2px solid theme('colors.action.DEFAULT');
   outline-offset: 2px;
 }
 

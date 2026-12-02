@@ -418,23 +418,23 @@ export default function ContactPageClient() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-surface-raised/40 hover:border-action/40 p-3 text-xs text-fg transition-all cursor-pointer backdrop-blur-sm shadow-sm"
+              className="inline-flex items-center justify-between gap-3 rounded-tile border border-hairline bg-surface-raised/40 hover:border-action/40 p-3 text-xs text-fg transition-all cursor-pointer backdrop-blur-sm"
             >
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-action-tintBg text-action shrink-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-control bg-action-tintBg text-action shrink-0">
                   <FiPhone className="h-4 w-4" />
                 </div>
                 <div className="text-left font-mono text-[11px]">
                   <div className="font-semibold text-fg text-[13px]">Direct WhatsApp Desk</div>
-                  <span className="text-action text-[10px]">Instant chat with studio</span>
+                  <span className="text-action text-xs">Instant chat with studio</span>
                 </div>
               </div>
-              <FiExternalLink className="h-3.5 w-3.5 text-fg-secondary/50 shrink-0" />
+              <FiExternalLink className="h-3.5 w-3.5 text-fg-muted shrink-0" />
             </a>
 
             {/* The 5 Option Buttons in 2-Column Grid */}
             <div className="pt-1">
-              <label className="block text-[11px] font-mono uppercase tracking-wider text-fg-secondary mb-3">
+              <label className="block text-[11px] font-mono uppercase tracking-wide text-fg-secondary mb-3">
                 Select Request Type:
               </label>
 
@@ -452,20 +452,20 @@ export default function ContactPageClient() {
                         setCustomScope("");
                         setIsDropdownOpen(false);
                       }}
-                      className={`group relative p-2.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                      className={`group relative p-2.5 rounded-tile border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         opt.colSpan
                       } ${
                         isSelected
-                          ? "border-action bg-action-tintBg/50 text-fg ring-1 ring-action/50 shadow-sm"
-                          : "border-white/[0.08] bg-surface/30 hover:border-white/20 text-fg-secondary hover:text-fg hover:bg-surface-raised/40"
+                          ? "border-action bg-action-tintBg/50 text-fg ring-1 ring-action/50"
+                          : "border-hairline bg-surface/30 hover:border-hairline-strong text-fg-secondary hover:text-fg hover:bg-surface-raised/40"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2 mb-2 w-full">
                         <div
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-control border transition-colors ${
                             isSelected
                               ? "border-action/40 bg-action-tintBg text-action"
-                              : "border-white/10 bg-surface-raised text-fg-secondary group-hover:text-action group-hover:border-action/30"
+                              : "border-hairline bg-surface-raised text-fg-secondary group-hover:text-action group-hover:border-action/30"
                           }`}
                         >
                           <Icon className="h-3.5 w-3.5" />
@@ -475,7 +475,7 @@ export default function ContactPageClient() {
                           className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all ${
                             isSelected
                               ? "border-action bg-action text-canvas"
-                              : "border-white/20 bg-surface/50 group-hover:border-white/40"
+                              : "border-hairline bg-surface/50 group-hover:border-hairline-strong"
                           }`}
                         >
                           {isSelected && <FiCheck className="h-2.5 w-2.5 stroke-[3]" />}
@@ -503,7 +503,7 @@ export default function ContactPageClient() {
           {/* ----------------------------------------------------------------------- */}
           <div
             ref={cardRef}
-            className="relative overflow-hidden rounded-2xl sm:rounded-panel border border-white/[0.08] bg-surface/30 backdrop-blur-2xl p-5 sm:p-8 lg:p-10 shadow-2xl shadow-black/40"
+            className="relative overflow-hidden rounded-panel border border-hairline bg-surface/30 backdrop-blur-2xl p-5 sm:p-8 lg:p-10"
           >
             {/* Subtle Specular Sheen & Corner Depth Accents (matching SupportDesk) */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
@@ -522,7 +522,7 @@ export default function ContactPageClient() {
             />
 
             {/* Form Top Active Indicator Bar */}
-            <div className="relative z-10 mb-6 pb-4 border-b border-white/[0.08] flex items-center gap-3">
+            <div className="relative z-10 mb-6 pb-4 border-b border-hairline flex items-center gap-3">
               <span className="text-sm sm:text-base font-semibold text-fg">
                 {activeOption?.title}
               </span>
@@ -562,9 +562,9 @@ export default function ContactPageClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your Name *"
-                      className="w-full rounded-xl border border-white/10 bg-surface-raised/50 hover:border-white/20 pl-8 pr-3 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
+                      className="w-full rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong pl-8 pr-3 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                     />
-                    <FiUser className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-secondary/50 pointer-events-none" />
+                    <FiUser className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
                   </div>
 
                   <div className="relative">
@@ -576,9 +576,9 @@ export default function ContactPageClient() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email Address *"
-                      className="w-full rounded-xl border border-white/10 bg-surface-raised/50 hover:border-white/20 pl-8 pr-3 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
+                      className="w-full rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong pl-8 pr-3 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                     />
-                    <FiMail className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-secondary/50 pointer-events-none" />
+                    <FiMail className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
                   </div>
                 </div>
 
@@ -591,14 +591,14 @@ export default function ContactPageClient() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="WhatsApp or Phone Number (Optional — for quick messaging)"
-                    className="w-full rounded-xl border border-white/10 bg-surface-raised/40 hover:border-white/20 pl-8 pr-3 py-2 text-xs text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
+                    className="w-full rounded-control border border-hairline bg-surface-raised/40 hover:border-hairline-strong pl-8 pr-3 py-2 text-xs text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                   />
-                  <FiPhone className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-secondary/40 pointer-events-none" />
+                  <FiPhone className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
                 </div>
               </div>
 
               {/* 2. Custom Glass Dropdown: Project Scope / Inquiry Type */}
-              <div className="pt-4 border-t border-white/[0.06]" ref={dropdownRef}>
+              <div className="pt-4 border-t border-hairline" ref={dropdownRef}>
                 <label
                   id="service-scope-label"
                   className="block text-xs sm:text-sm font-semibold tracking-wide text-fg font-sans mb-1.5"
@@ -616,15 +616,15 @@ export default function ContactPageClient() {
                     aria-expanded={isDropdownOpen}
                     aria-labelledby="service-scope-label"
                     onClick={() => setIsDropdownOpen((prev) => !prev)}
-                    className={`w-full flex items-center justify-between rounded-xl border pl-3.5 pr-3 py-2.5 text-xs sm:text-sm text-left outline-none transition-all cursor-pointer ${
+                    className={`w-full flex items-center justify-between rounded-control border pl-3.5 pr-3 py-2.5 text-xs sm:text-sm text-left outline-none transition-all cursor-pointer ${
                       isDropdownOpen
-                        ? "border-action bg-surface-raised/70 ring-1 ring-action/30 shadow-lg shadow-action/5"
-                        : "border-white/10 bg-surface-raised/50 hover:border-white/20 hover:bg-surface-raised/70"
+                        ? "border-action bg-surface-raised/70 ring-1 ring-action/30"
+                        : "border-hairline bg-surface-raised/50 hover:border-hairline-strong hover:bg-surface-raised/70"
                     }`}
                   >
                     <span
                       className={`truncate ${
-                        serviceScope ? "text-fg font-medium" : "text-fg-secondary/60"
+                        serviceScope ? "text-fg font-medium" : "text-fg-muted"
                       }`}
                     >
                       {serviceScope ||
@@ -645,7 +645,7 @@ export default function ContactPageClient() {
                     <div
                       role="listbox"
                       aria-labelledby="service-scope-label"
-                      className="absolute top-full left-0 right-0 mt-1.5 z-50 rounded-xl border border-white/15 bg-surface/95 backdrop-blur-2xl p-1.5 shadow-2xl shadow-black/80 space-y-0.5"
+                      className="absolute top-full left-0 right-0 mt-1.5 z-50 rounded-tile border border-hairline-strong bg-surface/95 backdrop-blur-2xl p-1.5 space-y-0.5"
                     >
                       {(SCOPE_OPTIONS_BY_TYPE[selectedType] || []).map((scope) => {
                         const isSelected = serviceScope === scope;
@@ -662,10 +662,10 @@ export default function ContactPageClient() {
                               }
                               setIsDropdownOpen(false);
                             }}
-                            className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm transition-all text-left cursor-pointer ${
+                            className={`w-full flex items-center justify-between px-3 py-2 rounded-control text-xs sm:text-sm transition-all text-left cursor-pointer ${
                               isSelected
                                 ? "bg-action-tintBg text-action font-medium"
-                                : "text-fg-secondary hover:text-fg hover:bg-white/[0.06]"
+                                : "text-fg-secondary hover:text-fg hover:bg-tint-2"
                             }`}
                           >
                             <span className="truncate">{scope}</span>
@@ -691,7 +691,7 @@ export default function ContactPageClient() {
                           ? "Specify your issue or what you need help with..."
                           : "Specify your custom project scope (e.g. 3D floor plan variation, exhibition stand)..."
                       }
-                      className="w-full rounded-xl border border-white/10 bg-surface-raised/50 hover:border-white/20 px-3.5 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
+                      className="w-full rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong px-3.5 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                       autoFocus
                     />
                   </div>
@@ -721,7 +721,7 @@ export default function ContactPageClient() {
                     ? "Describe your question, issue, or feedback in detail..."
                     : "Describe your project (e.g. room dimensions, architectural style, specific furniture pieces, or what you need created)..."
                 }
-                className="w-full resize-none rounded-xl border border-white/10 bg-surface-raised/50 hover:border-white/20 p-3.5 text-xs sm:text-sm text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-2 focus:ring-action/10"
+                className="w-full resize-none rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong p-3.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-2 focus:ring-action/10"
               />
 
               {/* Reference Photo Upload (Max 50MB) */}
@@ -735,10 +735,10 @@ export default function ContactPageClient() {
                     onDragLeave={() => setIsDragging(false)}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
-                    className={`flex items-center justify-between p-3.5 rounded-xl border border-dashed transition-all cursor-pointer ${
+                    className={`flex items-center justify-between p-3.5 rounded-tile border border-dashed transition-all cursor-pointer ${
                       isDragging
                         ? "border-action bg-action-tintBg/30"
-                        : "border-white/15 bg-surface-raised/20 hover:border-action/50 hover:bg-surface-raised/40"
+                        : "border-hairline-strong bg-surface-raised/20 hover:border-action/50 hover:bg-surface-raised/40"
                     }`}
                   >
                     <input
@@ -761,21 +761,21 @@ export default function ContactPageClient() {
                           : "or drag & drop (plans, sketches, images)"}
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-fg-secondary/60">
+                    <span className="font-mono text-xs text-fg-muted">
                       Max 50 MB
                     </span>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between p-3 rounded-xl border border-action-tintLine bg-action-tintBg/30">
+                  <div className="flex items-center justify-between p-3 rounded-tile border border-action-tintLine bg-action-tintBg/30">
                     <div className="flex items-center gap-3 min-w-0">
                       {filePreview ? (
                         <img
                           src={filePreview}
                           alt="Preview"
-                          className="h-10 w-10 rounded-lg object-cover border border-white/10 shrink-0"
+                          className="h-10 w-10 rounded-control object-cover border border-hairline shrink-0"
                         />
                       ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-surface-raised text-action shrink-0">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-control bg-surface-raised text-action shrink-0">
                           <FiPaperclip className="h-4 w-4" />
                         </div>
                       )}
@@ -783,7 +783,7 @@ export default function ContactPageClient() {
                         <p className="text-xs font-medium text-fg truncate">
                           {file.name}
                         </p>
-                        <p className="font-mono text-[10px] text-action mt-0.5">
+                        <p className="font-mono text-xs text-action mt-0.5">
                           {(file.size / (1024 * 1024)).toFixed(2)} MB
                         </p>
                       </div>
@@ -792,7 +792,7 @@ export default function ContactPageClient() {
                     <button
                       type="button"
                       onClick={removeFile}
-                      className="p-1.5 rounded-lg text-fg-secondary hover:text-danger hover:bg-white/[0.05] transition-colors cursor-pointer"
+                      className="p-1.5 rounded-control text-fg-secondary hover:text-danger hover:bg-tint-2 transition-colors cursor-pointer"
                       title="Remove file"
                     >
                       <FiX className="h-4 w-4" />
@@ -815,16 +815,16 @@ export default function ContactPageClient() {
                   value={referenceUrl}
                   onChange={(e) => setReferenceUrl(e.target.value)}
                   placeholder="Or paste cloud folder link (Google Drive, Dropbox, Pinterest)..."
-                  className="w-full rounded-xl border border-white/10 bg-surface-raised/40 hover:border-white/20 pl-3.5 pr-9 py-2 text-xs text-fg placeholder:text-fg-secondary/50 outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
+                  className="w-full rounded-control border border-hairline bg-surface-raised/40 hover:border-hairline-strong pl-3.5 pr-9 py-2 text-xs text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                 />
-                <FiExternalLink className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-secondary/40 pointer-events-none" />
+                <FiExternalLink className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
               </div>
             </div>
 
             {/* Feedback Alert */}
             {feedback.visible && (
               <div
-                className={`p-3.5 rounded-xl text-xs font-mono border ${
+                className={`p-3.5 rounded-tile text-xs font-mono border ${
                   feedback.success
                     ? "bg-action-tintBg border-action-tintLine text-action-tintFg"
                     : "bg-red-950/40 border-red-800 text-red-200"
@@ -840,7 +840,7 @@ export default function ContactPageClient() {
                 id="submit-brief-btn"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-action px-7 py-2.5 text-xs sm:text-sm font-semibold text-canvas shadow-button-primary transition-all hover:bg-action-hover active:bg-action-pressed disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-action px-7 py-2.5 text-xs sm:text-sm font-semibold text-canvas shadow-glow transition-all hover:bg-action-hover active:bg-action-pressed disabled:opacity-50 cursor-pointer"
               >
                 <span>
                   {isSubmitting
@@ -859,7 +859,7 @@ export default function ContactPageClient() {
       {/* ========================================================================= */}
       {/* 2. RECENT STUDIO WORK (AT THE BOTTOM AS PROOF / INSPIRATION)              */}
       {/* ========================================================================= */}
-      <section className="mt-16 sm:mt-24 pt-10 border-t border-white/[0.08]">
+      <section className="mt-16 sm:mt-24 pt-10 border-t border-hairline">
           <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <h2 className="text-lg sm:text-2xl font-semibold tracking-[-0.02em] text-fg font-sans">
@@ -883,23 +883,23 @@ export default function ContactPageClient() {
               <div
                 key={idx}
                 onClick={() => selectProjectFromShowcase(project.type, project.scope)}
-                className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-surface/30 p-5 hover:border-action/40 hover:bg-surface/50 transition-all cursor-pointer flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-tile border border-hairline bg-surface/30 p-5 hover:border-action/40 hover:bg-surface/50 transition-all cursor-pointer flex flex-col justify-between"
               >
                 {/* Architectural Preview Container */}
-                <div className={`h-36 rounded-lg bg-gradient-to-br ${project.gradient} border border-white/[0.06] mb-4 flex flex-col items-center justify-center p-4 relative overflow-hidden group-hover:border-action/30 transition-colors`}>
+                <div className={`h-36 rounded-control bg-gradient-to-br ${project.gradient} border border-hairline mb-4 flex flex-col items-center justify-center p-4 relative overflow-hidden group-hover:border-action/30 transition-colors`}>
                   <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px] pointer-events-none" />
-                  <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-surface/70 text-fg-secondary group-hover:text-action group-hover:scale-105 group-hover:border-action/40 transition-all shadow-inner">
+                  <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-control border border-hairline bg-surface/70 text-fg-secondary group-hover:text-action group-hover:scale-105 group-hover:border-action/40 transition-all">
                     {project.category.includes("Interior") && <FiGrid className="h-5 w-5" />}
                     {project.category.includes("Exterior") && <FiHome className="h-5 w-5" />}
                     {project.type === "single-model" && <FiBox className="h-5 w-5" />}
                   </div>
-                  <span className="relative z-10 font-mono text-[10px] text-fg-secondary/70 uppercase tracking-wider mt-2.5">
+                  <span className="relative z-10 font-mono text-[11px] text-fg-muted uppercase tracking-wide mt-2.5">
                     {project.tag}
                   </span>
                 </div>
 
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-action block mb-1">
+                  <span className="font-mono text-[11px] uppercase tracking-wide text-action block mb-1">
                     {project.category}
                   </span>
                   <h3 className="text-sm font-semibold text-fg group-hover:text-action transition-colors">
@@ -910,7 +910,7 @@ export default function ContactPageClient() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-fg-secondary group-hover:text-action transition-colors">
+                <div className="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-[11px] font-mono text-fg-secondary group-hover:text-action transition-colors">
                   <span>Commission similar</span>
                   <FiArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

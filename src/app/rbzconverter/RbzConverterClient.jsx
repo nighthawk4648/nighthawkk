@@ -92,7 +92,7 @@ export default function RbzConverterClient() {
   return (
     <div className="w-full max-w-4xl mx-auto">
       {/* Tool Main Card */}
-      <div className="relative rounded-[28px] bg-surface/80 border border-line p-6 sm:p-10 shadow-2xl backdrop-blur-md mb-12">
+      <div className="relative rounded-panel bg-surface/80 border border-line p-6 sm:p-10 backdrop-blur-md mb-12">
         <div className="max-w-2xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
@@ -126,7 +126,7 @@ export default function RbzConverterClient() {
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`relative border-2 border-dashed rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition-all duration-300 ${
+              className={`relative border-2 border-dashed rounded-tile p-8 sm:p-10 text-center cursor-pointer transition-all duration-300 ${
                 isDragging
                   ? "border-action bg-action/10 scale-[1.01]"
                   : file
@@ -136,7 +136,7 @@ export default function RbzConverterClient() {
             >
               <div className="flex flex-col items-center justify-center gap-3">
                 <div
-                  className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-colors ${
+                  className={`w-14 h-14 rounded-tile flex items-center justify-center transition-colors ${
                     file
                       ? "bg-action/20 text-action"
                       : "bg-surface-raised text-fg-secondary"
@@ -177,14 +177,14 @@ export default function RbzConverterClient() {
 
             {/* Status messages */}
             {status === "error" && (
-              <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-danger/10 border border-danger/30 text-danger text-xs font-mono">
+              <div className="flex items-center gap-2.5 p-3.5 rounded-tile bg-danger/10 border border-danger/30 text-danger text-xs font-mono">
                 <FiAlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{errorMessage || "An error occurred."}</span>
               </div>
             )}
 
             {status === "success" && (
-              <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-action/10 border border-action/30 text-action text-xs font-mono">
+              <div className="flex items-center gap-2.5 p-3.5 rounded-tile bg-action/10 border border-action/30 text-action text-xs font-mono">
                 <FiCheckCircle className="w-4 h-4 flex-shrink-0" />
                 <span>
                   Converted successfully! Your download has started automatically.
@@ -196,10 +196,10 @@ export default function RbzConverterClient() {
             <button
               type="submit"
               disabled={!file}
-              className={`w-full py-3.5 px-6 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg ${
+              className={`w-full py-3.5 px-6 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 ${
                 !file
-                  ? "bg-surface-raised text-fg-secondary/50 border border-line cursor-not-allowed"
-                  : "bg-action hover:bg-action-hover active:bg-action-pressed text-canvas shadow-action/20 hover:scale-[1.01] cursor-pointer"
+                  ? "bg-surface-raised text-fg-muted border border-line cursor-not-allowed"
+                  : "bg-action hover:bg-action-hover active:bg-action-pressed text-canvas shadow-glow hover:scale-[1.01] cursor-pointer"
               }`}
             >
               <FiDownload className="w-4 h-4" />
@@ -211,9 +211,9 @@ export default function RbzConverterClient() {
 
       {/* Guide Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="p-5 rounded-2xl bg-surface/60 border border-line flex flex-col justify-between">
+        <div className="p-5 rounded-tile bg-surface/60 border border-line flex flex-col justify-between">
           <div className="flex items-center gap-3 mb-3">
-            <span className="w-7 h-7 rounded-lg bg-surface-raised border border-line flex items-center justify-center font-mono text-xs text-action font-bold">
+            <span className="w-7 h-7 rounded-control bg-surface-raised border border-line flex items-center justify-center font-mono text-xs text-action font-bold">
               1
             </span>
             <h3 className="text-sm font-semibold text-fg">Prepare Zip</h3>
@@ -223,9 +223,9 @@ export default function RbzConverterClient() {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-surface/60 border border-line flex flex-col justify-between">
+        <div className="p-5 rounded-tile bg-surface/60 border border-line flex flex-col justify-between">
           <div className="flex items-center gap-3 mb-3">
-            <span className="w-7 h-7 rounded-lg bg-surface-raised border border-line flex items-center justify-center font-mono text-xs text-action font-bold">
+            <span className="w-7 h-7 rounded-control bg-surface-raised border border-line flex items-center justify-center font-mono text-xs text-action font-bold">
               2
             </span>
             <h3 className="text-sm font-semibold text-fg">Convert to RBZ</h3>
@@ -235,9 +235,9 @@ export default function RbzConverterClient() {
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-surface/60 border border-line flex flex-col justify-between">
+        <div className="p-5 rounded-tile bg-surface/60 border border-line flex flex-col justify-between">
           <div className="flex items-center gap-3 mb-3">
-            <span className="w-7 h-7 rounded-lg bg-surface-raised border border-line flex items-center justify-center font-mono text-xs text-action font-bold">
+            <span className="w-7 h-7 rounded-control bg-surface-raised border border-line flex items-center justify-center font-mono text-xs text-action font-bold">
               3
             </span>
             <h3 className="text-sm font-semibold text-fg">Install in SketchUp</h3>

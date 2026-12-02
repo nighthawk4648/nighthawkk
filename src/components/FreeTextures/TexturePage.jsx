@@ -15,9 +15,9 @@ import InFeedAd from "@/components/Shared/GoogleAdsense/InFeedAd";
 import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
 
 const card =
-  "bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-5 sm:p-7 shadow-2xl shadow-black/40 overflow-hidden relative";
+  "bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-5 sm:p-7 overflow-hidden relative";
 const row =
-  "bg-white/[0.03] backdrop-blur-md border border-white/[0.08] py-2.5 px-3.5 rounded-xl flex items-center justify-between";
+  "bg-tint-1 backdrop-blur-md border border-hairline py-2.5 px-3.5 rounded-control flex items-center justify-between";
 
 export default function TexturePage({ texture, category, sub, list }) {
   const { id, name } = texture;
@@ -52,15 +52,15 @@ export default function TexturePage({ texture, category, sub, list }) {
           <Link href="/" className="hover:text-action transition-colors">
             Home
           </Link>
-          <span className="text-line-control">/</span>
+          <span className="text-fg-muted">/</span>
           <Link href={categoryPath(category)} className="hover:text-action transition-colors">
             {category.name}
           </Link>
-          <span className="text-line-control">/</span>
+          <span className="text-fg-muted">/</span>
           <Link href={subCategoryPath(category, sub)} className="hover:text-action transition-colors">
             {sub.name}
           </Link>
-          <span className="text-line-control">/</span>
+          <span className="text-fg-muted">/</span>
           <span className="text-fg font-medium truncate max-w-[220px] sm:max-w-none">{name}</span>
         </nav>
 
@@ -70,7 +70,7 @@ export default function TexturePage({ texture, category, sub, list }) {
         {/* One DOM order (picture, card, info) so phones read in that order; on lg the card sits in the right column */}
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-8 items-start">
           {image && (
-            <div className="lg:col-span-8 bg-surface/50 border border-line rounded-2xl overflow-hidden shadow-2xl">
+            <div className="lg:col-span-8 bg-surface/50 border border-line rounded-panel overflow-hidden">
               {/* Plain img: loads straight from the Poly Haven CDN and keeps our image optimizer out of it */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={image} width={1024} height={1024} alt={name} className="w-full h-auto max-h-[70vh] object-contain" />
@@ -84,7 +84,7 @@ export default function TexturePage({ texture, category, sub, list }) {
                 <p className="mt-2 text-xs text-fg-secondary">Created by {authors.join(", ")}</p>
               )}
 
-              <div className="mt-5 pt-4 border-t border-white/[0.08] space-y-2.5 font-mono text-xs">
+              <div className="mt-5 pt-4 border-t border-hairline space-y-2.5 font-mono text-xs">
                 {size && (
                   <div className={row}>
                     <span className="text-fg-secondary">Real size</span>
@@ -109,7 +109,7 @@ export default function TexturePage({ texture, category, sub, list }) {
                 <TextureDownload id={id} name={name} />
               </div>
 
-              <div className="mt-5 pt-4 border-t border-white/[0.08] text-xs text-fg-secondary space-y-1">
+              <div className="mt-5 pt-4 border-t border-hairline text-xs text-fg-secondary space-y-1">
                 <p>
                   Powered by{" "}
                   <a
@@ -134,7 +134,7 @@ export default function TexturePage({ texture, category, sub, list }) {
             </div>
 
             <div className={`${card} space-y-3.5`}>
-              <h2 className="text-xs font-mono uppercase tracking-wider text-action font-semibold">
+              <h2 className="text-xs font-mono uppercase tracking-wide text-action font-semibold">
                 How to use it in SketchUp
               </h2>
               <ol className="list-decimal pl-5 space-y-2 text-sm text-fg-secondary leading-relaxed">

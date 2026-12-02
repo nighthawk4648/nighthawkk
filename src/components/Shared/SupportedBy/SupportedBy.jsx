@@ -53,7 +53,7 @@ const SupportedBy = ({ supportedby = [] }) => {
               {partnerImages.map((imgPath, imgIdx) => (
                 <div
                   key={imgIdx}
-                  className="group/card relative flex items-center justify-center w-full h-12 xs:h-14 sm:h-32 lg:h-40 px-1.5 py-1 sm:px-6 sm:py-5 rounded-lg sm:rounded-2xl border border-line/60 bg-surface/25 backdrop-blur-md hover:bg-surface/60 hover:border-action/50 transition-all duration-300 shadow-sm hover:shadow-[0_0_30px_-4px_rgba(79,219,134,0.24)]"
+                  className="group/card relative flex items-center justify-center w-full h-12 xs:h-14 sm:h-32 lg:h-40 px-1.5 py-1 sm:px-6 sm:py-5 rounded-tile border border-line/60 bg-surface/25 backdrop-blur-md hover:bg-surface/60 hover:border-action/50 transition-all duration-300 hover:shadow-glow"
                 >
                   {/* Blueprint CAD corner ticks (desktop only to keep mobile logo area clean) */}
                   <span className="hidden sm:inline absolute top-2.5 left-2.5 text-[11px] font-mono leading-none text-line group-hover/card:text-action/50 transition-colors pointer-events-none select-none">

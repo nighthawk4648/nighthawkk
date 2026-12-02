@@ -34,7 +34,7 @@ export default function BlogGutterAd({
       {items.map((index) => (
         <div key={`${position}-ad-${index}`} className="flex flex-col w-full">
           <div className="flex items-center justify-between mb-2 px-1">
-            <span className="font-mono text-[9px] uppercase tracking-wider text-fg-secondary/50 font-medium">
+            <span className="font-mono text-[11px] uppercase tracking-wide text-fg-muted font-medium">
               Advertisement
             </span>
           </div>

@@ -374,7 +374,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
       {/* Toast Notification */}
       {toast && (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none animate-fadeIn">
-          <div className="px-4 py-2.5 rounded-xl text-xs font-mono bg-surface-raised border border-line text-fg shadow-2xl flex items-center gap-2 pointer-events-auto">
+          <div className="px-4 py-2.5 rounded-tile text-xs font-mono bg-surface-raised border border-line text-fg shadow-float flex items-center gap-2 pointer-events-auto">
             <span
               className={`w-2 h-2 rounded-full ${
                 toast.type === "success" ? "bg-action" : "bg-action/60"
@@ -395,21 +395,21 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
             <Link href="/" className="hover:text-action transition-colors">
               Home
             </Link>
-            <span className="text-line-control">/</span>
+            <span className="text-fg-muted">/</span>
             <Link
               href={`/${categorySlug}-${categoryId}`}
               className="hover:text-action transition-colors truncate max-w-[150px] sm:max-w-none"
             >
               {categoryName}
             </Link>
-            <span className="text-line-control">/</span>
+            <span className="text-fg-muted">/</span>
             <Link
               href={`/${categorySlug}-${categoryId}/${subCategorySlug}-${subCategoryId}`}
               className="hover:text-action transition-colors truncate max-w-[170px] sm:max-w-none"
             >
               {subCategoryName}
             </Link>
-            <span className="text-line-control">/</span>
+            <span className="text-fg-muted">/</span>
             <span className="text-fg font-medium truncate max-w-[220px] sm:max-w-none">
               {assetDetails?.name}
             </span>
@@ -418,7 +418,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           {/* Right: Back to Models Button */}
           <Link
             href={`/${categorySlug}-${categoryId}/${subCategorySlug}-${subCategoryId}`}
-            className="inline-flex items-center gap-1.5 bg-surface hover:bg-surface-raised border border-line hover:border-action/40 text-fg-secondary hover:text-fg rounded-lg px-3.5 py-1.5 text-xs font-mono transition-all shadow-sm"
+            className="inline-flex items-center gap-1.5 bg-surface hover:bg-surface-raised border border-line hover:border-action/40 text-fg-secondary hover:text-fg rounded-control px-3.5 py-1.5 text-xs font-mono transition-all"
           >
             <FiArrowLeft className="w-3.5 h-3.5 text-action" />
             <span>Back to {subCategoryName}</span>
@@ -437,13 +437,13 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           <div className="lg:col-span-8 flex flex-col gap-5">
 
             {/* 3D Viewport Stage Container */}
-            <div className="bg-surface/50 border border-line rounded-2xl overflow-hidden shadow-2xl relative">
+            <div className="bg-surface/50 border border-line rounded-panel overflow-hidden relative">
               
               {/* Top Floating Controls (Shader modes - hidden on mobile) */}
               <div className="absolute top-4 inset-x-4 z-20 hidden sm:flex items-center justify-start pointer-events-none">
                 
                 {/* Top-Left Floating Control Bar (Shader modes) */}
-                <div className="bg-surface-raised/90 backdrop-blur-md border border-line p-1 rounded-xl flex items-center gap-1 shadow-lg pointer-events-auto">
+                <div className="bg-surface-raised/90 backdrop-blur-md border border-line p-1 rounded-full flex items-center gap-1 pointer-events-auto">
                   {/* Render Mode */}
                   <button
                     type="button"
@@ -451,9 +451,9 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       setShaderMode("beauty");
                       showToast("Mode: Render");
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-all ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-all ${
                       shaderMode === "beauty"
-                        ? "bg-fg text-canvas shadow-sm font-semibold"
+                        ? "bg-fg text-canvas font-semibold"
                         : "text-fg-secondary hover:text-fg hover:bg-surface/60"
                     }`}
                   >
@@ -467,9 +467,9 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       setShaderMode("clay");
                       showToast("Mode: Viewport");
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-all ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-all ${
                       shaderMode === "clay"
-                        ? "bg-fg text-canvas shadow-sm font-semibold"
+                        ? "bg-fg text-canvas font-semibold"
                         : "text-fg-secondary hover:text-fg hover:bg-surface/60"
                     }`}
                   >
@@ -483,9 +483,9 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       setShaderMode("wireframe");
                       showToast("Mode: Wireframe");
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-medium transition-all ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-all ${
                       shaderMode === "wireframe"
-                        ? "bg-fg text-canvas shadow-sm font-semibold"
+                        ? "bg-fg text-canvas font-semibold"
                         : "text-fg-secondary hover:text-fg hover:bg-surface/60"
                     }`}
                   >
@@ -522,7 +522,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   <button
                     type="button"
                     onClick={handlePrevAngle}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white/80 hover:text-white border border-white/15 backdrop-blur-md hidden sm:flex items-center justify-center transition-all shadow-xl hover:scale-110 active:scale-95 cursor-pointer"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white/80 hover:text-white border border-hairline-strong backdrop-blur-md hidden sm:flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
                     aria-label="Previous camera angle"
                     title="Previous Angle (← key)"
                   >
@@ -535,7 +535,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   <button
                     type="button"
                     onClick={handleNextAngle}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white/80 hover:text-white border border-white/15 backdrop-blur-md hidden sm:flex items-center justify-center transition-all shadow-xl hover:scale-110 active:scale-95 cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/90 text-white/80 hover:text-white border border-hairline-strong backdrop-blur-md hidden sm:flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
                     aria-label="Next camera angle"
                     title="Next Angle (→ key)"
                   >
@@ -544,7 +544,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 )}
 
                 {/* Stage Zoom & Fullscreen Toolbar (Zoom hidden on mobile, Fullscreen accessible) */}
-                <div className="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md border border-white/15 rounded-lg p-1 shadow-2xl">
+                <div className="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/70 backdrop-blur-md border border-hairline-strong rounded-tile p-1 shadow-float">
                   {/* Desktop Zoom Toolbar */}
                   <div className="hidden sm:flex items-center gap-1.5">
                     {/* Zoom Out */}
@@ -552,7 +552,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       type="button"
                       onClick={() => handleZoomChange(-0.5)}
                       disabled={zoomLevel <= 1}
-                      className="p-1.5 rounded-md text-fg-secondary hover:text-fg hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                      className="p-1.5 rounded-control text-fg-secondary hover:text-fg hover:bg-tint-3 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                       title="Zoom Out"
                     >
                       <FiZoomOut className="w-4 h-4" />
@@ -568,7 +568,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       type="button"
                       onClick={() => handleZoomChange(0.5)}
                       disabled={zoomLevel >= 3}
-                      className="p-1.5 rounded-md text-fg-secondary hover:text-fg hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                      className="p-1.5 rounded-control text-fg-secondary hover:text-fg hover:bg-tint-3 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                       title="Zoom In"
                     >
                       <FiZoomIn className="w-4 h-4" />
@@ -579,21 +579,21 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       <button
                         type="button"
                         onClick={handleResetZoom}
-                        className="p-1.5 rounded-md text-fg-secondary hover:text-fg hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-control text-fg-secondary hover:text-fg hover:bg-tint-3 transition-colors cursor-pointer"
                         title="Reset Zoom"
                       >
                         <FiRotateCcw className="w-3.5 h-3.5" />
                       </button>
                     )}
 
-                    <div className="w-px h-4 bg-white/20 my-auto mx-0.5" />
+                    <div className="w-px h-4 bg-tint-4 my-auto mx-0.5" />
                   </div>
 
                   {/* Fullscreen Inspect Button */}
                   <button
                     type="button"
                     onClick={() => setIsFullscreen(true)}
-                    className="p-1.5 rounded-md text-fg-secondary hover:text-action hover:bg-white/10 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-control text-fg-secondary hover:text-action hover:bg-tint-3 transition-colors cursor-pointer"
                     aria-label="Fullscreen inspection"
                     title="Fullscreen Lightbox Inspection"
                   >
@@ -630,7 +630,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 {/* Angle Switching Loading Pill Indicator */}
                 {isAngleLoading && (
                   <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-                    <div className="bg-black/75 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/15 shadow-2xl flex items-center gap-2 text-xs font-mono text-fg animate-in fade-in duration-150">
+                    <div className="bg-black/75 backdrop-blur-md px-3.5 py-2 rounded-tile border border-hairline-strong shadow-float flex items-center gap-2 text-xs font-mono text-fg animate-in fade-in duration-150">
                       <FiLoader className="w-3.5 h-3.5 animate-spin text-action" />
                       <span>Loading angle...</span>
                     </div>
@@ -640,7 +640,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 
               {/* Bottom Angle Carousel */}
               <div className="p-3 bg-surface/70 border-t border-line flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <span className="text-[10px] font-mono uppercase text-fg-secondary/70 mr-1 hidden sm:inline">
+                <span className="text-[11px] font-mono uppercase text-fg-muted mr-1 hidden sm:inline">
                   Camera:
                 </span>
                 {displayImages.slice(0, 5).map((img, idx) => (
@@ -653,9 +653,9 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                         showToast(`Switched to Camera Angle #${idx + 1}`);
                       }
                     }}
-                    className={`w-12 h-9 rounded overflow-hidden border-2 transition-all hover:scale-105 relative bg-canvas ${
+                    className={`w-12 h-9 rounded-control overflow-hidden border-2 transition-all hover:scale-105 relative bg-canvas ${
                       activeImageIndex === idx
-                        ? "border-action shadow-md"
+                        ? "border-action"
                         : "border-line hover:border-line-control"
                     }`}
                     title={img?.alt || `Angle #${idx + 1}`}
@@ -680,18 +680,18 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 
             {/* Model Description & Specifications Card */}
             {assetDetails?.short_description && (
-              <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-5 sm:p-7 shadow-2xl shadow-black/40 overflow-hidden relative space-y-3.5">
+              <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-5 sm:p-7 overflow-hidden relative space-y-3.5">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
                 {/* Header */}
-                <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.08] relative z-10">
+                <div className="flex items-center justify-between pb-3.5 border-b border-hairline relative z-10">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-action" />
-                    <h2 className="text-xs font-mono uppercase tracking-wider text-action font-semibold flex items-center gap-2">
+                    <h2 className="text-xs font-mono uppercase tracking-wide text-action font-semibold flex items-center gap-2">
                       <FiFileText className="w-3.5 h-3.5" />
                       Model Description
                     </h2>
                   </div>
-                  <span className="text-[10px] font-mono text-fg-secondary/70 uppercase">
+                  <span className="text-[11px] font-mono text-fg-muted uppercase">
                     Overview
                   </span>
                 </div>
@@ -722,7 +722,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     <button
                       type="button"
                       onClick={() => setIsDescExpanded((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/10 border border-white/10 text-xs font-mono font-medium text-action transition-all cursor-pointer active:scale-95"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-tint-2 hover:bg-tint-3 border border-hairline text-xs font-mono font-medium text-action transition-all cursor-pointer active:scale-95"
                       aria-expanded={isDescExpanded}
                     >
                       <span>{isDescExpanded ? "See less" : "See more"}</span>
@@ -745,7 +745,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           <div className="lg:col-span-4 flex flex-col gap-6 sticky top-24">
 
             {/* Primary Download Card */}
-            <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-6 sm:p-7 shadow-2xl shadow-black/40 overflow-hidden relative">
+            <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-6 sm:p-7 overflow-hidden relative">
               
               {/* Subtle Specular Sheen & Glass Refraction */}
               <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
@@ -753,8 +753,8 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
               <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-action/[0.04] rounded-full blur-3xl pointer-events-none" />
 
               {/* Top Meta Row */}
-              <div className="flex items-center justify-between text-xs font-mono text-fg-secondary pb-3.5 border-b border-white/[0.08] relative z-10">
-                <span className="glass-panel px-3 py-1 rounded-full text-xs text-fg-secondary border border-white/10">
+              <div className="flex items-center justify-between text-xs font-mono text-fg-secondary pb-3.5 border-b border-hairline relative z-10">
+                <span className="glass-panel px-3 py-1 rounded-full text-xs text-fg-secondary border border-hairline">
                   ASSET #{assetDetails?.id || "SKP"}
                 </span>
                 {assetDetails?.access_type === "paid" ? (
@@ -776,9 +776,9 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
               </div>
 
               {/* 3-Row Technical Summary Stack */}
-              <div className="mt-5 pt-4 border-t border-white/[0.08] space-y-2.5 font-mono text-xs relative z-10">
+              <div className="mt-5 pt-4 border-t border-hairline space-y-2.5 font-mono text-xs relative z-10">
                 {/* Row 1: Size */}
-                <div className="bg-white/[0.03] backdrop-blur-md border border-white/[0.08] py-2.5 px-3.5 rounded-xl flex items-center justify-between hover:bg-white/[0.05] transition-colors">
+                <div className="bg-tint-1 backdrop-blur-md border border-hairline py-2.5 px-3.5 rounded-tile flex items-center justify-between hover:bg-tint-2 transition-colors">
                   <div className="flex items-center gap-2 text-fg-secondary">
                     <FiHardDrive className="w-3.5 h-3.5 text-action" />
                     <span>Size</span>
@@ -787,7 +787,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 </div>
 
                 {/* Row 2: Resolution */}
-                <div className="bg-white/[0.03] backdrop-blur-md border border-white/[0.08] py-2.5 px-3.5 rounded-xl flex items-center justify-between hover:bg-white/[0.05] transition-colors">
+                <div className="bg-tint-1 backdrop-blur-md border border-hairline py-2.5 px-3.5 rounded-tile flex items-center justify-between hover:bg-tint-2 transition-colors">
                   <div className="flex items-center gap-2 text-fg-secondary">
                     <FiLayers className="w-3.5 h-3.5 text-action" />
                     <span>Resolution</span>
@@ -798,7 +798,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 </div>
 
                 {/* Row 3: Format */}
-                <div className="bg-white/[0.03] backdrop-blur-md border border-white/[0.08] py-2.5 px-3.5 rounded-xl flex items-center justify-between hover:bg-white/[0.05] transition-colors">
+                <div className="bg-tint-1 backdrop-blur-md border border-hairline py-2.5 px-3.5 rounded-tile flex items-center justify-between hover:bg-tint-2 transition-colors">
                   <div className="flex items-center gap-2 text-fg-secondary">
                     <FiBox className="w-3.5 h-3.5 text-action" />
                     <span>Format</span>
@@ -809,20 +809,20 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 
               {/* Render Engine Compatibility Badges */}
               <div className="mt-4 relative z-10">
-                <span className="block text-[10px] font-mono uppercase tracking-wider text-fg-secondary/70 mb-1.5">
+                <span className="block text-[11px] font-mono uppercase tracking-wide text-fg-muted mb-1.5">
                   TESTED &amp; CALIBRATED FOR
                 </span>
                 <div className="flex flex-wrap gap-1.5 text-xs font-mono">
-                  <span className="glass-panel px-2.5 py-1 rounded-lg text-fg-secondary border border-white/10 text-xs font-mono bg-white/[0.02]">
+                  <span className="glass-panel px-2.5 py-1 rounded-full text-fg-secondary border border-hairline text-xs font-mono bg-tint-1">
                     V-Ray 6/7
                   </span>
-                  <span className="glass-panel px-2.5 py-1 rounded-lg text-fg-secondary border border-white/10 text-xs font-mono bg-white/[0.02]">
+                  <span className="glass-panel px-2.5 py-1 rounded-full text-fg-secondary border border-hairline text-xs font-mono bg-tint-1">
                     Enscape 4.0+
                   </span>
-                  <span className="glass-panel px-2.5 py-1 rounded-lg text-fg-secondary border border-white/10 text-xs font-mono bg-white/[0.02]">
+                  <span className="glass-panel px-2.5 py-1 rounded-full text-fg-secondary border border-hairline text-xs font-mono bg-tint-1">
                     D5 Render
                   </span>
-                  <span className="glass-panel px-2.5 py-1 rounded-lg text-fg-secondary border border-white/10 text-xs font-mono bg-white/[0.02]">
+                  <span className="glass-panel px-2.5 py-1 rounded-full text-fg-secondary border border-hairline text-xs font-mono bg-tint-1">
                     Lumion 3D
                   </span>
                 </div>
@@ -836,7 +836,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       type="button"
                       onClick={handleDownload}
                       disabled={isDownloading}
-                      className="w-full bg-gradient-to-r from-pro to-action hover:brightness-110 active:scale-[0.99] text-canvas font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-pro/10 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
+                      className="w-full bg-gradient-to-r from-pro to-action hover:brightness-110 active:scale-[0.99] text-canvas font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
                     >
                       <FiDownload className="w-4 h-4" />
                       <span>{isDownloading ? "Downloading..." : "Download PRO .SKP Model"}</span>
@@ -845,7 +845,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     <button
                       type="button"
                       onClick={() => setShowModal(true)}
-                      className="w-full bg-[#FF424D] hover:bg-[#E63A42] active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
+                      className="w-full bg-[#FF424D] hover:bg-[#E63A42] active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
                     >
                       <FiLock className="w-4 h-4" />
                       <span>{isBlocked ? "PRO access is paused" : isAdFreeOnly ? "Upgrade to Unlock" : "Get PRO to Unlock"}</span>
@@ -854,7 +854,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     <button
                       type="button"
                       onClick={() => setShowModal(true)}
-                      className={`w-full bg-[#FF424D] hover:bg-[#E63A42] active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans ${authLoading ? "auth-pending" : ""}`}
+                      className={`w-full bg-[#FF424D] hover:bg-[#E63A42] active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans ${authLoading ? "auth-pending" : ""}`}
                     >
                       <FiLock className="w-4 h-4" />
                       <span>Sign in to Unlock</span>
@@ -865,7 +865,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     type="button"
                     onClick={handleDownload}
                     disabled={isDownloading}
-                    className="w-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-action/20 flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
+                    className="w-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm py-3.5 px-4 rounded-full shadow-glow flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
                   >
                     <FiDownload className="w-4 h-4" />
                     <span>{isDownloading ? "Downloading..." : "Download"}</span>
@@ -875,21 +875,21 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
             </div>
 
             {/* 3D Asset License & Model Guarantee Card (Separates Download from Ad) */}
-            <div className="bg-surface/30 backdrop-blur-2xl border border-white/[0.08] rounded-panel p-4 sm:p-5 shadow-xl relative space-y-3">
-              <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+            <div className="bg-surface/30 backdrop-blur-2xl border border-hairline rounded-panel p-4 sm:p-5 relative space-y-3">
+              <div className="flex items-center justify-between pb-2.5 border-b border-hairline">
                 <div className="flex items-center gap-2">
                   <FiShield className="w-4 h-4 text-action" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-fg font-semibold">
+                  <span className="text-xs font-mono uppercase tracking-wide text-fg font-semibold">
                     License &amp; Geometry
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-action bg-action-tintBg border border-action-tintLine px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono text-action bg-action-tintBg border border-action-tintLine px-2 py-0.5 rounded-full">
                   Verified .SKP
                 </span>
               </div>
 
               {/* Highlighted 100% Human-Made Guarantee Badge */}
-              <div className="p-2.5 rounded-xl bg-action-tintBg/50 border border-action-tintLine flex items-start gap-2.5 shadow-xs">
+              <div className="p-2.5 rounded-tile bg-action-tintBg/50 border border-action-tintLine flex items-start gap-2.5">
                 <FiCheckCircle className="w-4 h-4 text-action shrink-0 mt-0.5" />
                 <span className="text-xs font-mono text-fg-secondary leading-relaxed">
                   <strong className="text-action font-semibold">100% Human-Made:</strong> Each model is handcrafted by 3D artists with clean quad topology — zero AI-generated meshes.
@@ -967,7 +967,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           onClick={() => setShowModal(false)}
         >
           <div
-            className="bg-surface/95 backdrop-blur-2xl border border-line rounded-panel p-6 sm:p-8 max-w-md w-full mx-4 shadow-2xl relative text-fg overflow-hidden"
+            className="bg-surface/95 backdrop-blur-2xl border border-line rounded-panel p-6 sm:p-8 max-w-md w-full mx-4 shadow-float relative text-fg overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1004,8 +1004,8 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
               </p>
 
               {!isBlocked && !freeLimit && (
-              <div className="rounded-xl border border-line bg-canvas/50 p-4 space-y-2.5">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-action font-semibold">
+              <div className="rounded-tile border border-line bg-canvas/50 p-4 space-y-2.5">
+                <h3 className="font-mono text-xs uppercase tracking-wide text-action font-semibold">
                   What PRO Members Receive:
                 </h3>
                 <ul className="text-xs font-mono text-fg-secondary space-y-2">
@@ -1030,7 +1030,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   <Link
                     href="/contact"
                     onClick={() => setShowModal(false)}
-                    className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg"
+                    className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Contact us</span>
                   </Link>
@@ -1041,17 +1041,17 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                         href={PATREON_MANAGE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full bg-[#FF424D] hover:bg-[#E63A42] text-white font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg"
+                        className="w-full bg-[#FF424D] hover:bg-[#E63A42] text-white font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all"
                       >
                         <span>Upgrade on Patreon</span>
                       </a>
                     ) : paymentProblem ? (
-                      <ManageBillingButton className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer" />
+                      <ManageBillingButton className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer" />
                     ) : (
                       <Link
                         href="/pricing"
                         onClick={() => setShowModal(false)}
-                        className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg"
+                        className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all"
                       >
                         <span>See plans</span>
                       </Link>
@@ -1076,7 +1076,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       setShowModal(false);
                       openAuth("login", here);
                     }}
-                    className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer"
+                    className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <span>{freeLimit ? "Sign in" : "Sign in or create an account"}</span>
                   </button>
@@ -1087,7 +1087,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                         setShowModal(false);
                         openAuth("signup", here);
                       }}
-                      className="w-full bg-surface-raised hover:bg-surface border border-line text-fg font-mono text-xs uppercase tracking-wider font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full bg-surface-raised hover:bg-surface border border-line text-fg font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <span>Create free account</span>
                     </button>
@@ -1110,7 +1110,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       setShowModal(false);
                       signOut();
                     }}
-                    className="text-fg-secondary/60 hover:text-danger text-xs font-mono transition-colors cursor-pointer text-center"
+                    className="text-fg-muted hover:text-danger text-xs font-mono transition-colors cursor-pointer text-center"
                   >
                     Log out / Switch account
                   </button>
@@ -1125,19 +1125,19 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
       {isFullscreen && (
         <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 select-none">
           {/* Top Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-white/10 relative z-30">
+          <div className="flex items-center justify-between pb-3 border-b border-hairline relative z-30">
             <div className="flex items-center gap-3 min-w-0">
               <h3 className="text-sm font-semibold text-fg truncate font-sans max-w-xs sm:max-w-md">
                 {assetDetails?.name}
               </h3>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-white/10 text-fg-secondary shrink-0">
+              <span className="px-2 py-0.5 rounded-tag text-[11px] font-mono bg-tint-3 text-fg-secondary shrink-0">
                 Angle {activeImageIndex + 1} of {displayImages.length}
               </span>
             </div>
 
             {/* Shaders + Close Button */}
             <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-1 bg-surface/60 border border-line rounded-lg p-1">
+              <div className="hidden sm:flex items-center gap-1 bg-surface/60 border border-line rounded-full p-1">
                 {[
                   { id: "beauty", label: "Render" },
                   { id: "clay", label: "Viewport" },
@@ -1147,9 +1147,9 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     key={id}
                     type="button"
                     onClick={() => setShaderMode(id)}
-                    className={`px-2.5 py-1 rounded text-xs font-mono transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
                       shaderMode === id
-                        ? "bg-fg text-canvas font-semibold shadow-sm"
+                        ? "bg-fg text-canvas font-semibold"
                         : "text-fg-secondary hover:text-fg"
                     }`}
                   >
@@ -1165,7 +1165,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   setZoomLevel(1);
                   setPanPosition({ x: 0, y: 0 });
                 }}
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-fg transition-all cursor-pointer"
+                className="p-2 rounded-control bg-tint-3 hover:bg-tint-4 text-fg transition-all cursor-pointer"
                 aria-label="Close fullscreen"
                 title="Close (Esc)"
               >
@@ -1192,7 +1192,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
               <button
                 type="button"
                 onClick={handlePrevAngle}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/70 hover:bg-black/95 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all shadow-2xl hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/70 hover:bg-black/95 text-white border border-hairline-strong backdrop-blur-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
                 aria-label="Previous angle"
                 title="Previous Angle (← key)"
               >
@@ -1205,7 +1205,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
               <button
                 type="button"
                 onClick={handleNextAngle}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/70 hover:bg-black/95 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all shadow-2xl hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/70 hover:bg-black/95 text-white border border-hairline-strong backdrop-blur-md flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
                 aria-label="Next angle"
                 title="Next Angle (→ key)"
               >
@@ -1239,7 +1239,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
             {/* Lightbox Angle Loading Pill Indicator */}
             {isAngleLoading && (
               <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
-                <div className="bg-black/75 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/15 shadow-2xl flex items-center gap-2 text-xs font-mono text-fg animate-in fade-in duration-150">
+                <div className="bg-black/75 backdrop-blur-md px-3.5 py-2 rounded-tile border border-hairline-strong shadow-float flex items-center gap-2 text-xs font-mono text-fg animate-in fade-in duration-150">
                   <FiLoader className="w-3.5 h-3.5 animate-spin text-action" />
                   <span>Loading angle...</span>
                 </div>
@@ -1248,7 +1248,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           </div>
 
           {/* Bottom Toolbar & Carousel */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-white/10 relative z-30">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-hairline relative z-30">
             {/* Angle Thumbnails */}
             <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
               {displayImages.map((img, idx) => (
@@ -1258,10 +1258,10 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   onClick={() => {
                     switchAngle(idx);
                   }}
-                  className={`w-14 h-10 rounded overflow-hidden border-2 transition-all relative shrink-0 cursor-pointer ${
+                  className={`w-14 h-10 rounded-control overflow-hidden border-2 transition-all relative shrink-0 cursor-pointer ${
                     activeImageIndex === idx
-                      ? "border-action shadow-lg scale-105"
-                      : "border-white/20 hover:border-white/50 opacity-60 hover:opacity-100"
+                      ? "border-action scale-105"
+                      : "border-hairline hover:border-hairline-strong opacity-60 hover:opacity-100"
                   }`}
                 >
                   <Image
@@ -1276,12 +1276,12 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
             </div>
 
             {/* Zoom Controls */}
-            <div className="flex items-center gap-2 bg-black/60 border border-white/15 rounded-lg p-1.5 shadow-xl shrink-0">
+            <div className="flex items-center gap-2 bg-black/60 border border-hairline-strong rounded-tile p-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => handleZoomChange(-0.5)}
                 disabled={zoomLevel <= 1}
-                className="p-1.5 rounded text-fg-secondary hover:text-fg hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+                className="p-1.5 rounded-control text-fg-secondary hover:text-fg hover:bg-tint-3 disabled:opacity-30 transition-colors cursor-pointer"
                 title="Zoom Out"
               >
                 <FiZoomOut className="w-4 h-4" />
@@ -1293,7 +1293,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 type="button"
                 onClick={() => handleZoomChange(0.5)}
                 disabled={zoomLevel >= 3}
-                className="p-1.5 rounded text-fg-secondary hover:text-fg hover:bg-white/10 disabled:opacity-30 transition-colors cursor-pointer"
+                className="p-1.5 rounded-control text-fg-secondary hover:text-fg hover:bg-tint-3 disabled:opacity-30 transition-colors cursor-pointer"
                 title="Zoom In"
               >
                 <FiZoomIn className="w-4 h-4" />
@@ -1302,7 +1302,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                 <button
                   type="button"
                   onClick={handleResetZoom}
-                  className="p-1.5 rounded text-fg-secondary hover:text-fg hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-control text-fg-secondary hover:text-fg hover:bg-tint-3 transition-colors cursor-pointer"
                   title="Reset Zoom"
                 >
                   <FiRotateCcw className="w-3.5 h-3.5" />
@@ -1319,7 +1319,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 // Sub-component for Extension Promotion Card inside Related Assets
 function ExtensionPromoCard() {
   return (
-    <article className="bg-surface border border-line hover:border-action/50 rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-md hover:shadow-xl relative">
+    <article className="bg-surface border border-line hover:border-action/50 rounded-tile overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:shadow-raise relative">
       <div>
         <Link
           href="/extension"
@@ -1329,20 +1329,20 @@ function ExtensionPromoCard() {
           <div className="absolute w-32 h-32 rounded-full bg-action/15 blur-2xl pointer-events-none group-hover:bg-action/25 transition-all duration-500" />
 
           {/* Centered Extension Icon / Visual */}
-          <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-action/10 border border-action/30 flex items-center justify-center text-action shadow-lg shadow-action/10 group-hover:scale-110 group-hover:border-action/60 transition-transform duration-300">
+          <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-control bg-action/10 border border-action/30 flex items-center justify-center text-action group-hover:scale-110 group-hover:border-action/60 transition-transform duration-300">
             <FiZap className="w-6 h-6 sm:w-7 sm:h-7 fill-action/20" />
           </div>
 
           {/* Top-Left Pricing Badge (matching Asset Card PRO/Free badge) */}
           <div className="absolute top-2 left-2 z-10 pointer-events-none">
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine shadow-sm flex items-center gap-1">
+            <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine flex items-center gap-1">
               <span>⚡</span> PLUGIN
             </span>
           </div>
 
           {/* Top-Right Version Chip */}
           <div className="absolute top-2 right-2 z-10 pointer-events-none">
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-white/5 text-fg-secondary/80 border border-white/10 shadow-sm">
+            <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-semibold bg-tint-2 text-fg-secondary border border-hairline">
               v{EXTENSION_VERSION}
             </span>
           </div>
@@ -1357,7 +1357,7 @@ function ExtensionPromoCard() {
             >
               Sketch shaper Plugin
             </h3>
-            <p className="text-[10px] text-fg-secondary truncate mt-0.5 font-mono">
+            <p className="text-xs text-fg-secondary truncate mt-0.5 font-mono">
               Direct SketchUp Library
             </p>
           </Link>
@@ -1368,7 +1368,7 @@ function ExtensionPromoCard() {
       <div className="p-2.5 pt-0">
         <Link
           href="/extension"
-          className="w-full block text-center bg-action/10 hover:bg-action text-action hover:text-canvas border border-action/30 hover:border-action text-[11px] font-mono font-medium py-1.5 rounded-lg transition-all shadow-sm"
+          className="w-full block text-center bg-action/10 hover:bg-action text-action hover:text-canvas border border-action/30 hover:border-action text-[11px] font-mono font-medium py-1.5 rounded-full transition-all"
         >
           Free Extension &rarr;
         </Link>
@@ -1395,7 +1395,7 @@ function RelatedAssetCard({
   });
 
   return (
-    <article className="bg-surface border border-line hover:border-action/40 rounded-xl overflow-hidden flex flex-col justify-between group transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5">
+    <article className="bg-surface border border-line hover:border-action/40 rounded-tile overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:shadow-raise hover:-translate-y-0.5">
       <div>
         <Link
           href={href}
@@ -1411,7 +1411,7 @@ function RelatedAssetCard({
               className="object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-fg-secondary/40 font-mono text-[10px]">
+            <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
               .SKP
             </div>
           )}
@@ -1419,11 +1419,11 @@ function RelatedAssetCard({
           {/* Top-Left Pricing Badge */}
           <div className="absolute top-2 left-2 z-10 pointer-events-none">
             {asset?.access_type === "paid" ? (
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-pro-tintBg text-pro border border-pro-tintLine shadow-sm">
+              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-pro-tintBg text-pro border border-pro-tintLine">
                 PRO
               </span>
             ) : (
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine shadow-sm">
+              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine">
                 Free
               </span>
             )}
@@ -1439,7 +1439,7 @@ function RelatedAssetCard({
             >
               {asset?.name}
             </h3>
-            <p className="text-[10px] text-fg-secondary truncate mt-0.5 font-mono">
+            <p className="text-xs text-fg-secondary truncate mt-0.5 font-mono">
               {assetSize}
             </p>
           </Link>
@@ -1449,7 +1449,7 @@ function RelatedAssetCard({
       <div className="p-2.5 pt-0">
         <Link
           href={href}
-          className="w-full block text-center bg-surface-raised hover:bg-surface border border-line text-fg text-[11px] font-mono py-1.5 rounded-lg transition-colors"
+          className="w-full block text-center bg-surface-raised hover:bg-surface border border-line text-fg text-[11px] font-mono py-1.5 rounded-full transition-colors"
         >
           Inspect Model &rarr;
         </Link>

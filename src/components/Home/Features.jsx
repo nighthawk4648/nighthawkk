@@ -57,10 +57,10 @@ export default function Features({ categories = [] }) {
             <Link
               key={category.id}
               href={categoryPath(category)}
-              className="w-[170px] xs:w-[180px] sm:w-auto sm:flex-1 flex-shrink-0 snap-start flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-5 lg:gap-6 p-3 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl lg:rounded-[22px] bg-surface/75 border border-line hover:border-action/50 transition-all duration-300 shadow-sm group cursor-pointer"
+              className="w-[170px] xs:w-[180px] sm:w-auto sm:flex-1 flex-shrink-0 snap-start flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-5 lg:gap-6 p-3 sm:p-5 lg:p-6 rounded-tile bg-surface/75 border border-line hover:border-action/50 transition-all duration-300 group cursor-pointer"
             >
               {/* Spherical Preview Orb (Scaled to 56px on mobile) */}
-              <div className="relative w-14 h-14 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-full overflow-hidden flex-shrink-0 border border-line-strong shadow-inner bg-canvas group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-14 h-14 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-full overflow-hidden flex-shrink-0 border border-line-strong bg-canvas group-hover:scale-105 transition-transform duration-300">
                 <Image
                   src={imageUrl}
                   alt={category.name || "Category preview"}
@@ -68,7 +68,7 @@ export default function Features({ categories = [] }) {
                   sizes="(max-width: 640px) 56px, (max-width: 1024px) 96px, 128px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 rounded-full shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] pointer-events-none" />
+                <div className="absolute inset-0 rounded-full pointer-events-none" />
               </div>
 
               {/* Content Container */}
@@ -91,7 +91,7 @@ export default function Features({ categories = [] }) {
 
                 {/* Desktop Action Button */}
                 <div className="hidden sm:block mt-4 pt-1">
-                  <span className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all bg-action hover:bg-action-hover active:bg-action-pressed text-canvas group-hover:scale-105">
+                  <span className="inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-semibold transition-all bg-action hover:bg-action-hover active:bg-action-pressed text-canvas group-hover:scale-105">
                     <span>Browse {category.name}</span>
                     <span className="ml-1.5" aria-hidden="true">
                       &rarr;

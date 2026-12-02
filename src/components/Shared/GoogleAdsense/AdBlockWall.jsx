@@ -196,7 +196,7 @@ export default function AdBlockWall() {
 
   return createPortal(
     <div ref={wallRef} role="dialog" aria-modal="true" aria-labelledby="adblock-wall-title" tabIndex={-1}>
-      <div className="relative my-auto w-full max-w-md rounded-[28px] border border-line bg-surface/95 p-6 text-fg shadow-2xl backdrop-blur-2xl sm:p-10">
+      <div className="relative my-auto w-full max-w-md rounded-panel border border-line bg-surface/95 p-6 text-fg shadow-float backdrop-blur-2xl sm:p-10">
         <h2 id="adblock-wall-title" className="text-xl font-semibold sm:text-2xl">
           Please turn off your ad blocker
         </h2>
@@ -208,13 +208,13 @@ export default function AdBlockWall() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="w-full cursor-pointer rounded-full bg-action px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-canvas shadow-lg transition-all hover:bg-action-hover"
+            className="w-full cursor-pointer rounded-full bg-action px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-canvas transition-all hover:bg-action-hover"
           >
             I turned it off, refresh
           </button>
           <Link
             href="/pricing"
-            className="flex w-full items-center justify-center rounded-full bg-[#FF424D] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#E63A42]"
+            className="flex w-full items-center justify-center rounded-full bg-[#FF424D] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-white transition-all hover:bg-[#E63A42]"
           >
             Go ad-free
           </Link>

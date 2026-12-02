@@ -323,7 +323,7 @@ export default function CatalogLayout({
         return (
           <span
             key={`ellipsis-${idx}`}
-            className="px-2 py-1 text-xs font-mono text-fg-secondary/50 select-none"
+            className="px-2 py-1 text-xs font-mono text-fg-muted select-none"
           >
             ...
           </span>
@@ -335,10 +335,10 @@ export default function CatalogLayout({
         <a
           key={pill}
           href={buildUrl(pill)}
-          className={`min-w-[34px] h-8 px-2.5 rounded-lg text-xs font-mono font-medium transition-all inline-flex items-center justify-center cursor-pointer ${
+          className={`min-w-[34px] h-8 px-2.5 rounded-control text-xs font-mono font-medium transition-all inline-flex items-center justify-center cursor-pointer ${
             isCurrent
-              ? "bg-action text-black font-bold shadow-md shadow-action/25 border border-action"
-              : "bg-canvas/60 text-fg-secondary hover:text-fg hover:bg-white/10 border border-white/10"
+              ? "bg-action text-black font-bold border border-action"
+              : "bg-canvas/60 text-fg-secondary hover:text-fg hover:bg-tint-3 border border-hairline"
           }`}
           aria-label={`Page ${pill}`}
           aria-current={isCurrent ? "page" : undefined}
@@ -356,14 +356,14 @@ export default function CatalogLayout({
       <Link
         href="/sketchup-3d-models-3"
         onClick={() => onItemClick?.()}
-        className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all ${
+        className={`flex items-center justify-between px-3 py-2 rounded-control text-sm transition-all ${
           !activeCategoryId && !activeSubCategoryId
-            ? "bg-white/10 text-fg font-semibold shadow-inner"
-            : "text-fg-secondary hover:text-fg hover:bg-white/[0.04]"
+            ? "bg-tint-3 text-fg font-semibold"
+            : "text-fg-secondary hover:text-fg hover:bg-tint-2"
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-md bg-action-tintBg border border-action-tintLine flex items-center justify-center text-xs font-mono text-action shrink-0 shadow-sm">
+          <div className="w-7 h-7 rounded-control bg-action-tintBg border border-action-tintLine flex items-center justify-center text-xs font-mono text-action shrink-0">
             ★
           </div>
           <span className="truncate font-sans font-medium">All Assets</span>
@@ -387,10 +387,10 @@ export default function CatalogLayout({
         return (
           <div key={cat.id} className="space-y-0.5">
             <div
-              className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-sm transition-all group ${
+              className={`flex items-center justify-between px-2.5 py-2 rounded-control text-sm transition-all group ${
                 isCatActive && !activeSubCategoryId
-                  ? "bg-white/10 text-fg font-semibold shadow-inner"
-                  : "text-fg-secondary hover:text-fg hover:bg-white/[0.04]"
+                  ? "bg-tint-3 text-fg font-semibold"
+                  : "text-fg-secondary hover:text-fg hover:bg-tint-2"
               }`}
             >
               <Link
@@ -398,7 +398,7 @@ export default function CatalogLayout({
                 onClick={() => onItemClick?.()}
                 className="flex items-center gap-2.5 min-w-0 flex-1"
               >
-                <div className="w-7 h-7 rounded-md overflow-hidden bg-canvas/60 border border-white/10 shrink-0 relative flex items-center justify-center shadow-sm">
+                <div className="w-7 h-7 rounded-control overflow-hidden bg-canvas/60 border border-hairline shrink-0 relative flex items-center justify-center">
                   {cat.image ? (
                     <Image
                       src={getOriginalImageUrl(cat.image)}
@@ -408,7 +408,7 @@ export default function CatalogLayout({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-[10px] font-mono text-fg-secondary/60">
+                    <span className="text-xs font-mono text-fg-muted">
                       3D
                     </span>
                   )}
@@ -426,7 +426,7 @@ export default function CatalogLayout({
                   <button
                     type="button"
                     onClick={(e) => toggleCategoryExpand(cat.id, e)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer text-fg-secondary"
+                    className="w-8 h-8 rounded-control flex items-center justify-center hover:bg-tint-3 transition-colors cursor-pointer text-fg-secondary"
                     aria-label="Toggle subcategories"
                   >
                     {isExpanded ? (
@@ -441,7 +441,7 @@ export default function CatalogLayout({
 
             {/* Subcategories Accordion Indent */}
             {isExpanded && subCount > 0 && (
-              <div className="ml-8 pl-3 border-l border-white/10 space-y-1 pt-1 pb-1.5">
+              <div className="ml-8 pl-3 border-l border-hairline space-y-1 pt-1 pb-1.5">
                 {cat.sub_categories.map((sub) => {
                   const isSubActive =
                     Number(sub.id) === Number(activeSubCategoryId);
@@ -452,14 +452,14 @@ export default function CatalogLayout({
                       key={sub.id}
                       href={subCategoryPath(cat, sub)}
                       onClick={() => onItemClick?.()}
-                      className={`flex items-center justify-between py-1.5 px-2.5 rounded-md text-xs transition-all ${
+                      className={`flex items-center justify-between py-1.5 px-2.5 rounded-control text-xs transition-all ${
                         isSubActive
-                          ? "bg-action-tintBg text-action font-semibold shadow-sm"
-                          : "text-fg-secondary hover:text-fg hover:bg-white/[0.04]"
+                          ? "bg-action-tintBg text-action font-semibold"
+                          : "text-fg-secondary hover:text-fg hover:bg-tint-2"
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-5 h-5 rounded overflow-hidden bg-canvas/60 border border-white/10 shrink-0 relative flex items-center justify-center shadow-sm">
+                        <div className="w-5 h-5 rounded-tag overflow-hidden bg-canvas/60 border border-hairline shrink-0 relative flex items-center justify-center">
                           {sub.image ? (
                             <Image
                               src={getOriginalImageUrl(sub.image)}
@@ -469,14 +469,14 @@ export default function CatalogLayout({
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <span className="text-[8px] font-mono text-fg-secondary/50">
+                            <span className="text-xs font-mono text-fg-muted">
                               3D
                             </span>
                           )}
                         </div>
                         <span className="truncate font-sans">{sub.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono ml-1 text-fg-secondary/80 shrink-0">
+                      <span className="text-xs font-mono ml-1 text-fg-secondary shrink-0">
                         {subAssetCount}
                       </span>
                     </Link>
@@ -494,10 +494,10 @@ export default function CatalogLayout({
   const sidebarContent = (
     <div className="space-y-4">
       {/* Category Tree Box */}
-      <div className="rounded-xl p-3 border border-white/[0.08] bg-surface/40 backdrop-blur-2xl shadow-xl">
+      <div className="rounded-tile p-3 border border-hairline bg-surface/40 backdrop-blur-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/[0.06]">
-          <span className="text-xs font-mono tracking-wider uppercase text-fg-secondary font-semibold">
+        <div className="flex items-center justify-between pb-2 mb-2 border-b border-hairline">
+          <span className="text-xs font-mono tracking-wide uppercase text-fg-secondary font-semibold">
             Categories
           </span>
           <button
@@ -557,7 +557,7 @@ export default function CatalogLayout({
               >
                 <button
                   type="submit"
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-secondary/70 hover:text-action transition-colors cursor-pointer p-0.5"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-muted hover:text-action transition-colors cursor-pointer p-0.5"
                   aria-label="Submit search"
                 >
                   <FiSearch className="w-4 h-4" />
@@ -573,13 +573,13 @@ export default function CatalogLayout({
                   }
                   value={searchInputValue}
                   onChange={(e) => setSearchInputValue(e.target.value)}
-                  className="w-full h-full bg-surface/40 backdrop-blur-md border border-white/10 hover:border-white/20 focus:border-action/60 focus:ring-1 focus:ring-action/25 rounded-xl pl-10 pr-9 text-base sm:text-xs text-fg placeholder:text-fg-secondary/50 font-sans focus:outline-none transition-all shadow-inner"
+                  className="w-full h-full bg-surface/40 backdrop-blur-md border border-hairline hover:border-hairline-strong focus:border-action/60 focus:ring-1 focus:ring-action/25 rounded-control pl-10 pr-9 text-base sm:text-xs text-fg placeholder:text-fg-muted font-sans focus:outline-none transition-all"
                 />
                 {searchInputValue && (
                   <button
                     type="button"
                     onClick={handleClearSearch}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-fg-secondary hover:text-fg hover:bg-white/10 rounded-full transition-colors cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-fg-secondary hover:text-fg hover:bg-tint-3 rounded-full transition-colors cursor-pointer"
                     aria-label="Clear search"
                   >
                     <FiX className="w-3.5 h-3.5" />
@@ -592,15 +592,15 @@ export default function CatalogLayout({
                 {/* "All Models" Brick */}
                 <Link
                   href="/sketchup-3d-models-3"
-                  className={`min-h-[36px] py-2 px-3 rounded-xl text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`min-h-[36px] py-2 px-3 rounded-full text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
                     !activeCategoryId && !activeSubCategoryId
-                      ? "bg-action text-black font-semibold shadow-md shadow-action/25 border border-action"
-                      : "bg-surface/50 border border-white/10 text-fg-secondary hover:text-fg hover:bg-surface-raised"
+                      ? "bg-action text-black font-semibold border border-action"
+                      : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg hover:bg-surface-raised"
                   }`}
                 >
                   <span className="text-action shrink-0 font-bold">★</span>
                   <span className="font-sans font-medium">All Models</span>
-                  <span className="text-[10px] opacity-75">
+                  <span className="text-xs opacity-75">
                     ({totalCatalogAssetsCount})
                   </span>
                 </Link>
@@ -619,14 +619,14 @@ export default function CatalogLayout({
                     <Link
                       key={cat.id}
                       href={categoryPath(cat)}
-                      className={`min-h-[36px] py-2 px-3 rounded-xl text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
+                      className={`min-h-[36px] py-2 px-3 rounded-full text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
                         isCatActive
-                          ? "bg-action text-black font-semibold shadow-md shadow-action/25 border border-action"
-                          : "bg-surface/50 border border-white/10 text-fg-secondary hover:text-fg hover:bg-surface-raised"
+                          ? "bg-action text-black font-semibold border border-action"
+                          : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg hover:bg-surface-raised"
                       }`}
                     >
                       {cat.image ? (
-                        <div className="w-4 h-4 rounded-full overflow-hidden relative shrink-0 border border-white/10">
+                        <div className="w-4 h-4 rounded-full overflow-hidden relative shrink-0 border border-hairline">
                           <Image
                             src={getOriginalImageUrl(cat.image)}
                             alt={cat.name}
@@ -636,12 +636,12 @@ export default function CatalogLayout({
                           />
                         </div>
                       ) : (
-                        <span className="w-4 h-4 rounded-full bg-white/10 text-[9px] flex items-center justify-center font-mono">
+                        <span className="w-4 h-4 rounded-full bg-tint-3 text-[11px] flex items-center justify-center font-mono">
                           3D
                         </span>
                       )}
                       <span className="font-sans font-medium">{cat.name}</span>
-                      <span className="text-[10px] opacity-75">({count})</span>
+                      <span className="text-xs opacity-75">({count})</span>
                     </Link>
                   );
                 })}
@@ -649,10 +649,10 @@ export default function CatalogLayout({
 
               {/* 3. Stacked Subcategory Bricks (when active category has subcategories) */}
               {currentCategory?.sub_categories?.length > 0 && (
-                <div className="p-3 rounded-2xl bg-surface/30 border border-white/[0.08] space-y-2 mt-1">
+                <div className="p-3 rounded-tile bg-surface/30 border border-hairline space-y-2 mt-1">
                   <div className="flex items-center gap-1.5 text-[11px] font-mono text-fg-secondary">
                     <span className="w-1.5 h-1.5 rounded-full bg-action" />
-                    <span className="uppercase tracking-wider font-semibold text-fg">
+                    <span className="uppercase tracking-wide font-semibold text-fg">
                       {currentCategory.name} Subcategories:
                     </span>
                   </div>
@@ -661,10 +661,10 @@ export default function CatalogLayout({
                     {/* "All" in current category */}
                     <Link
                       href={categoryPath(currentCategory)}
-                      className={`min-h-[32px] py-1.5 px-3 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+                      className={`min-h-[32px] py-1.5 px-3 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                         !activeSubCategoryId
-                          ? "bg-action text-black font-semibold shadow-xs border border-action"
-                          : "bg-surface/50 border border-white/10 text-fg-secondary hover:text-fg"
+                          ? "bg-action text-black font-semibold border border-action"
+                          : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg"
                       }`}
                     >
                       <span>All {currentCategory.name}</span>
@@ -679,14 +679,14 @@ export default function CatalogLayout({
                         <Link
                           key={sub.id}
                           href={subCategoryPath(currentCategory, sub)}
-                          className={`min-h-[32px] py-1.5 px-2.5 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+                          className={`min-h-[32px] py-1.5 px-2.5 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                             isSubActive
-                              ? "bg-action text-black font-semibold shadow-xs border border-action"
-                              : "bg-surface/50 border border-white/10 text-fg-secondary hover:text-fg"
+                              ? "bg-action text-black font-semibold border border-action"
+                              : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg"
                           }`}
                         >
                           <span className="font-sans">{sub.name}</span>
-                          <span className="text-[10px] opacity-75">
+                          <span className="text-xs opacity-75">
                             ({subCount})
                           </span>
                         </Link>
@@ -704,8 +704,8 @@ export default function CatalogLayout({
               {/* 5. Mobile Access & Sort Controls (Clean 50/50 Split - Zero Overflow) */}
               <div className="grid grid-cols-2 gap-2.5 pt-1 w-full">
                 {/* Access Dropdown Pill */}
-                <div className="relative flex items-center justify-between h-10 px-3 rounded-xl bg-surface/40 backdrop-blur-md border border-white/10 hover:border-white/20 focus-within:border-action/60 transition-all shadow-xs group">
-                  <span className="text-[11px] font-mono text-fg-secondary font-semibold uppercase tracking-wider shrink-0">
+                <div className="relative flex items-center justify-between h-10 px-3 rounded-control bg-surface/40 backdrop-blur-md border border-hairline hover:border-hairline-strong focus-within:border-action/60 transition-all group">
+                  <span className="text-[11px] font-mono text-fg-secondary font-semibold uppercase tracking-wide shrink-0">
                     Access:
                   </span>
                   <select
@@ -723,12 +723,12 @@ export default function CatalogLayout({
                       PRO
                     </option>
                   </select>
-                  <FiChevronDown className="w-3.5 h-3.5 text-fg-secondary/60 group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
+                  <FiChevronDown className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
                 </div>
 
                 {/* Sort Dropdown Pill */}
-                <div className="relative flex items-center justify-between h-10 px-3 rounded-xl bg-surface/40 backdrop-blur-md border border-white/10 hover:border-white/20 focus-within:border-action/60 transition-all shadow-xs group">
-                  <span className="text-[11px] font-mono text-fg-secondary font-semibold uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+                <div className="relative flex items-center justify-between h-10 px-3 rounded-control bg-surface/40 backdrop-blur-md border border-hairline hover:border-hairline-strong focus-within:border-action/60 transition-all group">
+                  <span className="text-[11px] font-mono text-fg-secondary font-semibold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
                     <span className="text-action text-xs">⇅</span>
                     <span>Sort:</span>
                   </span>
@@ -750,13 +750,13 @@ export default function CatalogLayout({
                       High Poly
                     </option>
                   </select>
-                  <FiChevronDown className="w-3.5 h-3.5 text-fg-secondary/60 group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
+                  <FiChevronDown className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
                 </div>
               </div>
             </div>
 
             {/* DESKTOP CONSOLIDATED FILTER TOOLBAR (>= lg) */}
-            <div className="hidden lg:flex rounded-xl p-2.5 border border-white/[0.08] bg-surface/30 backdrop-blur-2xl items-center justify-between gap-2.5 shadow-xl">
+            <div className="hidden lg:flex rounded-tile p-2.5 border border-hairline bg-surface/30 backdrop-blur-2xl items-center justify-between gap-2.5">
               {/* Left: Live Breadcrumb Path */}
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="flex items-center gap-1.5 text-xs font-mono text-fg-secondary truncate">
@@ -790,7 +790,7 @@ export default function CatalogLayout({
                 >
                   <button
                     type="submit"
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-secondary/70 hover:text-action group-focus-within:text-action transition-colors cursor-pointer p-0.5"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-muted hover:text-action group-focus-within:text-action transition-colors cursor-pointer p-0.5"
                     aria-label="Submit search"
                   >
                     <FiSearch className="w-4 h-4" />
@@ -807,20 +807,20 @@ export default function CatalogLayout({
                     }
                     value={searchInputValue}
                     onChange={(e) => setSearchInputValue(e.target.value)}
-                    className="w-full h-full bg-surface/50 border border-white/[0.12] hover:border-white/25 focus:border-action focus:ring-1 focus:ring-action/30 rounded-lg pl-9 pr-8 text-xs text-fg placeholder:text-fg-secondary/50 font-sans focus:outline-none transition-all shadow-inner"
+                    className="w-full h-full bg-surface/50 border border-hairline hover:border-hairline-strong focus:border-action focus:ring-1 focus:ring-action/30 rounded-control pl-9 pr-8 text-xs text-fg placeholder:text-fg-muted font-sans focus:outline-none transition-all"
                   />
                   {searchInputValue ? (
                     <button
                       type="button"
                       onClick={handleClearSearch}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-fg-secondary hover:text-fg hover:bg-white/10 rounded transition-colors cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-fg-secondary hover:text-fg hover:bg-tint-3 rounded-control transition-colors cursor-pointer"
                       aria-label="Clear search"
                     >
                       <FiX className="w-3.5 h-3.5" />
                     </button>
                   ) : (
                     <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                      <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono text-fg-secondary/60 bg-white/5 border border-white/10 shadow-sm">
+                      <kbd className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono text-fg-muted bg-tint-2 border border-hairline">
                         /
                       </kbd>
                     </div>
@@ -828,8 +828,8 @@ export default function CatalogLayout({
                 </form>
 
                 {/* 2. Access filter pill */}
-                <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-white/[0.12] hover:border-white/25 focus-within:border-action/60 rounded-lg px-2.5 text-xs font-mono transition-all">
-                  <span className="text-[10px] text-fg-secondary font-bold uppercase tracking-wider">
+                <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-hairline hover:border-hairline-strong focus-within:border-action/60 rounded-control px-2.5 text-xs font-mono transition-all">
+                  <span className="text-[11px] text-fg-secondary font-bold uppercase tracking-wide">
                     Access:
                   </span>
                   <select
@@ -850,8 +850,8 @@ export default function CatalogLayout({
                 </div>
 
                 {/* 3. Sort filter pill */}
-                <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-white/[0.12] hover:border-white/25 focus-within:border-action/60 rounded-lg px-2.5 text-xs font-mono transition-all">
-                  <span className="text-[10px] text-fg-secondary font-bold uppercase tracking-wider">
+                <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-hairline hover:border-hairline-strong focus-within:border-action/60 rounded-control px-2.5 text-xs font-mono transition-all">
+                  <span className="text-[11px] text-fg-secondary font-bold uppercase tracking-wide">
                     Sort:
                   </span>
                   <select
@@ -911,7 +911,7 @@ export default function CatalogLayout({
 
                   return (
                     <React.Fragment key={asset.id}>
-                      <article className="bg-surface/30 hover:bg-surface/50 border border-white/[0.08] hover:border-white/20 rounded-xl overflow-hidden flex flex-col group transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 relative">
+                      <article className="bg-surface/30 hover:bg-surface/50 border border-hairline hover:border-hairline-strong rounded-tile overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-raise hover:-translate-y-0.5 relative">
                         {/* Top 4:3 Image Stage */}
                         <Link
                           href={href}
@@ -941,7 +941,7 @@ export default function CatalogLayout({
                               className="object-contain p-2 group-hover:scale-[1.20] transition-transform duration-500 ease-out drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-fg-secondary/40 font-mono text-[10px]">
+                            <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                               .SKP
                             </div>
                           )}
@@ -949,11 +949,11 @@ export default function CatalogLayout({
                           {/* Top-Left Pricing Badge */}
                           <div className="absolute top-2 left-2 z-10 pointer-events-none">
                             {asset.access_type === "paid" ? (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#322B15] text-[#E8C96A] border border-[#5F5125] shadow-sm">
+                              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-[#322B15] text-[#E8C96A] border border-[#5F5125]">
                                 PRO
                               </span>
                             ) : (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine shadow-sm">
+                              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine">
                                 Free
                               </span>
                             )}
@@ -973,13 +973,13 @@ export default function CatalogLayout({
                             >
                               {asset.name}
                             </h3>
-                            <p className="text-[10px] text-fg-secondary truncate mt-0.5">
+                            <p className="text-xs text-fg-secondary truncate mt-0.5">
                               {asset.sub_category_name || "SketchUp Model"}
                             </p>
                           </Link>
 
                           {/* Bottom Technical Spec Bar */}
-                          <div className="border-t border-white/[0.08] pt-2 mt-2 flex items-center justify-between text-[10px] font-mono text-fg-secondary/80">
+                          <div className="border-t border-hairline pt-2 mt-2 flex items-center justify-between text-xs font-mono text-fg-secondary">
                             <span>{formattedSize}</span>
                           </div>
                         </div>
@@ -997,8 +997,8 @@ export default function CatalogLayout({
               </div>
             ) : (
               /* Empty State */
-              <div className="border-2 border-dashed border-white/10 rounded-xl py-20 px-4 text-center space-y-3 bg-surface/20">
-                <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-fg-secondary">
+              <div className="border-2 border-dashed border-hairline rounded-panel py-20 px-4 text-center space-y-3 bg-surface/20">
+                <div className="w-12 h-12 rounded-full bg-tint-2 border border-hairline flex items-center justify-center mx-auto text-fg-secondary">
                   <FiPackage className="w-6 h-6 text-action" />
                 </div>
                 <h3 className="text-sm font-semibold text-fg font-sans">
@@ -1015,7 +1015,7 @@ export default function CatalogLayout({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-action text-xs font-mono transition-colors border border-white/10 cursor-pointer"
+                    className="px-4 py-2 rounded-control bg-tint-3 hover:bg-tint-4 text-action text-xs font-mono transition-colors border border-hairline cursor-pointer"
                   >
                     Reset all filters
                   </button>
@@ -1027,7 +1027,7 @@ export default function CatalogLayout({
             {displayTotalPages > 1 && (
               <nav
                 aria-label="Catalog pagination"
-                className="pt-6 pb-2 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08]"
+                className="pt-6 pb-2 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-hairline"
               >
                 {/* Summary status */}
                 <span className="text-xs font-mono text-fg-secondary">
@@ -1041,7 +1041,7 @@ export default function CatalogLayout({
                   {displayPage > 1 && (
                     <a
                       href={buildUrl(displayPage - 1)}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/10 bg-canvas/60 text-xs font-mono text-fg-secondary hover:text-fg hover:bg-white/10 transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-control border border-hairline bg-canvas/60 text-xs font-mono text-fg-secondary hover:text-fg hover:bg-tint-3 transition-colors cursor-pointer"
                       aria-label="Previous page"
                     >
                       <FiChevronLeft className="w-3.5 h-3.5" />
@@ -1054,7 +1054,7 @@ export default function CatalogLayout({
                   {displayPage < displayTotalPages && (
                     <a
                       href={buildUrl(displayPage + 1)}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/10 bg-canvas/60 text-xs font-mono text-fg-secondary hover:text-fg hover:bg-white/10 transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-control border border-hairline bg-canvas/60 text-xs font-mono text-fg-secondary hover:text-fg hover:bg-tint-3 transition-colors cursor-pointer"
                       aria-label="Next page"
                     >
                       <span>Next</span>
@@ -1070,10 +1070,10 @@ export default function CatalogLayout({
 
             {/* Admin Panel Description (Rendered directly after pagination) */}
             {activeDescription && (
-              <section className="mt-8 p-5 sm:p-6 rounded-2xl border border-white/[0.08] bg-surface/30 backdrop-blur-2xl shadow-xl space-y-3">
+              <section className="mt-8 p-5 sm:p-6 rounded-panel border border-hairline bg-surface/30 backdrop-blur-2xl space-y-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-action" />
-                  <h2 className="text-xs font-mono uppercase tracking-wider text-action font-semibold">
+                  <h2 className="text-xs font-mono uppercase tracking-wide text-action font-semibold">
                     Overview •{" "}
                     {currentSubCategory?.name ||
                       currentCategory?.name ||
@@ -1106,7 +1106,7 @@ export default function CatalogLayout({
                     <button
                       type="button"
                       onClick={() => setIsOverviewExpanded((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/10 border border-white/10 text-xs font-mono font-medium text-action transition-all cursor-pointer active:scale-95"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-tint-2 hover:bg-tint-3 border border-hairline text-xs font-mono font-medium text-action transition-all cursor-pointer active:scale-95"
                       aria-expanded={isOverviewExpanded}
                     >
                       <span>

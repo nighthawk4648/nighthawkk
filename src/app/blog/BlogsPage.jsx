@@ -106,7 +106,7 @@ const BlogsPage = ({ initialData = null }) => {
 
         {/* Error State */}
         {error && (
-          <div className="bg-danger/10 border border-danger/30 text-danger px-5 py-4 rounded-[14px] mb-8 font-mono text-xs">
+          <div className="bg-danger/10 border border-danger/30 text-danger px-5 py-4 rounded-tile mb-8 font-mono text-xs">
             <p>Error loading articles: {error}</p>
           </div>
         )}
@@ -116,7 +116,7 @@ const BlogsPage = ({ initialData = null }) => {
           <section className="mb-14 sm:mb-16">
             <div className="grid grid-cols-1 lg:grid-cols-[1.618fr_1fr] gap-8 lg:gap-10 items-stretch">
               {/* Major Featured Article (1.618fr) */}
-              <article className="group rounded-card overflow-hidden border border-white/[0.08] hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-action/5 relative">
+              <article className="group rounded-tile overflow-hidden border border-hairline hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:shadow-raise relative">
                 {/* Subtle Specular Sheen & Glass Highlight */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none" />
 
@@ -125,7 +125,7 @@ const BlogsPage = ({ initialData = null }) => {
                     href={blogPath(featuredArticle)}
                     className="block"
                   >
-                    <div className="aspect-[16/9] w-full rounded-[14px] overflow-hidden mb-6 bg-canvas/80 border border-white/10 relative shadow-inner">
+                    <div className="aspect-[16/9] w-full rounded-tile overflow-hidden mb-6 bg-canvas/80 border border-hairline relative">
                       {featuredArticle.image ? (
                         <Image
                           src={getOriginalImageUrl(featuredArticle.image)}
@@ -141,7 +141,7 @@ const BlogsPage = ({ initialData = null }) => {
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-fg-secondary/50 font-mono text-xs">
+                        <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                           Featured Article
                         </div>
                       )}
@@ -176,7 +176,7 @@ const BlogsPage = ({ initialData = null }) => {
                   </Link>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.08] text-xs font-mono text-fg-secondary flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-hairline text-xs font-mono text-fg-secondary flex items-center justify-between">
                   <span>By {featuredArticle.name || "Sketch shaper"}</span>
                   <Link
                     href={blogPath(featuredArticle)}
@@ -204,14 +204,14 @@ const BlogsPage = ({ initialData = null }) => {
                 {compactArticles[1] && <CompactArticle article={compactArticles[1]} />}
 
                 {/* 4. Official Sketch shaper Extension Promo Card */}
-                <div className="p-4 sm:p-5 rounded-card border border-white/[0.08] hover:border-action/40 bg-surface/30 hover:bg-surface/40 backdrop-blur-2xl flex flex-col justify-between shadow-lg transition-all duration-300 relative overflow-hidden group">
+                <div className="p-4 sm:p-5 rounded-tile border border-hairline hover:border-action/40 bg-surface/30 hover:bg-surface/40 backdrop-blur-2xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden group">
                   <div className="absolute inset-0 bg-gradient-to-br from-action/[0.04] via-transparent to-transparent pointer-events-none" />
                   <div className="relative z-10">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-action font-semibold px-1.5 py-0.5 rounded bg-action-tintBg border border-action-tintLine">
+                      <span className="text-[11px] font-mono uppercase tracking-wide text-action font-semibold px-1.5 py-0.5 rounded-tag bg-action-tintBg border border-action-tintLine">
                         Official Plugin
                       </span>
-                      <span className="text-[10px] font-mono text-fg-secondary/70">
+                      <span className="text-xs font-mono text-fg-muted">
                         v{EXTENSION_VERSION}
                       </span>
                     </div>
@@ -222,7 +222,7 @@ const BlogsPage = ({ initialData = null }) => {
                       Install our native SketchUp plugin to search, preview, and insert optimized .skp assets with one click.
                     </p>
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between relative z-10">
+                  <div className="mt-3 pt-2.5 border-t border-hairline flex items-center justify-between relative z-10">
                     <Link
                       href="/extension"
                       className="text-xs font-mono font-medium text-action hover:underline inline-flex items-center gap-1.5 group-hover:translate-x-0.5 transition-transform"
@@ -264,7 +264,7 @@ const BlogsPage = ({ initialData = null }) => {
                   if (hasMore) fetchAllRemaining();
                 }}
                 placeholder="Search articles..."
-                className="w-full bg-surface-raised/50 backdrop-blur-md border border-white/10 focus:border-action rounded-full pl-10 pr-9 py-2 text-xs font-mono text-fg placeholder:text-fg-secondary/60 outline-none transition-colors"
+                className="w-full bg-surface-raised/50 backdrop-blur-md border border-hairline focus:border-action rounded-full pl-10 pr-9 py-2 text-xs font-mono text-fg placeholder:text-fg-muted outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -283,7 +283,7 @@ const BlogsPage = ({ initialData = null }) => {
             {archiveArticles.map((article, index) => (
               <React.Fragment key={article.id}>
                 <article
-                  className="group rounded-card overflow-hidden border border-white/[0.08] hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-action/5 relative"
+                  className="group rounded-tile overflow-hidden border border-hairline hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-raise relative"
                 >
                   {/* Subtle Specular Sheen & Glass Highlight */}
                   <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none" />
@@ -293,7 +293,7 @@ const BlogsPage = ({ initialData = null }) => {
                       href={blogPath(article)}
                       className="block"
                     >
-                      <div className="aspect-[16/10] w-full rounded-[14px] overflow-hidden mb-5 bg-canvas/80 border border-white/10 relative shadow-inner">
+                      <div className="aspect-[16/10] w-full rounded-tile overflow-hidden mb-5 bg-canvas/80 border border-hairline relative">
                         {article.image ? (
                           <Image
                             src={getOriginalImageUrl(article.image)}
@@ -307,7 +307,7 @@ const BlogsPage = ({ initialData = null }) => {
                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-fg-secondary/50 font-mono text-xs">
+                          <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                             Sketch shaper Article
                           </div>
                         )}
@@ -342,7 +342,7 @@ const BlogsPage = ({ initialData = null }) => {
                       )}
                     </Link>
 
-                    <div className="mt-5 pt-4 border-t border-white/[0.08] text-xs font-mono text-action flex items-center justify-between">
+                    <div className="mt-5 pt-4 border-t border-hairline text-xs font-mono text-action flex items-center justify-between">
                       <Link
                         href={blogPath(article)}
                         className="hover:underline flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
@@ -368,13 +368,13 @@ const BlogsPage = ({ initialData = null }) => {
               [1, 2, 3].map((n) => (
                 <div
                   key={n}
-                  className="rounded-[20px] border border-line bg-surface p-5 sm:p-6 animate-pulse"
+                  className="rounded-tile border border-line bg-surface p-5 sm:p-6 animate-pulse"
                 >
-                  <div className="aspect-[16/10] w-full rounded-[14px] bg-canvas mb-5"></div>
-                  <div className="h-3 w-1/3 bg-line rounded mb-3"></div>
-                  <div className="h-5 w-4/5 bg-line rounded mb-2"></div>
-                  <div className="h-3 w-full bg-line/60 rounded mb-4"></div>
-                  <div className="h-3 w-1/4 bg-line rounded mt-4 pt-4 border-t border-line"></div>
+                  <div className="aspect-[16/10] w-full rounded-tile bg-canvas mb-5"></div>
+                  <div className="h-3 w-1/3 bg-line rounded-tag mb-3"></div>
+                  <div className="h-5 w-4/5 bg-line rounded-tag mb-2"></div>
+                  <div className="h-3 w-full bg-line/60 rounded-tag mb-4"></div>
+                  <div className="h-3 w-1/4 bg-line rounded-tag mt-4 pt-4 border-t border-line"></div>
                 </div>
               ))}
           </div>
@@ -395,7 +395,7 @@ const BlogsPage = ({ initialData = null }) => {
           {/* End of Content */}
           {!hasMore && blogs?.length > 0 && !hasSearch && (
             <div className="text-center py-12 border-t border-line mt-8">
-              <p className="text-xs font-mono text-fg-secondary/60">
+              <p className="text-xs font-mono text-fg-muted">
                 End of articles &bull; Check back soon for new insights
               </p>
             </div>
@@ -422,7 +422,7 @@ const BlogsPage = ({ initialData = null }) => {
 
           {/* Empty Search Filter State */}
           {hasSearch && filteredArticles.length === 0 && (
-            <div className="text-center py-16 px-4 rounded-[20px] border border-line bg-surface max-w-md mx-auto my-8">
+            <div className="text-center py-16 px-4 rounded-panel border border-line bg-surface max-w-md mx-auto my-8">
               <p className="text-sm font-sans font-medium text-fg">
                 No articles found
               </p>
@@ -440,7 +440,7 @@ const BlogsPage = ({ initialData = null }) => {
 
           {/* Empty Database State */}
           {!isLoading && (!blogs || blogs.length === 0) && !error && (
-            <div className="text-center py-20 px-4 rounded-[20px] border border-line bg-surface max-w-md mx-auto">
+            <div className="text-center py-20 px-4 rounded-panel border border-line bg-surface max-w-md mx-auto">
               <p className="text-sm font-sans font-medium text-fg">
                 No articles published yet
               </p>
@@ -464,9 +464,9 @@ function CompactArticle({ article }) {
   return (
     <Link
       href={blogPath(article)}
-      className="p-4 sm:p-5 rounded-card border border-white/[0.08] hover:border-action/40 bg-surface/30 hover:bg-surface/50 backdrop-blur-2xl transition-all duration-300 flex items-center gap-4 group shadow-lg shadow-black/10 relative overflow-hidden"
+      className="p-4 sm:p-5 rounded-tile border border-hairline hover:border-action/40 bg-surface/30 hover:bg-surface/50 backdrop-blur-2xl transition-all duration-300 flex items-center gap-4 group relative overflow-hidden"
     >
-      <div className="w-24 sm:w-28 h-20 sm:h-24 rounded-[12px] bg-canvas/80 border border-white/10 flex-shrink-0 relative overflow-hidden">
+      <div className="w-24 sm:w-28 h-20 sm:h-24 rounded-tile bg-canvas/80 border border-hairline flex-shrink-0 relative overflow-hidden">
         {article.image ? (
           <Image
             src={getOriginalImageUrl(article.image)}
@@ -476,7 +476,7 @@ function CompactArticle({ article }) {
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-[10px] font-mono text-fg-secondary/50 p-2 text-center">
+          <div className="w-full h-full flex items-center justify-center text-xs font-mono text-fg-muted p-2 text-center">
             Article
           </div>
         )}
@@ -492,7 +492,7 @@ function CompactArticle({ article }) {
         <h3 className="text-sm sm:text-base font-semibold text-fg group-hover:text-action transition-colors leading-snug line-clamp-2 mb-1">
           {article.title}
         </h3>
-        <span className="text-[11px] font-mono text-fg-secondary/70">
+        <span className="text-[11px] font-mono text-fg-muted">
           {article.created_at ? formatDate(article.created_at) : ""}
         </span>
       </div>
@@ -503,13 +503,13 @@ function CompactArticle({ article }) {
 // Native in-feed ad card matching blog card dimensions and glass styling
 function BlogFeedAd() {
   return (
-    <article className="group rounded-card overflow-hidden border border-white/[0.08] hover:border-white/20 bg-surface/30 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 shadow-xl shadow-black/20 relative h-full min-h-[380px] max-h-[460px]">
+    <article className="group rounded-tile overflow-hidden border border-hairline hover:border-hairline-strong bg-surface/30 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 relative h-full min-h-[380px] max-h-[460px]">
       {/* Specular Sheen Gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent pointer-events-none" />
 
       {/* Top Header Tag: only "Advertisement" */}
-      <div className="relative z-10 flex items-center justify-between pb-2 mb-2 border-b border-white/[0.06]">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-fg-secondary/60 font-medium">
+      <div className="relative z-10 flex items-center justify-between pb-2 mb-2 border-b border-hairline">
+        <span className="text-[11px] font-mono uppercase tracking-wide text-fg-muted font-medium">
           Advertisement
         </span>
       </div>

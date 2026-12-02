@@ -38,7 +38,7 @@ export default function AuthModal() {
         aria-modal="true"
         aria-labelledby="auth-title"
         tabIndex={-1}
-        className="relative my-auto w-full max-w-md rounded-[28px] border border-line bg-surface/95 p-6 text-fg shadow-2xl outline-none backdrop-blur-2xl sm:p-10"
+        className="relative my-auto w-full max-w-md rounded-panel border border-line bg-surface/95 p-6 text-fg shadow-float outline-none backdrop-blur-2xl sm:p-10"
       >
         <button
           type="button"

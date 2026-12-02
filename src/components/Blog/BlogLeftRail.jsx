@@ -161,18 +161,18 @@ export default function BlogLeftRail({
 
       {/* Table of Contents Card */}
       {tocItems && tocItems.length > 0 ? (
-        <div className="rounded-card bg-surface/30 backdrop-blur-2xl border border-white/[0.08] p-4 shadow-xl relative overflow-hidden flex flex-col">
+        <div className="rounded-tile bg-surface/30 backdrop-blur-2xl border border-hairline p-4 relative overflow-hidden flex flex-col">
           <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent pointer-events-none" />
 
           {/* Header */}
-          <div className="relative z-10 flex items-center justify-between pb-3 mb-3 border-b border-white/[0.08]">
+          <div className="relative z-10 flex items-center justify-between pb-3 mb-3 border-b border-hairline">
             <div className="flex items-center gap-2">
               <FiList className="w-3.5 h-3.5 text-action" />
-              <span className="font-mono text-[10px] uppercase tracking-wider text-fg font-medium">
+              <span className="font-mono text-[11px] uppercase tracking-wide text-fg font-medium">
                 Contents
               </span>
             </div>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-action-tintBg text-action border border-action-tintLine">
+            <span className="px-1.5 py-0.5 rounded-full text-[11px] font-mono bg-action-tintBg text-action border border-action-tintLine">
               {tocItems.length}
             </span>
           </div>
@@ -191,12 +191,12 @@ export default function BlogLeftRail({
                   key={item.id}
                   type="button"
                   onClick={() => handleScrollToHeading(item.id)}
-                  className={`w-full text-left transition-all duration-200 block truncate rounded py-1 px-2 ${
+                  className={`w-full text-left transition-all duration-200 block truncate rounded-control py-1 px-2 ${
                     isSub ? "pl-4 text-[11px]" : "text-xs font-medium"
                   } ${
                     isActive
-                      ? "text-action bg-action-tintBg border-l-2 border-action font-semibold shadow-sm"
-                      : "text-fg-secondary hover:text-fg hover:bg-white/[0.03]"
+                      ? "text-action bg-action-tintBg border-l-2 border-action font-semibold"
+                      : "text-fg-secondary hover:text-fg hover:bg-tint-1"
                   }`}
                   title={item.text}
                 >
@@ -209,10 +209,10 @@ export default function BlogLeftRail({
       ) : null}
 
       {/* Social Sharing Card */}
-      <div className="rounded-card bg-surface/30 backdrop-blur-2xl border border-white/[0.08] p-3.5 shadow-xl relative overflow-hidden">
+      <div className="rounded-tile bg-surface/30 backdrop-blur-2xl border border-hairline p-3.5 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent pointer-events-none" />
         <div className="relative z-10">
-          <p className="font-mono text-[9px] uppercase tracking-wider text-fg-secondary/60 mb-2.5 font-medium">
+          <p className="font-mono text-[11px] uppercase tracking-wide text-fg-muted mb-2.5 font-medium">
             Share Guide
           </p>
           <div className="flex items-center gap-1.5">
@@ -221,21 +221,21 @@ export default function BlogLeftRail({
               type="button"
               onClick={handleCopyLink}
               title="Copy article link"
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-mono transition-all duration-200 border ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-control text-xs font-mono transition-all duration-200 border ${
                 copied
                   ? "bg-action-tintBg text-action border-action-tintLine"
-                  : "bg-surface-raised/40 hover:bg-surface-raised text-fg border-white/[0.08] hover:border-white/20"
+                  : "bg-surface-raised/40 hover:bg-surface-raised text-fg border-hairline hover:border-hairline-strong"
               }`}
             >
               {copied ? (
                 <>
                   <FiCheck className="w-3.5 h-3.5 text-action" />
-                  <span className="text-[10px]">Copied</span>
+                  <span className="text-xs">Copied</span>
                 </>
               ) : (
                 <>
                   <FiCopy className="w-3.5 h-3.5 text-fg-secondary" />
-                  <span className="text-[10px]">Copy</span>
+                  <span className="text-xs">Copy</span>
                 </>
               )}
             </button>
@@ -246,7 +246,7 @@ export default function BlogLeftRail({
               target="_blank"
               rel="noopener noreferrer"
               title="Share on X"
-              className="w-8 h-8 rounded-lg bg-surface-raised/40 hover:bg-surface-raised text-fg-secondary hover:text-fg border border-white/[0.08] hover:border-white/20 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded-control bg-surface-raised/40 hover:bg-surface-raised text-fg-secondary hover:text-fg border border-hairline hover:border-hairline-strong flex items-center justify-center transition-colors"
             >
               <FaXTwitter className="w-3.5 h-3.5" />
             </a>
@@ -257,7 +257,7 @@ export default function BlogLeftRail({
               target="_blank"
               rel="noopener noreferrer"
               title="Share on LinkedIn"
-              className="w-8 h-8 rounded-lg bg-surface-raised/40 hover:bg-surface-raised text-fg-secondary hover:text-fg border border-white/[0.08] hover:border-white/20 flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded-control bg-surface-raised/40 hover:bg-surface-raised text-fg-secondary hover:text-fg border border-hairline hover:border-hairline-strong flex items-center justify-center transition-colors"
             >
               <FaLinkedinIn className="w-3.5 h-3.5" />
             </a>

@@ -151,7 +151,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
           {/* The glass is its own layer: a blur on this bar itself would stop the dropdowns inside it from blurring the page */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-black/20 shadow-2xl backdrop-blur-md"
+            className="absolute inset-0 -z-10 rounded-full border border-hairline bg-black/20 shadow-float backdrop-blur-md"
           />
           {/* Left: Hamburger (Mobile) + Wordmark & Desktop Navigation */}
           <div className="flex items-center gap-2.5 sm:gap-4 md:gap-8 min-w-0">
@@ -228,12 +228,12 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
 
                 {/* Browse Flyout Panel (Golden Ratio Layout: 1.618fr : 1fr) */}
                 {isBrowseOpen && (
-                  <div className="absolute top-12 left-0 w-[780px] !bg-[#0d1a14]/55 backdrop-blur-2xl rounded-card p-6 shadow-2xl border border-line-strong transition-all z-50 text-fg">
+                  <div className="absolute top-12 left-0 w-[780px] !bg-[#0d1a14]/55 backdrop-blur-2xl rounded-panel p-6 shadow-float border border-line-strong transition-all z-50 text-fg">
                     {/* Header bar inside Browse with compact, non-stretched Search Button */}
                     <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-line/60">
                       <div className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-action" />
-                        <span className="text-xs font-mono uppercase tracking-wider text-fg-secondary">
+                        <span className="text-xs font-mono uppercase tracking-wide text-fg-secondary">
                           Browse Catalog
                         </span>
                       </div>
@@ -245,7 +245,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                           setIsSearchOpen(true);
                         }}
                         onMouseEnter={preloadSearchModal}
-                        className="w-72 max-w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-action/40 transition-all text-left group"
+                        className="w-72 max-w-full flex items-center justify-between px-3 py-1.5 rounded-control bg-tint-2 hover:bg-tint-3 border border-hairline hover:border-action/40 transition-all text-left group"
                       >
                         <div className="flex items-center gap-2 text-fg-secondary group-hover:text-fg text-xs truncate">
                           <svg
@@ -269,7 +269,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                     <div className="grid grid-cols-1 md:grid-cols-[1.618fr_1fr] gap-8">
                       {/* Left: Top Categories */}
                       <div>
-                        <div className="text-xs font-mono uppercase tracking-wider text-fg-secondary mb-4">
+                        <div className="text-xs font-mono uppercase tracking-wide text-fg-secondary mb-4">
                           Top Categories (Live Catalog)
                         </div>
                         <div className="grid grid-cols-2 gap-3 text-sm">
@@ -285,7 +285,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                                 key={category.id}
                                 href={categoryPath(category)}
                                 onClick={() => setIsBrowseOpen(false)}
-                                className="flex items-center justify-between p-2.5 rounded-lg hover:bg-surface-raised group transition-colors"
+                                className="flex items-center justify-between p-2.5 rounded-control hover:bg-surface-raised group transition-colors"
                               >
                                 <span className="text-fg group-hover:text-action transition-colors truncate">
                                   {category.name}
@@ -312,13 +312,13 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
 
                       {/* Right: Featured Release */}
                       <div className="border-l border-line/60 pl-6 hidden md:block">
-                        <div className="text-xs font-mono uppercase tracking-wider text-fg-secondary mb-3">
+                        <div className="text-xs font-mono uppercase tracking-wide text-fg-secondary mb-3">
                           Featured Release
                         </div>
                         <Link
                           href={featuredAssetHref}
                           onClick={() => setIsBrowseOpen(false)}
-                          className="block rounded-lg overflow-hidden border border-line bg-surface group cursor-pointer hover:border-action/50 transition-colors"
+                          className="block rounded-tile overflow-hidden border border-line bg-surface group cursor-pointer hover:border-action/50 transition-colors"
                         >
                           <div className="aspect-video relative overflow-hidden bg-surface-raised">
                             <Image
@@ -328,7 +328,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               sizes="(max-width: 768px) 100vw, 320px"
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-mono bg-action-tintBg text-action-tintFg border border-action-tintLine">
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-tag text-[11px] font-mono bg-action-tintBg text-action-tintFg border border-action-tintLine">
                               {featuredAccessType === "paid" ? "PRO" : "Free"}
                             </span>
                           </div>
@@ -403,7 +403,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                     </span>
                     {badge && (
                       <span
-                        className={`text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded ${
+                        className={`text-[11px] font-mono font-semibold px-1.5 py-0.2 rounded-tag ${
                           badge === "AD-FREE" ? "border border-action text-action" : "bg-action text-canvas"
                         }`}
                       >
@@ -413,7 +413,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   </button>
 
                   {isUserMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-56 !bg-surface/95 backdrop-blur-2xl rounded-card p-3 shadow-2xl border border-line-strong z-50 text-fg">
+                    <div className="absolute right-0 mt-2 w-56 !bg-surface/95 backdrop-blur-2xl rounded-tile p-3 shadow-float border border-line-strong z-50 text-fg">
                       <div className="px-3 py-2 border-b border-line mb-2">
                         <div className="text-xs font-medium text-fg truncate">
                           {siteUser.name || "Your account"}
@@ -430,7 +430,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                       <Link
                         href="/account"
                         onClick={() => setIsUserMenuOpen(false)}
-                        className="block px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                        className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                       >
                         My account
                       </Link>
@@ -438,7 +438,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                         <Link
                           href="/contact"
                           onClick={() => setIsUserMenuOpen(false)}
-                          className="block px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                          className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                         >
                           PRO access is paused &middot; contact us &rarr;
                         </Link>
@@ -469,7 +469,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               href={PATREON_MANAGE_URL}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-2 px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                              className="flex items-center gap-2 px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                             >
                               <SiPatreon aria-hidden="true" className="w-3 h-3" />
                               {/* with a Polar plan too, the tier name may be the Polar one */}
@@ -484,7 +484,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                                 href={PATREON_MANAGE_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="block px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                                className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                               >
                                 Upgrade for PRO models
                               </a>
@@ -492,19 +492,19 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               <Link
                                 href="/pricing"
                                 onClick={() => setIsUserMenuOpen(false)}
-                                className="block px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                                className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                               >
                                 Upgrade for PRO models
                               </Link>
                             ))}
                           {siteUser.polar && (
-                            <ManageBillingButton className="block w-full text-left px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors cursor-pointer" />
+                            <ManageBillingButton className="block w-full text-left px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors cursor-pointer" />
                           )}
                           {kind === "free" && !polarProblem(siteUser) && (
                             <Link
                               href="/pricing"
                               onClick={() => setIsUserMenuOpen(false)}
-                              className="block px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                              className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                             >
                               Become a member
                             </Link>
@@ -513,7 +513,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                           {(siteUser.patreonLinked || (kind === "free" && !siteUser.polar)) && (
                             <a
                               href={patreonStartUrl(pathname)}
-                              className="block px-3 py-1.5 text-xs rounded hover:bg-surface-raised hover:text-action transition-colors"
+                              className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                             >
                               {siteUser.patreonLinked
                                 ? "Refresh Patreon status"
@@ -529,7 +529,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                           setIsUserMenuOpen(false);
                           signOut();
                         }}
-                        className="w-full text-left px-3 py-1.5 text-xs text-danger hover:bg-surface-raised rounded transition-colors"
+                        className="w-full text-left px-3 py-1.5 text-xs text-danger hover:bg-surface-raised rounded-control transition-colors"
                       >
                         Sign Out
                       </button>
@@ -565,7 +565,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
 
         {/* Mobile Slide-down Drawer */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-2 !bg-surface/95 backdrop-blur-2xl rounded-card p-5 border border-line shadow-2xl text-fg space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+          <div className="md:hidden mt-2 !bg-surface/95 backdrop-blur-2xl rounded-panel p-5 border border-line shadow-float text-fg space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
             {/* Mobile Search Button */}
             <button
               type="button"
@@ -573,7 +573,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                 setIsMobileMenuOpen(false);
                 setIsSearchOpen(true);
               }}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-raised border border-line text-left text-sm text-fg-secondary hover:text-fg hover:border-action/40 transition-all"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-control bg-surface-raised border border-line text-left text-sm text-fg-secondary hover:text-fg hover:border-action/40 transition-all"
             >
               <div className="flex items-center gap-2.5">
                 <svg
@@ -597,42 +597,42 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
               <Link
                 href="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded hover:bg-surface-raised"
+                className="p-2 rounded-control hover:bg-surface-raised"
               >
                 Home
               </Link>
               <Link
                 href="/gallery"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded hover:bg-surface-raised"
+                className="p-2 rounded-control hover:bg-surface-raised"
               >
                 Gallery
               </Link>
               <Link
                 href="/blog"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded hover:bg-surface-raised"
+                className="p-2 rounded-control hover:bg-surface-raised"
               >
                 Articles
               </Link>
               <Link
                 href="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded hover:bg-surface-raised"
+                className="p-2 rounded-control hover:bg-surface-raised"
               >
                 Contact
               </Link>
               <Link
                 href="/pricing"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded font-bold text-white hover:bg-surface-raised"
+                className="p-2 rounded-control font-bold text-white hover:bg-surface-raised"
               >
                 Pricing
               </Link>
               <Link
                 href="/extension"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded hover:bg-surface-raised text-action font-mono"
+                className="p-2 rounded-control hover:bg-surface-raised text-action font-mono"
               >
                 SketchUp Extension
               </Link>
@@ -645,14 +645,14 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                       setIsMobileMenuOpen(false);
                       openAuth("login");
                     }}
-                    className="p-2 rounded hover:bg-surface-raised"
+                    className="p-2 rounded-control hover:bg-surface-raised"
                   >
                     Sign in
                   </Link>
                   <Link
                     href="/pricing"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-2 rounded hover:bg-surface-raised flex items-center gap-2"
+                    className="p-2 rounded-control hover:bg-surface-raised flex items-center gap-2"
                   >
                     Become a member
                   </Link>
@@ -661,7 +661,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
             </div>
 
             <div className="border-t border-line pt-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-fg-secondary mb-2">
+              <div className="text-xs font-mono uppercase tracking-wide text-fg-secondary mb-2">
                 Categories
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -670,7 +670,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                     key={cat.id}
                     href={categoryPath(cat)}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-2 rounded hover:bg-surface-raised text-fg-secondary hover:text-action truncate"
+                    className="p-2 rounded-control hover:bg-surface-raised text-fg-secondary hover:text-action truncate"
                   >
                     {cat.name}
                   </Link>

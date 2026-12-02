@@ -49,7 +49,7 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
         id="extension"
         className="py-6 sm:py-16 lg:py-20 px-4 md:px-[0.5in] w-full text-fg"
       >
-        <div className="bg-surface/30 backdrop-blur-2xl rounded-2xl sm:rounded-panel border border-white/[0.08] p-5 sm:p-10 lg:p-12 shadow-2xl shadow-black/40 overflow-hidden relative">
+        <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-5 sm:p-10 lg:p-12 overflow-hidden relative">
           {/* Subtle Specular Sheen & Glass Refraction */}
           <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
           <div className="absolute -top-24 -right-24 w-96 h-96 bg-action/[0.06] rounded-full blur-3xl pointer-events-none" />
@@ -57,7 +57,7 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.618fr_1fr] gap-6 sm:gap-10 lg:gap-14 items-center relative z-10">
             {/* Left Major Column: Extension Demo Frame */}
-            <div className="aspect-[16/9] w-full rounded-xl sm:rounded-[20px] overflow-hidden border border-white/10 bg-canvas/80 relative group shadow-inner backdrop-blur-sm">
+            <div className="aspect-[16/9] w-full rounded-tile overflow-hidden border border-hairline bg-canvas/80 relative group backdrop-blur-sm">
               <img
                 src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80"
                 alt="SketchUp Extension in-app interface viewport"
@@ -68,7 +68,7 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
                   type="button"
                   onClick={() => setIsVideoOpen(true)}
                   aria-label="Watch extension demo video"
-                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-full glass-panel flex items-center justify-center border border-action/40 text-action hover:scale-110 active:scale-95 transition-all cursor-pointer shadow-lg pointer-events-auto"
+                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-full glass-panel flex items-center justify-center border border-action/40 text-action hover:scale-110 active:scale-95 transition-all cursor-pointer pointer-events-auto"
                 >
                   <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-current ml-0.5 sm:ml-1" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z" />
@@ -90,10 +90,10 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
 
               {/* Metadata Chips */}
               <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-8 font-mono">
-                <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-fg-secondary border border-white/10">
+                <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-fg-secondary border border-hairline">
                   v{EXTENSION_VERSION}
                 </span>
-                <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-fg-secondary border border-white/10">
+                <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-fg-secondary border border-hairline">
                   SketchUp 2022 &ndash; 2026
                 </span>
                 <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-action border border-action-tintLine bg-action-tintBg/80">
@@ -107,7 +107,7 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
                   href={`/assets/rbz/${EXTENSION_FILE}`}
                   download={EXTENSION_FILE}
                   onClick={handleDownload}
-                  className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-semibold bg-action hover:bg-action-hover active:bg-action-pressed text-canvas transition-all shadow-lg shadow-action/10 font-sans cursor-pointer flex items-center gap-2"
+                  className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-semibold bg-action hover:bg-action-hover active:bg-action-pressed text-canvas transition-all shadow-glow font-sans cursor-pointer flex items-center gap-2"
                 >
                   {isDownloading ? (
                     <>
@@ -156,7 +156,7 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl glass-panel rounded-panel border border-line-strong p-4 shadow-2xl relative"
+            className="w-full max-w-4xl glass-panel rounded-panel border border-line-strong p-4 shadow-float relative"
           >
             <div className="flex justify-between items-center mb-3 px-2">
               <span className="text-sm font-semibold text-fg">
@@ -165,12 +165,12 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(false)}
-                className="text-fg-secondary hover:text-fg font-mono text-xs px-2 py-1 rounded bg-surface hover:bg-surface-raised border border-line"
+                className="text-fg-secondary hover:text-fg font-mono text-xs px-2 py-1 rounded-control bg-surface hover:bg-surface-raised border border-line"
               >
                 Close (ESC)
               </button>
             </div>
-            <div className="aspect-video w-full rounded-card overflow-hidden bg-canvas">
+            <div className="aspect-video w-full rounded-tile overflow-hidden bg-canvas">
               <iframe
                 className="w-full h-full"
                 src="https://www.youtube.com/embed/vo-nsPWgrkg?autoplay=1"

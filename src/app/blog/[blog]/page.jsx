@@ -252,7 +252,7 @@ const BlogDetailPage = async ({ params }) => {
               </h1>
 
               {/* Metadata Row: Author, Date, Reading Time */}
-              <div className="flex flex-wrap items-center gap-y-3 gap-x-6 pb-6 border-b border-white/[0.08] text-xs font-mono text-fg-secondary">
+              <div className="flex flex-wrap items-center gap-y-3 gap-x-6 pb-6 border-b border-hairline text-xs font-mono text-fg-secondary">
                 {/* Author */}
                 <div className="flex items-center gap-2.5">
                   <div className="w-7 h-7 rounded-full bg-action-tintBg border border-action-tintLine flex items-center justify-center text-action">
@@ -266,7 +266,7 @@ const BlogDetailPage = async ({ params }) => {
                 {/* Publication Date */}
                 {post.created_at && (
                   <div className="flex items-center gap-1.5">
-                    <FiCalendar className="w-3.5 h-3.5 text-fg-secondary/70" />
+                    <FiCalendar className="w-3.5 h-3.5 text-fg-muted" />
                     <time dateTime={post.created_at}>
                       {formatDate(post.created_at)}
                     </time>
@@ -275,7 +275,7 @@ const BlogDetailPage = async ({ params }) => {
 
                 {/* Reading Time */}
                 <div className="flex items-center gap-1.5">
-                  <FiClock className="w-3.5 h-3.5 text-fg-secondary/70" />
+                  <FiClock className="w-3.5 h-3.5 text-fg-muted" />
                   <span>{readingTime}</span>
                 </div>
               </div>
@@ -283,9 +283,9 @@ const BlogDetailPage = async ({ params }) => {
 
             {/* Cover Hero Image in Frosted Glass Frame */}
             {post.image && (
-              <div className="mb-10 rounded-[20px] overflow-hidden border border-white/[0.08] shadow-2xl bg-surface/30 backdrop-blur-2xl p-2 sm:p-3 relative">
+              <div className="mb-10 rounded-panel overflow-hidden border border-hairline bg-surface/30 backdrop-blur-2xl p-2 sm:p-3 relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none" />
-                <div className="relative aspect-[16/9] w-full rounded-[14px] overflow-hidden bg-canvas/80 border border-white/10 shadow-inner z-10">
+                <div className="relative aspect-[16/9] w-full rounded-tile overflow-hidden bg-canvas/80 border border-hairline z-10">
                   <Image
                     src={getOriginalImageUrl(post.image)}
                     alt={
@@ -352,9 +352,9 @@ const BlogDetailPage = async ({ params }) => {
 
               {/* Secondary / In-Article Image in Frosted Glass Frame */}
               {post.bgImage && (
-                <figure className="my-10 rounded-[16px] overflow-hidden border border-white/[0.08] bg-surface/30 backdrop-blur-2xl p-2 relative shadow-lg">
+                <figure className="my-10 rounded-tile overflow-hidden border border-hairline bg-surface/30 backdrop-blur-2xl p-2 relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-transparent pointer-events-none" />
-                  <div className="relative aspect-[16/9] w-full rounded-[10px] overflow-hidden bg-canvas/80 border border-white/10 z-10">
+                  <div className="relative aspect-[16/9] w-full rounded-control overflow-hidden bg-canvas/80 border border-hairline z-10">
                     <Image
                       src={getOriginalImageUrl(post.bgImage)}
                       alt={

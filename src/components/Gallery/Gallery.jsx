@@ -141,7 +141,7 @@ export const Gallery = ({ initialData = null }) => {
 
       {/* 2. Error State */}
       {error && (
-        <div className="mb-8 p-4 bg-red-950/30 border border-red-500/40 rounded-xl text-red-300 max-w-2xl mx-auto text-sm font-mono flex items-center gap-3">
+        <div className="mb-8 p-4 bg-red-950/30 border border-red-500/40 rounded-tile text-red-300 max-w-2xl mx-auto text-sm font-mono flex items-center gap-3">
           <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -165,7 +165,7 @@ export const Gallery = ({ initialData = null }) => {
             <div
               key={image.id ?? index}
               onClick={() => setSelectedImageIndex(index)}
-              className={`group relative overflow-hidden rounded-[20px] sm:rounded-[24px] border border-line bg-surface/60 hover:border-action/60 hover:shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between ${spanClass}`}
+              className={`group relative overflow-hidden rounded-tile border border-line bg-surface/60 hover:border-action/60 hover:shadow-raise transition-all duration-500 cursor-pointer flex flex-col justify-between ${spanClass}`}
             >
               {/* Image Frame */}
               {rawImagePath && (
@@ -188,7 +188,7 @@ export const Gallery = ({ initialData = null }) => {
 
               {/* Minimal Hover Zoom Pill */}
               <div className="relative z-10 p-3.5 sm:p-4 flex items-center justify-end w-full">
-                <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 shadow-md">
+                <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md border border-hairline-strong flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300">
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -208,7 +208,7 @@ export const Gallery = ({ initialData = null }) => {
               {/* Optional Title if present */}
               {image.title && (
                 <div className="relative z-10 p-3.5 sm:p-4">
-                  <div className="p-2.5 sm:p-3 rounded-xl border border-white/10 bg-black/60 backdrop-blur-md">
+                  <div className="p-2.5 sm:p-3 rounded-tile border border-hairline bg-black/60 backdrop-blur-md">
                     <h3 className="text-xs sm:text-sm font-semibold text-white font-sans line-clamp-1">
                       {image.title}
                     </h3>
@@ -241,7 +241,7 @@ export const Gallery = ({ initialData = null }) => {
       {/* 7. Empty State */}
       {!isLoading && images.length === 0 && !error && (
         <div className="text-center py-20">
-          <div className="max-w-md mx-auto glass-panel p-8 rounded-2xl border border-line">
+          <div className="max-w-md mx-auto glass-panel p-8 rounded-panel border border-line">
             <svg
               className="w-12 h-12 text-fg-secondary mx-auto mb-4 stroke-1"
               fill="none"
@@ -272,7 +272,7 @@ export const Gallery = ({ initialData = null }) => {
         >
           {/* Top Modal Navigation Header */}
           <div
-            className="w-full flex items-center justify-between z-10 px-4 py-3 rounded-2xl border border-white/10 bg-black/60 backdrop-blur-xl max-w-7xl mx-auto shadow-2xl"
+            className="w-full flex items-center justify-between z-10 px-4 py-3 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl max-w-7xl mx-auto shadow-float"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
@@ -295,7 +295,7 @@ export const Gallery = ({ initialData = null }) => {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close modal"
-                className="w-9 h-9 rounded-full bg-black/50 hover:bg-action hover:text-canvas border border-white/15 flex items-center justify-center text-white transition-all"
+                className="w-9 h-9 rounded-full bg-black/50 hover:bg-action hover:text-canvas border border-hairline-strong flex items-center justify-center text-white transition-all"
               >
                 &times;
               </button>
@@ -313,7 +313,7 @@ export const Gallery = ({ initialData = null }) => {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous render"
-                className="absolute left-2 sm:left-6 z-20 w-11 h-11 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 flex items-center justify-center text-white hover:bg-action hover:text-canvas hover:border-action transition-all shadow-xl group"
+                className="absolute left-2 sm:left-6 z-20 w-11 h-11 rounded-full bg-black/60 backdrop-blur-xl border border-hairline-strong flex items-center justify-center text-white hover:bg-action hover:text-canvas hover:border-action transition-all group"
               >
                 <svg
                   className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform"
@@ -347,7 +347,7 @@ export const Gallery = ({ initialData = null }) => {
                   <img
                     src={modalUrl}
                     alt={selectedImage.title || "Full resolution render preview"}
-                    className="max-h-[78vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-xl sm:rounded-2xl border border-white/15 shadow-2xl"
+                    className="max-h-[78vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-tile border border-hairline-strong"
                   />
                 );
               })()}
@@ -359,7 +359,7 @@ export const Gallery = ({ initialData = null }) => {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next render"
-                className="absolute right-2 sm:right-6 z-20 w-11 h-11 rounded-full bg-black/60 backdrop-blur-xl border border-white/15 flex items-center justify-center text-white hover:bg-action hover:text-canvas hover:border-action transition-all shadow-xl group"
+                className="absolute right-2 sm:right-6 z-20 w-11 h-11 rounded-full bg-black/60 backdrop-blur-xl border border-hairline-strong flex items-center justify-center text-white hover:bg-action hover:text-canvas hover:border-action transition-all group"
               >
                 <svg
                   className="w-5 h-5 group-hover:translate-x-0.5 transition-transform"
@@ -380,7 +380,7 @@ export const Gallery = ({ initialData = null }) => {
 
           {/* Bottom Caption / Action Pill */}
           <div
-            className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-xl border border-white/10 bg-black/60 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-zinc-300/80"
+            className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-zinc-300/80"
             onClick={(e) => e.stopPropagation()}
           >
             <span className="uppercase">Sketch shaper CAD render archive</span>

@@ -153,7 +153,7 @@ const ExtensionPage = ({ initialData }) => {
             href={`/assets/rbz/${EXTENSION_FILE}`}
             download={EXTENSION_FILE}
             onClick={handleDownload}
-            className="w-full sm:w-auto px-9 py-4 rounded-full text-base font-semibold bg-action hover:bg-action-hover active:bg-action-pressed text-canvas transition-all duration-200 transform hover:-translate-y-0.5 shadow-xl shadow-action/25 flex items-center justify-center gap-3 cursor-pointer"
+            className="w-full sm:w-auto px-9 py-4 rounded-full text-base font-semibold bg-action hover:bg-action-hover active:bg-action-pressed text-canvas transition-all duration-200 transform hover:-translate-y-0.5 shadow-glow flex items-center justify-center gap-3 cursor-pointer"
           >
             {isDownloading ? (
               <>
@@ -236,7 +236,7 @@ const ExtensionPage = ({ initialData }) => {
         </div>
 
         {/* Viewport Frame with CAD Header Bar */}
-        <div className="rounded-[20px] border border-line bg-surface shadow-2xl overflow-hidden">
+        <div className="rounded-panel border border-line bg-surface overflow-hidden">
           {/* Top Frame Control Bar */}
           <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-surface border-b border-line text-xs font-mono text-fg-secondary">
             <div className="flex items-center gap-2">
@@ -277,10 +277,10 @@ const ExtensionPage = ({ initialData }) => {
         {/* 3 Balanced Architectural Pillar Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 mb-8">
           {/* Card 1: Cloud Library */}
-          <div className="bg-surface rounded-card border border-line hover:border-action-tintLine overflow-hidden transition-all duration-300 flex flex-col justify-between group p-6 sm:p-7 shadow-sm">
+          <div className="bg-surface rounded-tile border border-line hover:border-action-tintLine overflow-hidden transition-all duration-300 flex flex-col justify-between group p-6 sm:p-7">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="px-2.5 py-1 rounded-md bg-action-tintBg border border-action-tintLine text-[10px] font-mono text-action-tintFg">
+                <span className="px-2.5 py-1 rounded-control bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
                   01 / CLOUD LIBRARY
                 </span>
                 <span className="text-xs font-mono text-fg-secondary">
@@ -294,7 +294,7 @@ const ExtensionPage = ({ initialData }) => {
                 Browse thousands of curated furniture pieces, fixtures, lighting, and landscape elements directly from the extension panel inside SketchUp.
               </p>
             </div>
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-canvas border border-line/60">
+            <div className="relative aspect-[16/10] w-full rounded-tile overflow-hidden bg-canvas border border-line/60">
               <Image
                 src="/assets/extension/v1.jpg"
                 alt="Sketch shaper 3D Models Cloud Library"
@@ -306,10 +306,10 @@ const ExtensionPage = ({ initialData }) => {
           </div>
 
           {/* Card 2: Calibrated PBR Textures */}
-          <div className="bg-surface rounded-card border border-line hover:border-action-tintLine overflow-hidden transition-all duration-300 flex flex-col justify-between group p-6 sm:p-7 shadow-sm">
+          <div className="bg-surface rounded-tile border border-line hover:border-action-tintLine overflow-hidden transition-all duration-300 flex flex-col justify-between group p-6 sm:p-7">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="px-2.5 py-1 rounded-md bg-action-tintBg border border-action-tintLine text-[10px] font-mono text-action-tintFg">
+                <span className="px-2.5 py-1 rounded-control bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
                   02 / PBR MATERIALS
                 </span>
                 <span className="text-xs font-mono text-fg-secondary">
@@ -323,7 +323,7 @@ const ExtensionPage = ({ initialData }) => {
                 Render-ready architectural materials with pre-configured roughness, displacement, and normal channels for immediate photorealism.
               </p>
             </div>
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-canvas border border-line/60">
+            <div className="relative aspect-[16/10] w-full rounded-tile overflow-hidden bg-canvas border border-line/60">
               <Image
                 src="/assets/extension/v3.jpg"
                 alt="Sketch shaper Calibrated PBR Textures"
@@ -335,10 +335,10 @@ const ExtensionPage = ({ initialData }) => {
           </div>
 
           {/* Card 3: 1-Click Placement */}
-          <div className="bg-surface rounded-card border border-line hover:border-action-tintLine overflow-hidden transition-all duration-300 flex flex-col justify-between group p-6 sm:p-7 shadow-sm">
+          <div className="bg-surface rounded-tile border border-line hover:border-action-tintLine overflow-hidden transition-all duration-300 flex flex-col justify-between group p-6 sm:p-7">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="px-2.5 py-1 rounded-md bg-action-tintBg border border-action-tintLine text-[10px] font-mono text-action-tintFg">
+                <span className="px-2.5 py-1 rounded-control bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
                   03 / DIRECT INSERTION
                 </span>
                 <span className="text-xs font-mono text-fg-secondary">
@@ -352,7 +352,7 @@ const ExtensionPage = ({ initialData }) => {
                 Insert models directly at your cursor tip or active drawing axes with zero manual importing, file moving, or unzipping.
               </p>
             </div>
-            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-canvas border border-line/60">
+            <div className="relative aspect-[16/10] w-full rounded-tile overflow-hidden bg-canvas border border-line/60">
               <Image
                 src="/assets/extension/v2.jpg"
                 alt="Sketch shaper 1-Click Integration"
@@ -382,13 +382,13 @@ const ExtensionPage = ({ initialData }) => {
 
         <div className="grid md:grid-cols-3 gap-6">
           {/* Step 1 */}
-          <div className="bg-surface rounded-card border border-line p-7 relative flex flex-col justify-between hover:border-action-tintLine transition-all">
+          <div className="bg-surface rounded-tile border border-line p-7 relative flex flex-col justify-between hover:border-action-tintLine transition-all">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <span className="text-3xl font-mono font-bold text-action">
                   01
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
+                <span className="px-2.5 py-1 rounded-control bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
                   DOWNLOAD
                 </span>
               </div>
@@ -397,7 +397,7 @@ const ExtensionPage = ({ initialData }) => {
               </h3>
               <p className="text-sm text-fg-secondary leading-relaxed font-sans mb-4">
                 Click download to get{" "}
-                <code className="text-action-tintFg bg-action-tintBg px-1.5 py-0.5 rounded text-xs font-mono">
+                <code className="text-action-tintFg bg-action-tintBg px-1.5 py-0.5 rounded-tag text-xs font-mono">
                   {EXTENSION_FILE}
                 </code>
                 . Do not unzip or extract the file.
@@ -415,13 +415,13 @@ const ExtensionPage = ({ initialData }) => {
           </div>
 
           {/* Step 2 */}
-          <div className="bg-surface rounded-card border border-line p-7 relative flex flex-col justify-between hover:border-action-tintLine transition-all">
+          <div className="bg-surface rounded-tile border border-line p-7 relative flex flex-col justify-between hover:border-action-tintLine transition-all">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <span className="text-3xl font-mono font-bold text-action">
                   02
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-surface-raised border border-line text-[11px] font-mono text-fg-secondary">
+                <span className="px-2.5 py-1 rounded-control bg-surface-raised border border-line text-[11px] font-mono text-fg-secondary">
                   SKETCHUP MENU
                 </span>
               </div>
@@ -431,10 +431,10 @@ const ExtensionPage = ({ initialData }) => {
               <p className="text-sm text-fg-secondary leading-relaxed font-sans mb-4">
                 In SketchUp, open the top menu bar and select:
                 <br />
-                <span className="text-fg font-mono text-xs block mt-2 p-2 bg-canvas/70 rounded border border-line">
+                <span className="text-fg font-mono text-xs block mt-2 p-2 bg-canvas/70 rounded-tag border border-line">
                   Extensions &gt; Extension Manager
                 </span>
-                <span className="text-xs text-fg-secondary/80 block mt-1">
+                <span className="text-xs text-fg-secondary block mt-1">
                   (Or Window &gt; Extension Manager in older releases)
                 </span>
               </p>
@@ -445,13 +445,13 @@ const ExtensionPage = ({ initialData }) => {
           </div>
 
           {/* Step 3 */}
-          <div className="bg-surface rounded-card border border-line p-7 relative flex flex-col justify-between hover:border-action-tintLine transition-all">
+          <div className="bg-surface rounded-tile border border-line p-7 relative flex flex-col justify-between hover:border-action-tintLine transition-all">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <span className="text-3xl font-mono font-bold text-action">
                   03
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
+                <span className="px-2.5 py-1 rounded-control bg-action-tintBg border border-action-tintLine text-[11px] font-mono text-action-tintFg">
                   ACTIVATE
                 </span>
               </div>
@@ -494,7 +494,7 @@ const ExtensionPage = ({ initialData }) => {
             return (
               <div
                 key={index}
-                className="bg-surface/85 border border-line rounded-xl overflow-hidden transition-colors duration-200 hover:border-line-strong"
+                className="bg-surface/85 border border-line rounded-tile overflow-hidden transition-colors duration-200 hover:border-line-strong"
               >
                 <button
                   type="button"

@@ -17,7 +17,7 @@ const Innovative = ({ innovatives = [] }) => {
         return (
           <div
             key={innovative?.id ?? index}
-            className="relative w-full min-h-[160px] sm:min-h-[300px] lg:min-h-[360px] rounded-2xl sm:rounded-panel overflow-hidden border border-line bg-surface shadow-xl flex flex-col justify-center items-center text-center p-4 sm:p-8 lg:p-12 group"
+            className="relative w-full min-h-[160px] sm:min-h-[300px] lg:min-h-[360px] rounded-panel overflow-hidden border border-line bg-surface flex flex-col justify-center items-center text-center p-4 sm:p-8 lg:p-12 group"
           >
             {/* Background Image */}
             {bgUrl && (

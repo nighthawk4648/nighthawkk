@@ -4,14 +4,14 @@ import AdUnit from "./AdUnit";
 
 /**
  * In-Grid Ad Card for Catalog & Asset Lists
- * Matches the responsive grid cell proportions and rounded-xl card styling.
+ * Matches the responsive grid cell proportions and rounded-tile card styling.
  * Uses format="rectangle" to strictly prevent tall vertical skyscrapers from blowing out row height.
  * Full 100% card height dedicated to the ad unit without headers or footers eating vertical space.
  */
 export default function CatalogGridAd({ className = "", adTest = false }) {
   return (
     <article
-      className={`h-full min-h-[260px] sm:min-h-[280px] max-h-[305px] flex items-center justify-center bg-surface/30 hover:bg-surface/50 border border-white/[0.08] hover:border-white/20 rounded-xl overflow-hidden transition-all duration-300 shadow-md relative ${className}`}
+      className={`h-full min-h-[260px] sm:min-h-[280px] max-h-[305px] flex items-center justify-center bg-surface/30 hover:bg-surface/50 border border-hairline hover:border-hairline-strong rounded-tile overflow-hidden transition-all duration-300 relative ${className}`}
     >
       <AdUnit
         slot="5146613914"

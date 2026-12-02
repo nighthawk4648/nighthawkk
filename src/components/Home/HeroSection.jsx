@@ -94,7 +94,7 @@ export default function HeroSection({
               onFocus={() => {
                 import("@/components/Shared/Navbar/SearchModal");
               }}
-              className="h-14 sm:h-[60px] w-full rounded-full bg-[#0d1a14]/55 backdrop-blur-2xl pl-4 sm:pl-6 pr-1.5 sm:pr-2 flex items-center justify-between border border-line-control hover:border-action focus-within:border-action transition-all shadow-xl cursor-pointer group"
+              className="h-14 sm:h-[60px] w-full rounded-full bg-[#0d1a14]/55 backdrop-blur-2xl pl-4 sm:pl-6 pr-1.5 sm:pr-2 flex items-center justify-between border border-line-control hover:border-action focus-within:border-action transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
                 <svg
@@ -127,7 +127,7 @@ export default function HeroSection({
                   onOpenSearch?.();
                 }}
                 aria-label="Submit search"
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas flex items-center justify-center transition-all hover:scale-105 shadow-md flex-shrink-0"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas flex items-center justify-center transition-all hover:scale-105 flex-shrink-0"
               >
                 <svg
                   className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]"
@@ -147,7 +147,7 @@ export default function HeroSection({
 
           {/* Quiet "Try:" Category Hints (Touch-friendly pill chips) */}
           <div className="flex items-center gap-2 text-xs text-fg-secondary font-mono flex-wrap">
-            <span className="text-fg-secondary/70">Try:</span>
+            <span className="text-fg-muted">Try:</span>
             {["Sofa", "Chair", "Table"].map((term) => (
               <button
                 key={term}
@@ -177,7 +177,7 @@ export default function HeroSection({
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
-              className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] min-h-[220px] sm:min-h-[440px] lg:min-h-[490px] w-full rounded-2xl sm:rounded-[28px] overflow-hidden border border-line bg-surface relative group shadow-2xl touch-pan-y"
+              className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] min-h-[220px] sm:min-h-[440px] lg:min-h-[490px] w-full rounded-panel overflow-hidden border border-line bg-surface relative group touch-pan-y"
             >
               <Image
                 src={currentSlideImage}
@@ -216,7 +216,7 @@ export default function HeroSection({
 
               {/* Carousel Pagination Indicator Dots (Thumb accessible) */}
               {sliders.length > 1 && (
-                <div className="absolute bottom-4 right-4 sm:top-6 sm:right-6 sm:bottom-auto flex items-center gap-2 glass-panel px-3 py-1.5 rounded-full z-10 shadow-lg">
+                <div className="absolute bottom-4 right-4 sm:top-6 sm:right-6 sm:bottom-auto flex items-center gap-2 glass-panel px-3 py-1.5 rounded-full z-10">
                   {sliders.map((_, idx) => (
                     <button
                       key={idx}
@@ -235,23 +235,23 @@ export default function HeroSection({
             </div>
           ) : (
             /* Designed Typographic CAD Empty State */
-            <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] min-h-[220px] sm:min-h-[440px] lg:min-h-[490px] w-full rounded-2xl sm:rounded-[28px] overflow-hidden border border-line bg-surface relative flex flex-col justify-between p-4 sm:p-8 lg:p-10 shadow-2xl">
+            <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] min-h-[220px] sm:min-h-[440px] lg:min-h-[490px] w-full rounded-panel overflow-hidden border border-line bg-surface relative flex flex-col justify-between p-4 sm:p-8 lg:p-10">
               {/* Top Viewport Header Row */}
               <div className="flex items-center justify-between border-b border-line pb-3 sm:pb-4">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-action" />
-                  <span className="text-[11px] sm:text-xs font-mono text-fg-secondary uppercase tracking-wider">
+                  <span className="text-[11px] sm:text-xs font-mono text-fg-secondary uppercase tracking-wide">
                     CAD Viewport &bull; .SKP
                   </span>
                 </div>
-                <span className="text-[11px] sm:text-xs font-mono text-action bg-action-tintBg px-2 sm:px-2.5 py-0.5 rounded border border-action-tintLine">
+                <span className="text-[11px] sm:text-xs font-mono text-action bg-action-tintBg px-2 sm:px-2.5 py-0.5 rounded-tag border border-action-tintLine">
                   Native Geometry
                 </span>
               </div>
 
               {/* Center Typographic Focal Content */}
               <div className="my-auto py-3 sm:py-8">
-                <div className="text-[11px] sm:text-xs font-mono text-action mb-1 sm:mb-2 uppercase tracking-wider">
+                <div className="text-[11px] sm:text-xs font-mono text-action mb-1 sm:mb-2 uppercase tracking-wide">
                   SketchUp Library
                 </div>
                 <div className="text-xl sm:text-3xl lg:text-4xl font-semibold text-fg tracking-tight leading-tight font-sans">
@@ -263,7 +263,7 @@ export default function HeroSection({
               </div>
 
               {/* Bottom Technical Specifications Bar */}
-              <div className="glass-panel p-2.5 sm:p-3.5 rounded-card border border-line-strong flex items-center justify-between text-[11px] sm:text-xs font-mono text-fg-secondary flex-wrap gap-2">
+              <div className="glass-panel p-2.5 sm:p-3.5 rounded-tile border border-line-strong flex items-center justify-between text-[11px] sm:text-xs font-mono text-fg-secondary flex-wrap gap-2">
                 <span>SYSTEM: NATIVE_SKP</span>
                 <span className="hidden sm:inline">&bull;</span>
                 <span>SCALE: 1:1 METRIC</span>

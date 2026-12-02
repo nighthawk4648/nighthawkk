@@ -9,7 +9,7 @@ export default function TextureCard({ texture, href }) {
     <Link
       href={href}
       prefetch={false} // avoids 21 server renders per list view
-      className="group block bg-surface/40 backdrop-blur-md border border-white/[0.08] hover:border-action/50 rounded-xl overflow-hidden transition-colors"
+      className="group block bg-surface/40 backdrop-blur-md border border-hairline hover:border-action/50 rounded-tile overflow-hidden transition-colors"
     >
       <div className="aspect-square bg-canvas/60">
         {image && (

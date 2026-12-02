@@ -61,10 +61,10 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
     <Link
       key={key}
       href={buildAssetPath(asset)}
-      className="w-[142px] flex-shrink-0 flex flex-col p-2 rounded-xl bg-surface/50 border border-line hover:border-action/40 transition-all select-none group shadow-sm"
+      className="w-[142px] flex-shrink-0 flex flex-col p-2 rounded-tile bg-surface/50 border border-line hover:border-action/40 transition-all select-none group"
       aria-label={asset.name}
     >
-      <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-canvas/60 border border-line/40 flex items-center justify-center">
+      <div className="relative aspect-square w-full rounded-control overflow-hidden bg-canvas/60 border border-line/40 flex items-center justify-center">
         {asset.cover ? (
           <Image
             src={getOriginalImageUrl(asset.cover)}
@@ -75,7 +75,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
             className="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-105 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-fg-secondary/40 font-mono text-[10px]">
+          <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
             .SKP
           </div>
         )}
@@ -83,11 +83,11 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
         {/* Free / PRO Access Badge */}
         <div className="absolute top-1.5 right-1.5 z-10">
           {asset.access_type === "paid" ? (
-            <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-bold bg-[#E8C96A] text-canvas shadow-xs">
+            <span className="px-1.5 py-0.2 rounded-tag text-[11px] font-mono font-bold bg-[#E8C96A] text-canvas">
               PRO
             </span>
           ) : (
-            <span className="px-1.5 py-0.2 rounded text-[8px] font-mono text-fg-secondary bg-surface/80 border border-line backdrop-blur-xs">
+            <span className="px-1.5 py-0.2 rounded-tag text-[11px] font-mono text-fg-secondary bg-surface/80 border border-line backdrop-blur-xs">
               FREE
             </span>
           )}
@@ -95,7 +95,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
       </div>
 
       <div className="mt-2 px-0.5 flex flex-col min-w-0">
-        <span className="text-[9px] font-mono text-fg-secondary truncate uppercase tracking-wider">
+        <span className="text-[11px] font-mono text-fg-secondary truncate uppercase tracking-wide">
           {asset.subCategoryName || asset.categoryName}
         </span>
         <h3
@@ -171,11 +171,11 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
           <Link
             key={asset.id}
             href={buildAssetPath(asset)}
-            className="group flex flex-col p-2 rounded-xl bg-transparent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action"
+            className="group flex flex-col p-2 rounded-tile bg-transparent transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action"
             aria-label={asset.name}
           >
             {/* Completely transparent 1:1 frame letting background grid and color show through */}
-            <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-transparent border border-transparent flex items-center justify-center">
+            <div className="relative aspect-square w-full rounded-control overflow-hidden bg-transparent border border-transparent flex items-center justify-center">
               {asset.cover ? (
                 <Image
                   src={getOriginalImageUrl(asset.cover)}
@@ -186,7 +186,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
                   className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-108 drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)]"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-fg-secondary/40 font-mono text-[10px]">
+                <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                   .SKP
                 </div>
               )}
@@ -194,11 +194,11 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
               {/* Free / PRO Access Badge */}
               <div className="absolute top-2 right-2 z-10">
                 {asset.access_type === "paid" ? (
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#E8C96A] text-canvas shadow-sm">
+                  <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-[#E8C96A] text-canvas">
                     PRO
                   </span>
                 ) : (
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono text-fg-secondary bg-surface/80 border border-line backdrop-blur-xs">
+                  <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono text-fg-secondary bg-surface/80 border border-line backdrop-blur-xs">
                     FREE
                   </span>
                 )}
@@ -207,7 +207,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
 
             {/* Model Metadata Below Thumbnail */}
             <div className="mt-3.5 px-0.5 flex flex-col min-w-0">
-              <span className="text-[10px] font-mono text-fg-secondary truncate uppercase tracking-wider">
+              <span className="text-[11px] font-mono text-fg-secondary truncate uppercase tracking-wide">
                 {asset.subCategoryName || asset.categoryName}
               </span>
               <h3

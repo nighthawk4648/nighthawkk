@@ -63,7 +63,7 @@ export default function PromoPopup() {
         className="relative w-full max-w-[480px]"
         onClick={(e) => e.stopPropagation()}
       >
-        <Link href="/extension" onClick={close} className="block overflow-hidden rounded-2xl border border-line shadow-2xl">
+        <Link href="/extension" onClick={close} className="block overflow-hidden rounded-panel border border-line shadow-float">
           <Image
             src="/assets/promo/extension-1.8.webp"
             alt="New: Sketch shaper Extension 1.8. Sign in and download in one click, PRO models right inside SketchUp, automatic updates. Download now."

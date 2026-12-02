@@ -212,7 +212,7 @@ export default function SearchModal({
       <div aria-hidden="true" className="absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-[#0d1a14]/55 backdrop-blur-2xl rounded-card border border-white/10 p-5 shadow-2xl animate-in zoom-in-95 duration-150 text-fg"
+        className="relative w-full max-w-2xl bg-[#0d1a14]/55 backdrop-blur-2xl rounded-panel border border-hairline p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg"
       >
         {/* Search Input Form (Form submit handles Enter key natively on desktop & mobile) */}
         <form
@@ -220,7 +220,7 @@ export default function SearchModal({
             e.preventDefault();
             handleEnterPress();
           }}
-          className="h-14 w-full rounded-full bg-white/5 border border-action px-5 flex items-center gap-3 mb-4 focus-within:ring-2 focus-within:ring-action/30 transition-all"
+          className="h-14 w-full rounded-full bg-tint-2 border border-action px-5 flex items-center gap-3 mb-4 focus-within:ring-2 focus-within:ring-action/30 transition-all"
         >
           <svg
             className="w-5 h-5 text-action flex-shrink-0"
@@ -266,7 +266,7 @@ export default function SearchModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-mono text-fg-secondary bg-white/5 px-2 py-0.5 rounded border border-white/10 hover:text-fg hover:border-line-strong transition-colors cursor-pointer"
+            className="text-xs font-mono text-fg-secondary bg-tint-2 px-2 py-0.5 rounded-tag border border-hairline hover:text-fg hover:border-line-strong transition-colors cursor-pointer"
           >
             ESC
           </button>
@@ -280,7 +280,7 @@ export default function SearchModal({
                 {/* 1. Subcategories (Clean prominence at top for fast navigation) */}
                 {subCategories.length > 0 && (
                   <div>
-                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wider px-2 mb-1.5">
+                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-1.5">
                       Subcategories ({subCategories.length})
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -293,10 +293,10 @@ export default function SearchModal({
                           <div
                             key={sub.id}
                             onClick={() => handleSelect(url)}
-                            className={`flex items-center justify-between p-2 rounded-lg cursor-pointer group border transition-all ${
+                            className={`flex items-center justify-between p-2 rounded-control cursor-pointer group border transition-all ${
                               isSelected
-                                ? "bg-white/10 border-action text-action shadow-sm"
-                                : "hover:bg-white/10 border-line/60 text-fg"
+                                ? "bg-tint-3 border-action text-action"
+                                : "hover:bg-tint-3 border-line/60 text-fg"
                             }`}
                           >
                             <span className="text-sm font-medium truncate">
@@ -315,7 +315,7 @@ export default function SearchModal({
                 {/* 2. Categories */}
                 {categories.length > 0 && (
                   <div>
-                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wider px-2 mb-1.5">
+                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-1.5">
                       Categories ({categories.length})
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -330,10 +330,10 @@ export default function SearchModal({
                             onClick={() =>
                               handleSelect(url)
                             }
-                            className={`flex items-center justify-between p-2 rounded-lg cursor-pointer group border transition-all ${
+                            className={`flex items-center justify-between p-2 rounded-control cursor-pointer group border transition-all ${
                               isSelected
-                                ? "bg-white/10 border-action text-action shadow-sm"
-                                : "hover:bg-white/10 border-line/60 text-fg"
+                                ? "bg-tint-3 border-action text-action"
+                                : "hover:bg-tint-3 border-line/60 text-fg"
                             }`}
                           >
                             <span className="text-sm font-medium truncate">
@@ -352,7 +352,7 @@ export default function SearchModal({
                 {/* 3. 3D Models */}
                 {assets.length > 0 && (
                   <div>
-                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wider px-2 mb-1.5">
+                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-1.5">
                       3D Models ({assets.length})
                     </div>
                     <div className="space-y-1">
@@ -368,14 +368,14 @@ export default function SearchModal({
                           <div
                             key={asset.id}
                             onClick={() => handleSelect(assetUrl)}
-                            className={`flex items-center justify-between p-2.5 rounded-lg cursor-pointer group transition-all border ${
+                            className={`flex items-center justify-between p-2.5 rounded-control cursor-pointer group transition-all border ${
                               isSelected
-                                ? "bg-white/10 border-action text-action shadow-sm"
-                                : "border-transparent hover:bg-white/10"
+                                ? "bg-tint-3 border-action text-action"
+                                : "border-transparent hover:bg-tint-3"
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-10 h-10 rounded-md overflow-hidden bg-surface flex-shrink-0 relative border border-line">
+                              <div className="w-10 h-10 rounded-control overflow-hidden bg-surface flex-shrink-0 relative border border-line">
                                 {asset.cover ? (
                                   <Image
                                     src={getOriginalImageUrl(asset.cover)}
@@ -417,7 +417,7 @@ export default function SearchModal({
             )
           ) : (
             <div>
-              <div className="text-xs font-mono text-fg-secondary uppercase tracking-wider px-2 mb-2">
+              <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-2">
                 Popular Collections
               </div>
               <div className="space-y-1">
@@ -433,7 +433,7 @@ export default function SearchModal({
                       setQuery(item.query);
                       inputRef.current?.focus();
                     }}
-                    className="flex items-center justify-between p-2 rounded-lg hover:bg-white/10 cursor-pointer group text-sm text-fg"
+                    className="flex items-center justify-between p-2 rounded-control hover:bg-tint-3 cursor-pointer group text-sm text-fg"
                   >
                     <span className="group-hover:text-action truncate">
                       {item.title}

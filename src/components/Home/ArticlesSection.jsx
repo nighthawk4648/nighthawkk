@@ -50,7 +50,7 @@ export default function ArticlesSection({ blogs = [] }) {
         {realArticles.map((article) => (
           <article
             key={article.id}
-            className="group rounded-2xl md:rounded-card overflow-hidden border border-white/[0.08] hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-3 sm:p-5 lg:p-6 transition-all duration-300 shadow-md hover:shadow-xl shadow-black/20 hover:shadow-action/5 relative"
+            className="group rounded-tile overflow-hidden border border-hairline hover:border-action/40 bg-surface/30 backdrop-blur-2xl p-3 sm:p-5 lg:p-6 transition-all duration-300 hover:shadow-raise relative"
           >
             {/* Subtle Specular Sheen & Glass Highlight */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] via-transparent to-action/[0.02] pointer-events-none" />
@@ -60,7 +60,7 @@ export default function ArticlesSection({ blogs = [] }) {
               className="relative z-10 flex flex-row md:flex-col items-center md:items-stretch gap-3.5 sm:gap-5 justify-between h-full"
             >
               {/* Thumbnail Frame: 80px square on mobile -> 16:10 wide hero banner on desktop */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-full md:h-auto md:aspect-[16/10] rounded-xl md:rounded-[14px] overflow-hidden bg-canvas/80 border border-white/10 relative shadow-inner flex-shrink-0 md:mb-5">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-full md:h-auto md:aspect-[16/10] rounded-tile overflow-hidden bg-canvas/80 border border-hairline relative flex-shrink-0 md:mb-5">
                 {article.image ? (
                   <Image
                     src={article.image}
@@ -70,7 +70,7 @@ export default function ArticlesSection({ blogs = [] }) {
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-fg-secondary/50 font-mono text-[10px] sm:text-xs">
+                  <div className="w-full h-full flex items-center justify-center text-fg-muted font-mono text-xs">
                     Article
                   </div>
                 )}
@@ -79,7 +79,7 @@ export default function ArticlesSection({ blogs = [] }) {
               {/* Content Block */}
               <div className="min-w-0 flex-1 flex flex-col justify-between self-stretch md:self-auto py-0.5 md:py-0">
                 <div>
-                  <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono text-fg-secondary mb-1 sm:mb-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-mono text-fg-secondary mb-1 sm:mb-2">
                     <span>{article.date}</span>
                     <span>&bull;</span>
                     <span className="truncate">{article.author}</span>
@@ -97,7 +97,7 @@ export default function ArticlesSection({ blogs = [] }) {
                 </div>
 
                 {/* Mobile Inline Link / Desktop Footer Row */}
-                <div className="mt-1.5 md:mt-5 md:pt-4 md:border-t md:border-white/[0.08] text-xs font-mono text-action flex items-center justify-between">
+                <div className="mt-1.5 md:mt-5 md:pt-4 md:border-t md:border-hairline text-xs font-mono text-action flex items-center justify-between">
                   <span className="inline-flex items-center gap-1 font-medium group-hover:translate-x-0.5 transition-transform">
                     <span>Read article</span>
                     <span aria-hidden="true">&rarr;</span>

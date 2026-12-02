@@ -32,7 +32,7 @@ export default function CookieNotice() {
 
   return (
     <div role="region" aria-label="Cookies and privacy" className="fixed inset-x-0 bottom-0 z-40 p-4 sm:p-6">
-      <div className="mx-auto flex max-w-4xl flex-col gap-3 rounded-xl border border-line bg-surface/95 p-4 text-fg shadow-2xl backdrop-blur-md sm:flex-row sm:items-center sm:gap-6">
+      <div className="mx-auto flex max-w-4xl flex-col gap-3 rounded-tile border border-line bg-surface/95 p-4 text-fg backdrop-blur-md sm:flex-row sm:items-center sm:gap-6">
         <p className="text-xs leading-relaxed text-fg-secondary sm:text-sm">
           We use cookies and some personal data to run Sketch shaper, show ads and send you updates you agree to. By using
           this site you agree to our{" "}
