@@ -958,14 +958,6 @@ export default function CatalogLayout({
                               </span>
                             )}
                           </div>
-
-                          {asset.source && (
-                            <div className="absolute top-2 right-2 z-10 pointer-events-none">
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-surface/70 text-fg-secondary border border-white/15 shadow-sm">
-                                {asset.source}
-                              </span>
-                            </div>
-                          )}
                         </Link>
 
                         {/* Bottom Metadata Block (p-2.5) */}

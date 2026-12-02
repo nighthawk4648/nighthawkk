@@ -11,6 +11,8 @@ import {
 } from "@/utils/polyhaven";
 import TextureDownload from "@/components/FreeTextures/TextureDownload";
 import TextureCard from "@/components/FreeTextures/TextureCard";
+import InFeedAd from "@/components/Shared/GoogleAdsense/InFeedAd";
+import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
 
 const card =
   "bg-surface/30 backdrop-blur-2xl rounded-panel border border-white/[0.08] p-5 sm:p-7 shadow-2xl shadow-black/40 overflow-hidden relative";
@@ -61,6 +63,9 @@ export default function TexturePage({ texture, category, sub, list }) {
           <span className="text-line-control">/</span>
           <span className="text-fg font-medium truncate max-w-[220px] sm:max-w-none">{name}</span>
         </nav>
+
+        {/* Same ad spots as the own-asset page: top banner, under the card, before similar textures */}
+        <ResponsiveBannerAd fixedOnPhone />
 
         {/* One DOM order (picture, card, info) so phones read in that order; on lg the card sits in the right column */}
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-8 items-start">
@@ -119,6 +124,8 @@ export default function TexturePage({ texture, category, sub, list }) {
                 <p>Sketch shaper is not affiliated with Poly Haven.</p>
               </div>
             </div>
+
+            <InFeedAd className="mt-5" />
           </div>
 
           <div className="lg:col-span-8 flex flex-col gap-5">
@@ -146,6 +153,8 @@ export default function TexturePage({ texture, category, sub, list }) {
             </div>
           </div>
         </div>
+
+        <ResponsiveBannerAd />
 
         {similar.length > 0 && (
           <section className="space-y-4">
