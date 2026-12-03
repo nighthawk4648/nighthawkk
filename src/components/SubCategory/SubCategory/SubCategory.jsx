@@ -12,6 +12,8 @@ const SubCategory = ({
   totalCount = 0,
   activeFilters = { search: "", access: "all", sort: "newest" },
   basePath = "",
+  facets = {},
+  closeResults = false,
 }) => {
   return (
     <CatalogLayout
@@ -26,6 +28,8 @@ const SubCategory = ({
       totalCount={totalCount}
       activeFilters={activeFilters}
       basePath={basePath}
+      facets={facets}
+      closeResults={closeResults}
     />
   );
 };

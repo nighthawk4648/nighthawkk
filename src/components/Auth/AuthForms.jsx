@@ -197,7 +197,7 @@ export function SignUpPanel({ next, modal = false, onSwitch }) {
       <Panel modal={modal} title="Check your email" footer={<SwitchLink mode="login" next={next} onSwitch={onSwitch}>Back to sign in</SwitchLink>}>
         <div className="space-y-4">
           <Message type="success">
-            We sent a confirmation link to <strong>{sentTo}</strong>. It works for 24 hours.
+            We sent a confirmation link to <strong>{sentTo}</strong>. It works for 10 minutes.
           </Message>
           <p className="text-xs text-fg-secondary leading-relaxed">
             Nothing yet? Look in your spam folder, or{" "}

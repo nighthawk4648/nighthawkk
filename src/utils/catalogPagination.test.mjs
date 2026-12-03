@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { resolveActiveFilters, hasActiveFilters, catalogHref, facetOptions } from "./catalogPagination.js";
+
+test("resolveActiveFilters gives the defaults", () => {
+  assert.deepEqual(resolveActiveFilters(), { search: "", access: "all", material: "", style: "", sort: "newest" });
+});
+
+test("sort defaults to best with search words; best without them is newest", () => {
+  assert.equal(resolveActiveFilters({ search: "sofa" }).sort, "best");
+  assert.equal(resolveActiveFilters({ sort: "best" }).sort, "newest");
+});
+
+test("unknown and repeated values fall back to the defaults, text is trimmed", () => {
+  assert.deepEqual(
+    resolveActiveFilters({ access: "gold", material: "gold", style: "gold", sort: "gold" }),
+    { search: "", access: "all", material: "", style: "", sort: "newest" },
+  );
+  assert.deepEqual(
+    resolveActiveFilters({ search: ["a", "b"], access: ["free"], material: ["wood"], style: ["modern"], sort: ["oldest"] }),
+    { search: "", access: "all", material: "", style: "", sort: "newest" },
+  );
+  assert.deepEqual(
+    resolveActiveFilters({ search: "  sofa ", access: " free ", material: " wood", style: "modern ", sort: " oldest " }),
+    { search: "sofa", access: "free", material: "wood", style: "modern", sort: "oldest" },
+  );
+});
+
+test("hasActiveFilters", () => {
+  assert.equal(hasActiveFilters(resolveActiveFilters()), false);
+  assert.equal(hasActiveFilters({ search: "", sort: "newest" }), false);
+  assert.equal(hasActiveFilters({ material: "wood" }), true);
+  assert.equal(hasActiveFilters({ style: "modern" }), true);
+  assert.equal(hasActiveFilters({ sort: "oldest" }), true);
+});
+
+test("catalogHref keeps defaults out of the URL", () => {
+  const browsing = resolveActiveFilters();
+  assert.equal(catalogHref("/c-3", browsing), "/c-3");
+  assert.equal(catalogHref("", browsing), "/");
+});
+
+test("catalogHref follows the search for the default sort", () => {
+  const browsing = resolveActiveFilters();
+  assert.equal(catalogHref("/c-3", browsing, { search: "sofa" }), "/c-3?search=sofa");
+  const lowpoly = resolveActiveFilters({ sort: "lowpoly" });
+  assert.equal(catalogHref("/c-3", lowpoly, { search: "sofa" }), "/c-3?search=sofa&sort=lowpoly");
+  const newest = { search: "sofa", access: "all", material: "", style: "", sort: "newest" };
+  assert.equal(catalogHref("/c-3", newest, { search: "" }), "/c-3");
+  const best = resolveActiveFilters({ search: "sofa" });
+  assert.equal(catalogHref("/c-3", best, { search: "" }), "/c-3");
+  assert.equal(catalogHref("/c-3", best, { sort: "best" }), "/c-3?search=sofa");
+});
+
+test("catalogHref writes access, material, style and page", () => {
+  const f = resolveActiveFilters({ access: "free", material: "wood", style: "modern" });
+  assert.equal(catalogHref("/c-3", f, {}, 3), "/c-3?access=free&material=wood&style=modern&page=3");
+});
+
+test("facetOptions keeps the order and labels the values", () => {
+  assert.deepEqual(facetOptions({ wood: 110, "mid-century": 4 }), [
+    { value: "wood", count: 110, label: "Wood" },
+    { value: "mid-century", count: 4, label: "Mid-century" },
+  ]);
+});
+
+test("facetOptions appends a selected value without a count", () => {
+  assert.deepEqual(facetOptions({ wood: 1 }, "glass"), [
+    { value: "wood", count: 1, label: "Wood" },
+    { value: "glass", count: 0, label: "Glass" },
+  ]);
+  assert.deepEqual(facetOptions(undefined), []);
+});

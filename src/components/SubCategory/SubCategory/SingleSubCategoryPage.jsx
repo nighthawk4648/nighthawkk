@@ -17,6 +17,8 @@ const SingleSubCategoryPage = ({
   totalCount = 0,
   activeFilters = { search: "", access: "all", sort: "newest" },
   basePath = "",
+  facets = {},
+  closeResults = false,
 }) => {
   const categoryData = initialCategoryData;
   const subCategoryData = initialSubCategoryData;
@@ -38,6 +40,8 @@ const SingleSubCategoryPage = ({
       totalCount={totalCount}
       activeFilters={activeFilters}
       basePath={basePath}
+      facets={facets}
+      closeResults={closeResults}
     />
   );
 };

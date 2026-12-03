@@ -1,4 +1,4 @@
-import { buildPageMetadata } from "@/utils/seo";
+import { buildPageMetadata } from "./seo.js";
 
 export const ITEMS_PER_PAGE = 21;
 
@@ -9,29 +9,63 @@ export function parsePageParam(rawPage) {
   return num;
 }
 
+// The backend's filter values (MATERIALS / STYLES in its search.config.mjs); it answers 400 to any other
+export const MATERIALS = ["wood", "fabric", "leather", "metal", "glass", "rattan", "marble", "stone", "ceramic", "concrete", "plastic"];
+export const STYLES = ["modern", "contemporary", "minimalist", "scandinavian", "industrial", "mid-century", "classic", "vintage", "rustic", "boho", "luxury", "japandi"];
+// Best match needs search words
+export const defaultSort = (search) => (search ? "best" : "newest");
+
 export function resolveActiveFilters(searchParams = {}) {
-  const rawSearch =
-    typeof searchParams?.search === "string" ? searchParams.search.trim() : "";
-  const rawAccess =
-    typeof searchParams?.access === "string" ? searchParams.access : "all";
-  const rawSort =
-    typeof searchParams?.sort === "string" ? searchParams.sort : "newest";
+  const read = (value) => (typeof value === "string" ? value.trim() : "");
+  const search = read(searchParams?.search);
+  const access = read(searchParams?.access);
+  const material = read(searchParams?.material);
+  const style = read(searchParams?.style);
+  const sort = read(searchParams?.sort);
 
   return {
-    search: rawSearch,
-    access: ["all", "free", "paid"].includes(rawAccess) ? rawAccess : "all",
-    sort: ["newest", "oldest", "lowpoly", "highpoly"].includes(rawSort)
-      ? rawSort
-      : "newest",
+    search,
+    access: ["all", "free", "paid"].includes(access) ? access : "all",
+    material: MATERIALS.includes(material) ? material : "",
+    style: STYLES.includes(style) ? style : "",
+    sort:
+      ["best", "newest", "oldest", "lowpoly", "highpoly"].includes(sort) && (sort !== "best" || search)
+        ? sort
+        : defaultSort(search),
   };
 }
 
 export function hasActiveFilters(activeFilters = {}) {
   return Boolean(
-    (activeFilters.search && activeFilters.search.trim()) ||
+    activeFilters.search ||
     (activeFilters.access && activeFilters.access !== "all") ||
-    (activeFilters.sort && activeFilters.sort !== "newest")
+    activeFilters.material ||
+    activeFilters.style ||
+    (activeFilters.sort && activeFilters.sort !== defaultSort(activeFilters.search))
   );
+}
+
+// The catalog URL for a page of the given filters
+export function catalogHref(basePath, activeFilters = {}, overrides = {}, page = 1) {
+  // A sort left at its default stays out of the URL, so it follows the search: best match with words, newest without
+  const keptSort = activeFilters.sort !== defaultSort(activeFilters.search) ? activeFilters.sort : "";
+  const f = resolveActiveFilters({ ...activeFilters, sort: keptSort, ...overrides });
+  const q = new URLSearchParams();
+  if (f.search) q.set("search", f.search);
+  if (f.access !== "all") q.set("access", f.access);
+  if (f.material) q.set("material", f.material);
+  if (f.style) q.set("style", f.style);
+  if (f.sort !== defaultSort(f.search)) q.set("sort", f.sort);
+  if (page > 1) q.set("page", String(page));
+  const qs = q.toString();
+  return qs ? `${basePath}?${qs}` : basePath || "/";
+}
+
+// Select options from the backend's counts (busiest first); a chosen value without a count stays selectable
+export function facetOptions(counts = {}, selected = "") {
+  const options = Object.entries(counts || {}).map(([value, count]) => ({ value, count }));
+  if (selected && !Object.hasOwn(counts || {}, selected)) options.push({ value: selected, count: 0 });
+  return options.map((o) => ({ ...o, label: o.value.charAt(0).toUpperCase() + o.value.slice(1) }));
 }
 
 function getAssetByteSize(asset) {

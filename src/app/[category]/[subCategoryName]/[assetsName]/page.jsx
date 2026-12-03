@@ -7,6 +7,7 @@ import getData from "@/utils/getData";
 import { buildPageMetadata, cleanText } from "@/utils/seo";
 import { validateAsset, notFoundMeta, safeDecode } from "@/utils/validateSlug";
 import buildAssetPath from "@/utils/buildAssetPath";
+import { subCategoryOwnItems } from "@/utils/catalogSearch";
 import {
   INDEXED_SLUGS,
   describeTexture,
@@ -165,18 +166,15 @@ const Page = async ({ params, searchParams }) => {
     { name: asset.name, url: canonicalPath },
   ]);
 
-  // Up to 5 neighbours in the same sub-category; the list is cached, and a failure just hides the section
-  const siblingsRes = asset.sub_category_id
-    ? await getData(`sub-categories/${asset.sub_category_id}`).catch(() => null)
-    : null;
-  const siblings = (siblingsRes?.data?.assets || []).filter((a) => a.id !== asset.id);
-  const start = Math.max(
-    0,
-    (siblingsRes?.data?.assets || []).findIndex((a) => a.id === asset.id),
-  );
+  // Up to 5 neighbours (oldest first, wrapping) from the catalog search; a failure just hides the section
+  const items = asset.sub_category_id
+    ? await subCategoryOwnItems(asset.sub_category_id).catch(() => [])
+    : [];
+  const siblings = items.filter((a) => a.id !== asset.id);
+  const start = Math.max(0, items.findIndex((a) => a.id === asset.id));
   const relatedAssets = [...siblings.slice(start), ...siblings.slice(0, start)]
     .slice(0, 5)
-    .map(({ id, name, slug, cover, cover_alt, access_type, size, file }) => ({
+    .map(({ id, name, slug, cover, cover_alt, access_type, size, file_bytes }) => ({
       id,
       name,
       slug,
@@ -184,7 +182,7 @@ const Page = async ({ params, searchParams }) => {
       cover_alt,
       access_type,
       size,
-      file: file && { file_size: file.file_size },
+      file: { file_size: file_bytes },
     }));
 
   return (

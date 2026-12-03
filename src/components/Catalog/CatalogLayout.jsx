@@ -24,7 +24,7 @@ import { formatAssetSize } from "@/utils/formatAssetSize";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { keepCardImage } from "@/utils/cardImage";
 import { categoryPath, subCategoryPath } from "@/utils/paths";
-import { ITEMS_PER_PAGE, hasActiveFilters } from "@/utils/catalogPagination";
+import { ITEMS_PER_PAGE, hasActiveFilters, catalogHref, facetOptions } from "@/utils/catalogPagination";
 
 // Nav tree rows carry a count; full rows carry the asset list. Accept both.
 const countAssets = (sub) => sub?._count?.assets ?? sub?.assets?.length ?? 0;
@@ -41,6 +41,8 @@ export default function CatalogLayout({
   totalCount: serverTotalCount = null,
   activeFilters = { search: "", access: "all", sort: "newest" },
   basePath = "",
+  facets = {},
+  closeResults = false,
 }) {
   const router = useRouter();
   const searchInputRef = useRef(null);
@@ -145,6 +147,8 @@ export default function CatalogLayout({
   const displayTotalCount = serverTotalCount ?? displayAssets.length;
 
   const filtersActive = hasActiveFilters(activeFilters);
+  const materialOptions = facetOptions(facets.material, activeFilters.material);
+  const styleOptions = facetOptions(facets.style, activeFilters.style);
 
   // Current active labels for breadcrumbs
   const currentCategory = useMemo(() => {
@@ -188,46 +192,13 @@ export default function CatalogLayout({
   }, [activeDescription]);
 
   // Build full query string for pagination links and filter navigations
-  const buildUrl = (targetPage, filterOverrides = {}) => {
-    const currentSearch =
-      filterOverrides.search !== undefined
-        ? filterOverrides.search
-        : activeFilters.search || "";
-
-    const currentAccess =
-      filterOverrides.access !== undefined
-        ? filterOverrides.access
-        : activeFilters.access || "all";
-
-    const currentSort =
-      filterOverrides.sort !== undefined
-        ? filterOverrides.sort
-        : activeFilters.sort || "newest";
-
-    const queryParams = new URLSearchParams();
-
-    if (currentSearch && currentSearch.trim()) {
-      queryParams.set("search", currentSearch.trim());
-    }
-    if (currentAccess && currentAccess !== "all") {
-      queryParams.set("access", currentAccess);
-    }
-    if (currentSort && currentSort !== "newest") {
-      queryParams.set("sort", currentSort);
-    }
-
-    // Page 1 links to bare URL (omit ?page=1)
-    if (targetPage && targetPage > 1) {
-      queryParams.set("page", String(targetPage));
-    }
-
-    const qs = queryParams.toString();
-    const base =
-      basePath ||
-      (typeof window !== "undefined" ? window.location.pathname : "");
-
-    return qs ? `${base}?${qs}` : base || "/";
-  };
+  const buildUrl = (targetPage, filterOverrides = {}) =>
+    catalogHref(
+      basePath || (typeof window !== "undefined" ? window.location.pathname : ""),
+      activeFilters,
+      filterOverrides,
+      targetPage,
+    );
 
   const handleSearchSubmit = (e) => {
     e?.preventDefault?.();
@@ -242,6 +213,14 @@ export default function CatalogLayout({
 
   const handleAccessChange = (e) => {
     router.push(buildUrl(1, { access: e.target.value }));
+  };
+
+  const handleMaterialChange = (e) => {
+    router.push(buildUrl(1, { material: e.target.value }));
+  };
+
+  const handleStyleChange = (e) => {
+    router.push(buildUrl(1, { style: e.target.value }));
   };
 
   const handleSortChange = (e) => {
@@ -722,7 +701,7 @@ export default function CatalogLayout({
                 <InFeedAd />
               </div>
 
-              {/* 5. Mobile Access & Sort Controls (Clean 50/50 Split - Zero Overflow) */}
+              {/* 5. Mobile Access, Sort, Material & Style Controls (Clean 50/50 Split - Zero Overflow) */}
               <div className="grid grid-cols-2 gap-2.5 pt-1 w-full">
                 {/* Access Dropdown Pill */}
                 <div className="relative flex items-center justify-between h-10 px-3 rounded-control bg-surface/40 backdrop-blur-md border border-hairline hover:border-hairline-strong focus-within:border-action/60 transition-all group">
@@ -758,6 +737,11 @@ export default function CatalogLayout({
                     onChange={handleSortChange}
                     className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 appearance-none pr-3"
                   >
+                    {activeFilters.search && (
+                      <option value="best" className="bg-[#111317] text-fg">
+                        Best match
+                      </option>
+                    )}
                     <option value="newest" className="bg-[#111317] text-fg">
                       Newest
                     </option>
@@ -773,6 +757,54 @@ export default function CatalogLayout({
                   </select>
                   <FiChevronDown className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
                 </div>
+
+                {/* Material Dropdown Pill */}
+                {materialOptions.length > 0 && (
+                  <div className="relative flex items-center justify-between h-10 px-3 rounded-control bg-surface/40 backdrop-blur-md border border-hairline hover:border-hairline-strong focus-within:border-action/60 transition-all group">
+                    <span className="text-[11px] font-mono text-fg-secondary font-semibold uppercase tracking-wide shrink-0">
+                      Material:
+                    </span>
+                    <select
+                      value={activeFilters.material || ""}
+                      onChange={handleMaterialChange}
+                      className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 min-w-0 appearance-none pr-3"
+                    >
+                      <option value="" className="bg-[#111317] text-fg">
+                        All
+                      </option>
+                      {materialOptions.map((o) => (
+                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                          {o.label} ({o.count})
+                        </option>
+                      ))}
+                    </select>
+                    <FiChevronDown className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
+                  </div>
+                )}
+
+                {/* Style Dropdown Pill */}
+                {styleOptions.length > 0 && (
+                  <div className="relative flex items-center justify-between h-10 px-3 rounded-control bg-surface/40 backdrop-blur-md border border-hairline hover:border-hairline-strong focus-within:border-action/60 transition-all group">
+                    <span className="text-[11px] font-mono text-fg-secondary font-semibold uppercase tracking-wide shrink-0">
+                      Style:
+                    </span>
+                    <select
+                      value={activeFilters.style || ""}
+                      onChange={handleStyleChange}
+                      className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 min-w-0 appearance-none pr-3"
+                    >
+                      <option value="" className="bg-[#111317] text-fg">
+                        All
+                      </option>
+                      {styleOptions.map((o) => (
+                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                          {o.label} ({o.count})
+                        </option>
+                      ))}
+                    </select>
+                    <FiChevronDown className="w-3.5 h-3.5 text-fg-muted group-hover:text-fg pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 shrink-0" />
+                  </div>
+                )}
               </div>
             </div>
 
@@ -802,8 +834,8 @@ export default function CatalogLayout({
                 </div>
               </div>
 
-              {/* Right: Search + Access Filter + Sort Filter */}
-              <div className="flex items-center gap-2">
+              {/* Right: Search + Access, Material, Style and Sort Filters */}
+              <div className="flex items-center gap-2 flex-wrap justify-end">
                 {/* 1. Search input */}
                 <form
                   onSubmit={handleSearchSubmit}
@@ -870,7 +902,53 @@ export default function CatalogLayout({
                   </select>
                 </div>
 
-                {/* 3. Sort filter pill */}
+                {/* 3. Material filter pill */}
+                {materialOptions.length > 0 && (
+                  <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-hairline hover:border-hairline-strong focus-within:border-action/60 rounded-control px-2.5 text-xs font-mono transition-all">
+                    <span className="text-[11px] text-fg-secondary font-bold uppercase tracking-wide">
+                      Material:
+                    </span>
+                    <select
+                      value={activeFilters.material || ""}
+                      onChange={handleMaterialChange}
+                      className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1 [field-sizing:content]"
+                    >
+                      <option value="" className="bg-[#111317] text-fg">
+                        All
+                      </option>
+                      {materialOptions.map((o) => (
+                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                          {o.label} ({o.count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* 4. Style filter pill */}
+                {styleOptions.length > 0 && (
+                  <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-hairline hover:border-hairline-strong focus-within:border-action/60 rounded-control px-2.5 text-xs font-mono transition-all">
+                    <span className="text-[11px] text-fg-secondary font-bold uppercase tracking-wide">
+                      Style:
+                    </span>
+                    <select
+                      value={activeFilters.style || ""}
+                      onChange={handleStyleChange}
+                      className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1 [field-sizing:content]"
+                    >
+                      <option value="" className="bg-[#111317] text-fg">
+                        All
+                      </option>
+                      {styleOptions.map((o) => (
+                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                          {o.label} ({o.count})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* 5. Sort filter pill */}
                 <div className="h-9 flex items-center gap-1.5 bg-surface/50 border border-hairline hover:border-hairline-strong focus-within:border-action/60 rounded-control px-2.5 text-xs font-mono transition-all">
                   <span className="text-[11px] text-fg-secondary font-bold uppercase tracking-wide">
                     Sort:
@@ -880,6 +958,11 @@ export default function CatalogLayout({
                     onChange={handleSortChange}
                     className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1"
                   >
+                    {activeFilters.search && (
+                      <option value="best" className="bg-[#111317] text-fg">
+                        Best match
+                      </option>
+                    )}
                     <option value="newest" className="bg-[#111317] text-fg">
                       Newest
                     </option>
@@ -899,10 +982,17 @@ export default function CatalogLayout({
 
             {/* Status Counter */}
             <div className="flex items-center justify-between text-xs font-mono text-fg-secondary px-0.5">
-              <span>
-                {displayTotalCount}{" "}
-                {displayTotalCount === 1 ? "model" : "models"} available
-              </span>
+              {closeResults ? (
+                <span>
+                  No exact matches for &ldquo;{activeFilters.search}&rdquo;. Showing{" "}
+                  {displayTotalCount} close {displayTotalCount === 1 ? "match" : "matches"}
+                </span>
+              ) : (
+                <span>
+                  {displayTotalCount}{" "}
+                  {displayTotalCount === 1 ? "model" : "models"} available
+                </span>
+              )}
               {activeFilters.search && (
                 <button
                   type="button"

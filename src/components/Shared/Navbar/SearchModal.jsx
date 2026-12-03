@@ -384,6 +384,17 @@ export default function SearchModal({
                                     height={40}
                                     className="w-full h-full object-cover"
                                   />
+                                ) : asset.thumbnail ? (
+                                  // Plain img: Poly Haven textures load straight from their CDN, past our image optimizer
+                                  // eslint-disable-next-line @next/next/no-img-element
+                                  <img
+                                    src={asset.thumbnail}
+                                    alt={asset.name}
+                                    width={40}
+                                    height={40}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover"
+                                  />
                                 ) : (
                                   <div className="w-full h-full bg-surface-raised flex items-center justify-center text-xs font-mono text-fg-secondary">
                                     .SKP

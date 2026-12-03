@@ -4,7 +4,8 @@ import SingleSubCategoryPage from "@/components/SubCategory/SubCategory/SingleSu
 import { notFound, redirect } from "next/navigation";
 import getData from "@/utils/getData";
 import { buildAssetPath } from "@/utils/buildAssetPath";
-import { loadTextures, isTextureCategory, catalogTextures, withTextureCounts } from "@/utils/polyhaven";
+import { loadTextures, withTextureCounts } from "@/utils/polyhaven";
+import { loadCatalogPage } from "@/utils/catalogSearch";
 import { validateSubCategory, notFoundMeta } from "@/utils/validateSlug";
 import {
   JsonLd,
@@ -12,11 +13,10 @@ import {
   generateCollectionSchema,
 } from "@/utils/schema";
 import {
-  ITEMS_PER_PAGE,
   parsePageParam,
   resolveActiveFilters,
   hasActiveFilters,
-  filterAndSortAssets,
+  catalogHref,
   buildCatalogMetadata,
 } from "@/utils/catalogPagination";
 
@@ -71,48 +71,21 @@ const Page = async ({ params, searchParams }) => {
   const activeFilters = resolveActiveFilters(resolvedSearchParams);
   const requestedPage = parsePageParam(resolvedSearchParams?.page);
 
-  // 2. Aggregate raw assets
+  // 2. Search, filter, sort and page in the backend
   const catName = result.categoryData?.data?.name || "Sketchup 3D models";
-  const catSlug = result.categoryData?.data?.slug;
   const subName = result.subCategoryData?.data?.name || "Models";
-  const subSlug = result.subCategoryData?.data?.slug;
-  const rawAssets = (result.subCategoryData?.data?.assets || []).map((a) => ({
-    ...a,
-    category_name: catName,
-    category_slug: catSlug,
-    sub_category_name: subName,
-    sub_category_slug: subSlug,
-  }));
+  const catalog = await loadCatalogPage(activeFilters, { subcategory: result.subCategoryData.data.id, page: requestedPage });
+  const totalCount = catalog.total;
+  const totalPages = catalog.totalPages;
 
-  // 3. Filter and sort on server
-  // Textures category: Poly Haven items follow the own assets, filtered and sorted the same way
-  const textureList = await loadTextures(); // also for the menu counts; never throws
-  const textureItems = isTextureCategory(result.categoryData.data)
-    ? catalogTextures(result.categoryData.data, [result.subCategoryData.data], textureList)
-    : [];
-  const filteredAssets = [
-    ...filterAndSortAssets(rawAssets, activeFilters),
-    ...filterAndSortAssets(textureItems, activeFilters),
-  ];
-  const totalCount = filteredAssets.length;
-  const totalPages = totalCount === 0 ? 0 : Math.ceil(totalCount / ITEMS_PER_PAGE);
-
-  // 4. Out-of-bounds redirect: only when totalCount > 0 and requestedPage > totalPages
+  // 3. Out-of-bounds redirect: only when totalCount > 0 and requestedPage > totalPages
   if (totalCount > 0 && requestedPage > totalPages) {
-    const q = new URLSearchParams();
-    if (activeFilters.search) q.set("search", activeFilters.search);
-    if (activeFilters.access !== "all") q.set("access", activeFilters.access);
-    if (activeFilters.sort !== "newest") q.set("sort", activeFilters.sort);
-    if (totalPages > 1) q.set("page", totalPages.toString());
-    const qs = q.toString();
-    redirect(`/${category}/${subCategoryName}${qs ? `?${qs}` : ""}`);
+    redirect(catalogHref(`/${category}/${subCategoryName}`, activeFilters, {}, totalPages));
   }
 
-  // 5. Slice only this page's models (empty if 0 results)
-  const currentPage = totalCount === 0 ? 1 : Math.min(requestedPage, totalPages);
-  const start = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedAssets =
-    totalCount === 0 ? [] : filteredAssets.slice(start, start + ITEMS_PER_PAGE);
+  const currentPage = totalCount === 0 ? 1 : requestedPage;
+  const paginatedAssets = catalog.result;
+  const textureList = await loadTextures(); // only for the menu counts; never throws
 
   const breadcrumbsSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
@@ -148,6 +121,8 @@ const Page = async ({ params, searchParams }) => {
         totalCount={totalCount}
         activeFilters={activeFilters}
         basePath={`/${category}/${subCategoryName}`}
+        facets={catalog.facets}
+        closeResults={catalog.closeResults}
       />
     </div>
   );
