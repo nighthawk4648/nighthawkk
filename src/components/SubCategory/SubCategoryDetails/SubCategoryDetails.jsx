@@ -38,6 +38,7 @@ import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBann
 import { formatAssetSize, formatLabel } from "@/utils/formatAssetSize";
 import { EXTENSION_VERSION } from "@/utils/constants";
 import { canDownloadFree, countFreeDownload, getStore } from "@/utils/freeDownloads";
+import { cardImageFor } from "@/utils/cardImage";
 
 const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
   const [mounted, setMounted] = useState(false);
@@ -45,6 +46,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
   const [shaderMode, setShaderMode] = useState("beauty"); // "beauty" | "clay" | "wireframe"
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isAngleLoading, setIsAngleLoading] = useState(false);
+  const [cardCopy, setCardCopy] = useState(() => cardImageFor(assetDetails?.id));
   const [zoomLevel, setZoomLevel] = useState(1);
   const [panPosition, setPanPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -612,6 +614,11 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       transition: isDragging ? "none" : "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
                   >
+                    {/* Arriving from a catalog card: its picture is already downloaded, so the morph lands on it */}
+                    {cardCopy && activeImageIndex === 0 && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={cardCopy} alt="" className="absolute inset-0 h-full w-full object-contain" />
+                    )}
                     <Image
                       key={activeImage?.image || activeImageIndex}
                       src={getOriginalImageUrl(activeImage?.image)}
@@ -621,7 +628,10 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                       priority
                       fetchPriority="high"
                       loading="eager"
-                      onLoad={() => setIsAngleLoading(false)}
+                      onLoad={() => {
+                        setIsAngleLoading(false);
+                        setCardCopy(null);
+                      }}
                       onError={() => setIsAngleLoading(false)}
                       style={shaderFilterStyle}
                       className={`object-contain drop-shadow-[0_16px_36px_rgba(0,0,0,0.85)] select-none transition-all duration-300 ${

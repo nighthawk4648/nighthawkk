@@ -22,6 +22,7 @@ import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBann
 import CatalogGridAd from "@/components/Shared/GoogleAdsense/CatalogGridAd";
 import { formatAssetSize } from "@/utils/formatAssetSize";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
+import { keepCardImage } from "@/utils/cardImage";
 import { categoryPath, subCategoryPath } from "@/utils/paths";
 import { ITEMS_PER_PAGE, hasActiveFilters } from "@/utils/catalogPagination";
 
@@ -931,7 +932,10 @@ export default function CatalogLayout({
 
                   return (
                     <React.Fragment key={asset.id}>
-                      <article className="bg-surface/30 hover:bg-surface/50 border border-hairline hover:border-hairline-strong rounded-tile overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-raise hover:-translate-y-0.5 relative">
+                      <article
+                        onClickCapture={(e) => keepCardImage(asset.id, e.currentTarget.querySelector("img")?.currentSrc)}
+                        className="bg-surface/30 hover:bg-surface/50 border border-hairline hover:border-hairline-strong rounded-tile overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-raise hover:-translate-y-0.5 relative"
+                      >
                         {/* Top 4:3 Image Stage */}
                         <Link
                           href={href}

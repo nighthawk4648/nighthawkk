@@ -264,6 +264,12 @@ html[data-auth="pro"] .ad-slot {
 ::view-transition-image-pair(.morph) {
   animation-name: via-blur;
 }
+/* Card and page frames differ in shape; keep both pictures whole and centred so they overlap */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: contain;
+}
 @keyframes via-blur {
   30% {
     filter: blur(3px);
