@@ -17,6 +17,7 @@ import dynamic from "next/dynamic";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { categoryPath } from "@/utils/paths";
 import { buildAssetPath } from "@/utils/buildAssetPath";
+import { nextNavState } from "@/utils/navbarScroll";
 
 const preloadSearchModal = () => import("./SearchModal");
 
@@ -37,9 +38,40 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const [isNavHidden, setIsNavHidden] = useState(false);
+
   const browseRef = useRef(null);
   const userMenuRef = useRef(null);
   const headerRef = useRef(null);
+  const navScroll = useRef(null);
+
+  const anyMenuOpen = isBrowseOpen || isSearchOpen || isUserMenuOpen || isMobileMenuOpen;
+
+  // Hide on scroll down, show on scroll up (rule in utils/navbarScroll)
+  useEffect(() => {
+    // Start from where the page already is (a reload can land mid-page)
+    navScroll.current ??= { hidden: false, lastY: window.scrollY };
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      navScroll.current = nextNavState({ ...navScroll.current, y: window.scrollY, menuOpen: anyMenuOpen });
+      setIsNavHidden(navScroll.current.hidden);
+    };
+    update();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [anyMenuOpen]);
+
+  // Lets the blog's sticky side rails move up into the space the navbar left
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-nav-hidden", isNavHidden);
+  }, [isNavHidden]);
 
   // Idle preload of search modal bundle chunk (zero initial bundle bloat)
   useEffect(() => {
@@ -145,7 +177,14 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
       {/* Sticky Floating Header Nav (Full-bleed fluid with 0.5in side margin) */}
       <header
         ref={headerRef}
-        className="site-header sticky top-4 z-40 px-4 md:px-[0.5in] w-full transition-all duration-200 mb-4 sm:mb-6"
+        className={`site-header sticky top-4 z-40 px-4 md:px-[0.5in] w-full transition-all duration-[350ms] ease-out motion-reduce:transition-none mb-4 sm:mb-6 ${
+          isNavHidden ? "-translate-y-[calc(100%+1rem)] opacity-0 pointer-events-none" : ""
+        }`}
+        // Tabbing into a hidden navbar brings it back
+        onFocus={() => {
+          if (navScroll.current) navScroll.current.hidden = false;
+          setIsNavHidden(false);
+        }}
       >
         <div className="h-14 rounded-full px-3.5 sm:px-6 flex items-center justify-between relative w-full">
           {/* The glass is its own layer: a blur on this bar itself would stop the dropdowns inside it from blurring the page */}

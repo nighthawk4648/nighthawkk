@@ -149,7 +149,7 @@ export default function BlogLeftRail({
   );
 
   return (
-    <aside className="hidden xl:flex flex-col w-[240px] 2xl:w-[280px] shrink-0 sticky top-24 z-10 space-y-4">
+    <aside className="hidden xl:flex flex-col w-[240px] 2xl:w-[280px] shrink-0 sticky top-24 nav-follow z-10 space-y-4">
       {/* Back Navigation Link */}
       <Link
         href="/blog"

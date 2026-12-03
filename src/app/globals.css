@@ -275,6 +275,18 @@ html[data-auth="pro"] .ad-slot {
     filter: blur(3px);
   }
 }
+/* Sticky side rails sit below the navbar, and move up while it is hidden on scroll */
+.nav-follow {
+  transition: top 350ms ease-out;
+}
+html[data-nav-hidden] .nav-follow {
+  top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-follow {
+    transition: none;
+  }
+}
 /* Named only during a transition: a view-transition-name cuts the navbar's backdrop blur off from the page */
 html:active-view-transition .site-header {
   view-transition-name: site-header;
