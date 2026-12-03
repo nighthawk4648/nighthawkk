@@ -21,7 +21,7 @@ body::before {
   height: min(72vw, 900px);
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(circle, rgba(79, 219, 134, 0.12) 0%, rgba(79, 219, 134, 0) 68%);
+  background: radial-gradient(circle, rgba(76, 208, 168, 0.12) 0%, rgba(76, 208, 168, 0) 68%);
 }
 
 /* 2D Orthogonal CAD Grid Lines - Fixed Viewport Layer */
@@ -274,6 +274,10 @@ html[data-auth="pro"] .ad-slot {
   30% {
     filter: blur(3px);
   }
+}
+/* Named only during a transition: a view-transition-name cuts the navbar's backdrop blur off from the page */
+html:active-view-transition .site-header {
+  view-transition-name: site-header;
 }
 ::view-transition-group(site-header) {
   animation: none;
