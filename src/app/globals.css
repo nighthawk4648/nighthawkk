@@ -108,6 +108,21 @@ select:focus-visible {
   background: #3A4F42;
 }
 
+/* Hide scrollbar on swipe rows (phone chip lists) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editor HTML carries inline justify; it makes huge word gaps on phones */
+@media (max-width: 639px) {
+  [style*="justify"] {
+    text-align: start !important;
+  }
+}
+
 /* Blog Content Rich-Text Rules (Editorial Rhythm) */
 .blog-content h1,
 .blog-content h2,

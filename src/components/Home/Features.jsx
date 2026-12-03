@@ -47,7 +47,7 @@ export default function Features({ categories = [] }) {
       </div>
 
       {/* Categories Layout: Compact Mobile Horizontal Snap Carousel -> Desktop 3-Pillar Grid */}
-      <div className="flex lg:grid lg:grid-cols-3 gap-2.5 sm:gap-6 lg:gap-8 items-stretch w-full overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 sm:mx-0 sm:px-0 pb-2">
+      <div className="flex lg:grid lg:grid-cols-3 gap-2.5 sm:gap-6 lg:gap-8 items-stretch w-full overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 scroll-px-4 sm:mx-0 sm:px-0 sm:scroll-px-0 pb-2">
         {sortedCategories.map((category) => {
           const imageUrl = category.image
             ? getOriginalImageUrl(category.image)

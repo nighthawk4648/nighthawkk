@@ -109,14 +109,14 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
             </div>
 
             {/* Copyright integrated on the left side */}
-            <div className="mt-8 font-mono text-xs text-fg-muted">
+            <div className="hidden sm:block mt-8 font-mono text-xs text-fg-muted">
               &copy; {new Date().getFullYear()} Sketch shaper. All rights reserved.
             </div>
           </div>
 
           {/* 2. Library Assets */}
           <div>
-            <span className="text-lg font-mono font-bold uppercase tracking-wide text-fg-secondary block mb-4">
+            <span className="text-xs font-normal text-fg-muted sm:text-lg sm:font-bold sm:text-fg-secondary font-mono uppercase tracking-wide block mb-4">
               Library Assets
             </span>
             <ul className="space-y-2.5 font-sans">
@@ -135,7 +135,7 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
 
           {/* 3. Company & Legal */}
           <div>
-            <span className="text-lg font-mono font-bold uppercase tracking-wide text-fg-secondary block mb-4">
+            <span className="text-xs font-normal text-fg-muted sm:text-lg sm:font-bold sm:text-fg-secondary font-mono uppercase tracking-wide block mb-4">
               Company & Legal
             </span>
             <ul className="space-y-2.5 font-sans">
@@ -173,7 +173,7 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
 
           {/* 4. Studio Contact */}
           <div>
-            <span className="text-lg font-mono font-bold uppercase tracking-wide text-fg-secondary block mb-4">
+            <span className="text-xs font-normal text-fg-muted sm:text-lg sm:font-bold sm:text-fg-secondary font-mono uppercase tracking-wide block mb-4">
               Contact Studio
             </span>
             <div className="space-y-3.5 font-sans">
@@ -198,6 +198,11 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Phones: copyright goes after all link sections */}
+        <div className="sm:hidden mt-10 font-mono text-xs text-fg-muted">
+          &copy; {new Date().getFullYear()} Sketch shaper. All rights reserved.
         </div>
       </div>
     </footer>

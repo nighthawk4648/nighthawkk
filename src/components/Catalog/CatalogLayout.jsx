@@ -56,6 +56,8 @@ export default function CatalogLayout({
   const [isOverviewExpanded, setIsOverviewExpanded] = useState(false);
   const [isLongDescription, setIsLongDescription] = useState(false);
   const descriptionRef = useRef(null);
+  const catRowRef = useRef(null);
+  const subRowRef = useRef(null);
 
   useEffect(() => {
     setMounted(true);
@@ -63,6 +65,14 @@ export default function CatalogLayout({
 
   useEffect(() => {
     setIsOverviewExpanded(false);
+  }, [activeCategoryId, activeSubCategoryId]);
+
+  // Centre the active chip inside each phone row; scrollLeft keeps the page still.
+  useEffect(() => {
+    [catRowRef.current, subRowRef.current].forEach((row) => {
+      const chip = row?.querySelector('[aria-current="page"]');
+      if (chip) row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+    });
   }, [activeCategoryId, activeSubCategoryId]);
 
   useEffect(() => {
@@ -588,11 +598,15 @@ export default function CatalogLayout({
               </form>
 
               {/* 2. Stacked Category Bricks (Masonry flow, all visible at a glance) */}
-              <div className="flex flex-wrap gap-2 pt-0.5">
+              <div
+                ref={catRowRef}
+                className="no-scrollbar relative flex flex-nowrap gap-2 pt-0.5 overflow-x-auto -mx-4 px-4 scroll-px-4 sm:-mx-6 sm:px-6 sm:scroll-px-6 md:-mx-[0.5in] md:px-[0.5in] md:scroll-px-[0.5in]"
+              >
                 {/* "All Models" Brick */}
                 <Link
                   href="/sketchup-3d-models-3"
-                  className={`min-h-[36px] py-2 px-3 rounded-full text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
+                  aria-current={!activeCategoryId && !activeSubCategoryId ? "page" : undefined}
+                  className={`min-h-9 shrink-0 whitespace-nowrap py-2 px-3 rounded-full text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
                     !activeCategoryId && !activeSubCategoryId
                       ? "bg-action text-black font-semibold border border-action"
                       : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg hover:bg-surface-raised"
@@ -619,7 +633,8 @@ export default function CatalogLayout({
                     <Link
                       key={cat.id}
                       href={categoryPath(cat)}
-                      className={`min-h-[36px] py-2 px-3 rounded-full text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
+                      aria-current={isCatActive ? "page" : undefined}
+                      className={`min-h-9 shrink-0 whitespace-nowrap py-2 px-3 rounded-full text-xs font-mono flex items-center gap-2 transition-all cursor-pointer ${
                         isCatActive
                           ? "bg-action text-black font-semibold border border-action"
                           : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg hover:bg-surface-raised"
@@ -657,11 +672,15 @@ export default function CatalogLayout({
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
+                  <div
+                    ref={subRowRef}
+                    className="no-scrollbar relative flex flex-nowrap gap-1.5 overflow-x-auto -mx-3 px-3 scroll-px-3"
+                  >
                     {/* "All" in current category */}
                     <Link
                       href={categoryPath(currentCategory)}
-                      className={`min-h-[32px] py-1.5 px-3 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+                      aria-current={!activeSubCategoryId ? "page" : undefined}
+                      className={`min-h-9 shrink-0 whitespace-nowrap py-1.5 px-3 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                         !activeSubCategoryId
                           ? "bg-action text-black font-semibold border border-action"
                           : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg"
@@ -679,7 +698,8 @@ export default function CatalogLayout({
                         <Link
                           key={sub.id}
                           href={subCategoryPath(currentCategory, sub)}
-                          className={`min-h-[32px] py-1.5 px-2.5 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
+                          aria-current={isSubActive ? "page" : undefined}
+                          className={`min-h-9 shrink-0 whitespace-nowrap py-1.5 px-2.5 rounded-full text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                             isSubActive
                               ? "bg-action text-black font-semibold border border-action"
                               : "bg-surface/50 border border-hairline text-fg-secondary hover:text-fg"

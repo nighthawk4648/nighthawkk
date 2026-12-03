@@ -389,28 +389,29 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
       <div className="max-w-[1600px] mx-auto space-y-8 sm:space-y-10">
         
         {/* 1. TOP BREADCRUMB BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-4 text-xs pb-1">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-xs pb-1 min-w-0">
           {/* Left: Monospace Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-fg-secondary">
-            <Link href="/" className="hover:text-action transition-colors">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-fg-secondary min-w-0 max-w-full">
+            <Link href="/" className="hover:text-action transition-colors shrink-0">
               Home
             </Link>
-            <span className="text-fg-muted">/</span>
+            <span className="text-fg-muted shrink-0">/</span>
             <Link
               href={`/${categorySlug}-${categoryId}`}
-              className="hover:text-action transition-colors truncate max-w-[150px] sm:max-w-none"
+              className="hidden sm:inline hover:text-action transition-colors truncate max-w-[150px] sm:max-w-none"
             >
               {categoryName}
             </Link>
-            <span className="text-fg-muted">/</span>
+            {/* Phones skip the category so the subcategory and name keep readable widths */}
+            <span className="hidden sm:inline text-fg-muted shrink-0">/</span>
             <Link
               href={`/${categorySlug}-${categoryId}/${subCategorySlug}-${subCategoryId}`}
-              className="hover:text-action transition-colors truncate max-w-[170px] sm:max-w-none"
+              className="hover:text-action transition-colors shrink-0 truncate max-w-[120px] sm:max-w-none"
             >
               {subCategoryName}
             </Link>
-            <span className="text-fg-muted">/</span>
-            <span className="text-fg font-medium truncate max-w-[220px] sm:max-w-none">
+            <span className="text-fg-muted shrink-0">/</span>
+            <span className="text-fg font-medium truncate min-w-0 max-w-[220px] sm:max-w-none">
               {assetDetails?.name}
             </span>
           </nav>
@@ -434,7 +435,8 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           {/* ============================================================== */}
           {/* A. LEFT COLUMN (lg:col-span-8): Viewport & Specifications Sheet */}
           {/* ============================================================== */}
-          <div className="lg:col-span-8 flex flex-col gap-5">
+          {/* contents below lg so children reorder in the page grid: viewer, download, then description */}
+          <div className="lg:col-span-8 contents lg:flex lg:flex-col lg:gap-5">
 
             {/* 3D Viewport Stage Container */}
             <div className="bg-surface/50 border border-line rounded-panel overflow-hidden relative">
@@ -678,11 +680,12 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
             <LinkedAssetsSection
               assets={assetDetails?.used_assets}
               title="Textures & Materials Used in this Model"
+              className="order-1 lg:order-none"
             />
 
             {/* Model Description & Specifications Card */}
             {assetDetails?.short_description && (
-              <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-5 sm:p-7 overflow-hidden relative space-y-3.5">
+              <div className="order-1 lg:order-none bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-5 sm:p-7 overflow-hidden relative space-y-3.5">
                 <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] via-transparent to-action/[0.02] pointer-events-none" />
                 {/* Header */}
                 <div className="flex items-center justify-between pb-3.5 border-b border-hairline relative z-10">
@@ -744,7 +747,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           {/* ============================================================== */}
           {/* B. RIGHT COLUMN (Sticky Download Hub - lg:col-span-4)           */}
           {/* ============================================================== */}
-          <div className="lg:col-span-4 flex flex-col gap-6 sticky top-24">
+          <div className="lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-24">
 
             {/* Primary Download Card */}
             <div className="bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-6 sm:p-7 overflow-hidden relative">

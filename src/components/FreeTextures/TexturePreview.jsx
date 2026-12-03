@@ -71,7 +71,7 @@ export default function TexturePreview({ id, name, image, dimensions }) {
             type="button"
             aria-pressed={n === size}
             onClick={() => pick(size)}
-            className={`rounded-full px-3 py-1 text-xs font-mono transition-colors ${
+            className={`min-h-10 min-w-12 sm:min-h-0 sm:min-w-0 rounded-full px-3 py-1 text-xs font-mono transition-colors ${
               n === size ? "bg-tint-3 text-fg" : "text-fg-secondary hover:text-fg hover:bg-tint-2"
             }`}
           >

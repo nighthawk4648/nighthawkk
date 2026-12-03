@@ -65,6 +65,9 @@ const AboutUs = async () => {
       <JsonLd data={aboutPageSchema} />
       <JsonLd data={breadcrumbsSchema} />
       <div className="max-w-4xl mx-auto space-y-8">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight-h2 text-fg font-sans">
+          About Sketch shaper
+        </h1>
         <p className="text-sm sm:text-base text-fg-secondary leading-relaxed">
           Sketch shaper offers a free library of high-quality SketchUp 3D models
           and textures. Our collection includes diverse textures and detailed

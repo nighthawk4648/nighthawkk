@@ -58,7 +58,7 @@ const Page = async ({ params }) => {
         </h1>
         {footerPage?.data?.content && (
           <div
-            className="break-words text-fg/90 text-sm sm:text-base leading-relaxed [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_li]:mb-1.5 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-3 [&_h2]:text-fg [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-fg [&_a]:text-action [&_a]:underline"
+            className="break-words text-fg/90 text-sm sm:text-base leading-relaxed [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_li]:mb-1.5 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-3 [&_h2]:text-fg [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h3]:text-fg [&_h4]:text-base sm:[&_h4]:text-lg [&_h4]:font-semibold [&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:text-fg [&_h5]:text-base [&_h5]:font-semibold [&_h5]:mt-6 [&_h5]:mb-2 [&_h5]:text-fg [&_h6]:text-base [&_h6]:font-semibold [&_h6]:mt-6 [&_h6]:mb-2 [&_h6]:text-fg [&_a]:text-action [&_a]:underline"
             dangerouslySetInnerHTML={{ __html: sanitizeHtml(footerPage.data.content) }}
           />
         )}

@@ -155,8 +155,11 @@ export default function TexturePage({ texture, category, sub, list }) {
           <section className="space-y-4">
             <h2 className="text-lg sm:text-xl font-bold tracking-tight text-fg">Similar textures</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {similar.map((item) => (
-                <TextureCard key={item.id} texture={item} href={texturePath(category, sub, item)} />
+              {similar.map((item, i) => (
+                // 5th card hidden on phones so the 2-column grid has no orphan
+                <div key={item.id} className={i === 4 ? "hidden sm:block" : undefined}>
+                  <TextureCard texture={item} href={texturePath(category, sub, item)} />
+                </div>
               ))}
             </div>
           </section>

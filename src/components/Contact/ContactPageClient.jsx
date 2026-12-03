@@ -590,7 +590,7 @@ export default function ContactPageClient() {
                     autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="WhatsApp or Phone Number (Optional — for quick messaging)"
+                    placeholder="WhatsApp or phone (optional)"
                     className="w-full rounded-control border border-hairline bg-surface-raised/40 hover:border-hairline-strong pl-8 pr-3 py-2 text-xs text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                   />
                   <FiPhone className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
@@ -630,7 +630,7 @@ export default function ContactPageClient() {
                       {serviceScope ||
                         (selectedType === "support"
                           ? "Select inquiry type..."
-                          : "Select project scope (e.g. Full Interior, Single Model)...")}
+                          : "Select project scope")}
                     </span>
 
                     <FiChevronDown
@@ -688,12 +688,17 @@ export default function ContactPageClient() {
                       onChange={(e) => setCustomScope(e.target.value)}
                       placeholder={
                         selectedType === "support"
-                          ? "Specify your issue or what you need help with..."
-                          : "Specify your custom project scope (e.g. 3D floor plan variation, exhibition stand)..."
+                          ? "Specify your issue"
+                          : "Specify your custom project scope"
                       }
                       className="w-full rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong px-3.5 py-2.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
                       autoFocus
                     />
+                    {selectedType !== "support" && (
+                      <p className="mt-1.5 text-xs text-fg-muted">
+                        e.g. 3D floor plan variation, exhibition stand
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -808,16 +813,21 @@ export default function ContactPageClient() {
               </div>
 
               {/* Cloud Reference Link (Optional) */}
-              <div className="relative">
-                <input
-                  id="reference-url"
-                  type="url"
-                  value={referenceUrl}
-                  onChange={(e) => setReferenceUrl(e.target.value)}
-                  placeholder="Or paste cloud folder link (Google Drive, Dropbox, Pinterest)..."
-                  className="w-full rounded-control border border-hairline bg-surface-raised/40 hover:border-hairline-strong pl-3.5 pr-9 py-2 text-xs text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
-                />
-                <FiExternalLink className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
+              <div>
+                <div className="relative">
+                  <input
+                    id="reference-url"
+                    type="url"
+                    value={referenceUrl}
+                    onChange={(e) => setReferenceUrl(e.target.value)}
+                    placeholder="Or paste a folder link"
+                    className="w-full rounded-control border border-hairline bg-surface-raised/40 hover:border-hairline-strong pl-3.5 pr-9 py-2 text-xs text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-1 focus:ring-action/20"
+                  />
+                  <FiExternalLink className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-fg-muted pointer-events-none" />
+                </div>
+                <p className="mt-1.5 text-xs text-fg-muted">
+                  Google Drive, Dropbox or Pinterest
+                </p>
               </div>
             </div>
 

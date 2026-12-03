@@ -2,6 +2,9 @@ import Image from "next/image";
 import React from "react";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 
+// Admin content often holds just "-" or "--" as a placeholder; treat it as empty.
+const clean = (s) => (/^[\s\-–—]*$/.test(s ?? "") ? "" : s);
+
 const Innovative = ({ innovatives = [] }) => {
   if (!innovatives || innovatives.length === 0) {
     return null;
@@ -13,6 +16,8 @@ const Innovative = ({ innovatives = [] }) => {
         const bgUrl = innovative?.bgImg
           ? getOriginalImageUrl(innovative.bgImg)
           : null;
+
+        const blurb = clean(innovative?.short_description) || clean(innovative?.description);
 
         return (
           <div
@@ -40,12 +45,11 @@ const Innovative = ({ innovatives = [] }) => {
                 {innovative?.title || "Sketch shaper"}
               </h2>
 
-              <p className="text-xs sm:text-sm lg:text-base text-fg-secondary leading-relaxed font-sans max-w-xl line-clamp-3 sm:line-clamp-none">
-                {innovative?.short_description && innovative.short_description.trim() !== "-"
-                  ? innovative.short_description
-                  : innovative?.description ||
-                    "Premium quality 3D models and textures for your projects."}
-              </p>
+              {blurb && (
+                <p className="text-xs sm:text-sm lg:text-base text-fg-secondary leading-relaxed font-sans max-w-xl line-clamp-3 sm:line-clamp-none">
+                  {blurb}
+                </p>
+              )}
             </div>
           </div>
         );
