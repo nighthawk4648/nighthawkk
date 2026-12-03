@@ -27,7 +27,7 @@ const contactPageSchema = {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "Customer Support & Studio Commissions",
-          email: "desk@sketchshaper.com",
+          email: "support@sketchshaper.com",
           telephone: "+8801956274648",
           availableLanguage: ["English", "Bengali"],
         },
