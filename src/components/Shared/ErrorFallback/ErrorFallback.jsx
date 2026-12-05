@@ -2,6 +2,7 @@
 
 import { FaExclamationTriangle } from "react-icons/fa";
 
+// Inline styles: global-error shows this when the CSS may not have loaded. Colours copy tailwind.config.js tokens.
 export const ErrorFallback = () => {
   return (
     <div
@@ -14,7 +15,7 @@ export const ErrorFallback = () => {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(135deg, #090d16 0%, #111827 100%)",
+        background: "#070B14", // canvas
         zIndex: 9999,
       }}
     >
@@ -25,22 +26,22 @@ export const ErrorFallback = () => {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: "16px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
+          boxShadow: "0 20px 48px rgba(0, 0, 0, 0.7)", // float
           padding: "2rem 2.5rem",
-          background: "#1f2937",
-          border: "1px solid rgba(75, 85, 99, 0.5)",
+          background: "#15201A", // surface
+          border: "1px solid #2A3A30", // line
           maxWidth: "420px",
           margin: "1rem",
         }}
       >
         <FaExclamationTriangle
           size={48}
-          color="#f59e0b"
+          color="#F28B82" // danger
           style={{ marginBottom: "1rem" }}
         />
         <h2
           style={{
-            color: "#f3f4f6",
+            color: "#EEF3E6", // fg
             marginBottom: "0.5rem",
             fontWeight: 600,
             fontSize: "1.25rem",
@@ -50,7 +51,7 @@ export const ErrorFallback = () => {
         </h2>
         <p
           style={{
-            color: "#9ca3af",
+            color: "#9DB0A2", // fg-secondary
             fontSize: "0.95rem",
             textAlign: "center",
             lineHeight: 1.5,
@@ -64,12 +65,12 @@ export const ErrorFallback = () => {
           style={{
             marginTop: "1.5rem",
             padding: "0.5rem 1.25rem",
-            background: "#2563eb",
-            color: "#ffffff",
-            borderRadius: "8px",
+            background: "#4FDB86", // action
+            color: "#070B14", // canvas
+            borderRadius: "9999px",
             border: "none",
             cursor: "pointer",
-            fontWeight: 500,
+            fontWeight: 600,
           }}
         >
           Reload Page

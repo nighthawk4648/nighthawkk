@@ -727,7 +727,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 
                   {/* Gradient Fade Overlay on Mobile when Collapsed */}
                   {!isDescExpanded && isLongDesc && (
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111317]/95 via-[#111317]/60 to-transparent pointer-events-none sm:hidden" />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface/95 via-surface/60 to-transparent pointer-events-none sm:hidden" />
                   )}
                 </div>
 
@@ -860,7 +860,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     <button
                       type="button"
                       onClick={() => setShowModal(true)}
-                      className="w-full bg-[#FF424D] hover:bg-[#E63A42] active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
+                      className="w-full bg-member hover:bg-member-hover active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans"
                     >
                       <FiLock className="w-4 h-4" />
                       <span>{isBlocked ? "PRO access is paused" : isAdFreeOnly ? "Upgrade to Unlock" : "Get PRO to Unlock"}</span>
@@ -869,7 +869,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                     <button
                       type="button"
                       onClick={() => setShowModal(true)}
-                      className={`w-full bg-[#FF424D] hover:bg-[#E63A42] active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans ${authLoading ? "auth-pending" : ""}`}
+                      className={`w-full bg-member hover:bg-member-hover active:scale-[0.99] text-white font-semibold text-sm py-3.5 px-4 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer font-sans ${authLoading ? "auth-pending" : ""}`}
                     >
                       <FiLock className="w-4 h-4" />
                       <span>Sign in to Unlock</span>
@@ -1056,7 +1056,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                         href={PATREON_MANAGE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full bg-[#FF424D] hover:bg-[#E63A42] text-white font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all"
+                        className="w-full bg-member hover:bg-member-hover text-white font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all"
                       >
                         <span>Upgrade on Patreon</span>
                       </a>

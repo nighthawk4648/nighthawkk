@@ -100,7 +100,7 @@ const RECENT_PROJECTS = [
     title: "Nordic Minimalist Living & Dining Room",
     specs: "Complete room scene • Native SketchUp (.skp) • Enscape / V-Ray ready",
     tag: "Interior Design",
-    gradient: "from-emerald-950/40 via-surface/80 to-surface/40",
+    gradient: "from-action-tintBg/40 via-surface/80 to-surface/40",
     borderAccent: "group-hover:border-action/40",
   },
   {
@@ -110,7 +110,7 @@ const RECENT_PROJECTS = [
     title: "Modern Concrete & Glass Residential Villa",
     specs: "Facade, glazing & landscape • Real millimeter scale • 3D modeling",
     tag: "Exterior Architecture",
-    gradient: "from-slate-900/60 via-surface/80 to-surface/40",
+    gradient: "from-surface-raised/60 via-surface/80 to-surface/40",
     borderAccent: "group-hover:border-action/40",
   },
   {
@@ -120,7 +120,7 @@ const RECENT_PROJECTS = [
     title: "Sculptural Curved Lounge Armchair",
     specs: "Clean quad topology • 4K PBR textures • .SKP + .OBJ formats",
     tag: "Custom Model",
-    gradient: "from-zinc-900/60 via-surface/80 to-surface/40",
+    gradient: "from-canvas/60 via-surface/80 to-surface/40",
     borderAccent: "group-hover:border-action/40",
   },
 ];
@@ -837,7 +837,7 @@ export default function ContactPageClient() {
                 className={`p-3.5 rounded-tile text-xs font-mono border ${
                   feedback.success
                     ? "bg-action-tintBg border-action-tintLine text-action-tintFg"
-                    : "bg-red-950/40 border-red-800 text-red-200"
+                    : "bg-danger/10 border-danger/40 text-danger"
                 }`}
               >
                 {feedback.message}

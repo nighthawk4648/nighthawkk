@@ -713,13 +713,13 @@ export default function CatalogLayout({
                     onChange={handleAccessChange}
                     className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 appearance-none pr-3"
                   >
-                    <option value="all" className="bg-[#111317] text-fg">
+                    <option value="all" className="bg-surface text-fg">
                       All
                     </option>
-                    <option value="free" className="bg-[#111317] text-fg">
+                    <option value="free" className="bg-surface text-fg">
                       Free
                     </option>
-                    <option value="paid" className="bg-[#111317] text-fg">
+                    <option value="paid" className="bg-surface text-fg">
                       PRO
                     </option>
                   </select>
@@ -738,20 +738,20 @@ export default function CatalogLayout({
                     className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 appearance-none pr-3"
                   >
                     {activeFilters.search && (
-                      <option value="best" className="bg-[#111317] text-fg">
+                      <option value="best" className="bg-surface text-fg">
                         Best match
                       </option>
                     )}
-                    <option value="newest" className="bg-[#111317] text-fg">
+                    <option value="newest" className="bg-surface text-fg">
                       Newest
                     </option>
-                    <option value="oldest" className="bg-[#111317] text-fg">
+                    <option value="oldest" className="bg-surface text-fg">
                       Oldest
                     </option>
-                    <option value="lowpoly" className="bg-[#111317] text-fg">
+                    <option value="lowpoly" className="bg-surface text-fg">
                       Low Poly
                     </option>
-                    <option value="highpoly" className="bg-[#111317] text-fg">
+                    <option value="highpoly" className="bg-surface text-fg">
                       High Poly
                     </option>
                   </select>
@@ -769,11 +769,11 @@ export default function CatalogLayout({
                       onChange={handleMaterialChange}
                       className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 min-w-0 appearance-none pr-3"
                     >
-                      <option value="" className="bg-[#111317] text-fg">
+                      <option value="" className="bg-surface text-fg">
                         All
                       </option>
                       {materialOptions.map((o) => (
-                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                        <option key={o.value} value={o.value} className="bg-surface text-fg">
                           {o.label} ({o.count})
                         </option>
                       ))}
@@ -793,11 +793,11 @@ export default function CatalogLayout({
                       onChange={handleStyleChange}
                       className="bg-transparent text-fg text-xs font-mono font-medium focus:outline-none cursor-pointer pl-1 truncate text-right flex-1 min-w-0 appearance-none pr-3"
                     >
-                      <option value="" className="bg-[#111317] text-fg">
+                      <option value="" className="bg-surface text-fg">
                         All
                       </option>
                       {styleOptions.map((o) => (
-                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                        <option key={o.value} value={o.value} className="bg-surface text-fg">
                           {o.label} ({o.count})
                         </option>
                       ))}
@@ -890,13 +890,13 @@ export default function CatalogLayout({
                     onChange={handleAccessChange}
                     className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1"
                   >
-                    <option value="all" className="bg-[#111317] text-fg">
+                    <option value="all" className="bg-surface text-fg">
                       All
                     </option>
-                    <option value="free" className="bg-[#111317] text-fg">
+                    <option value="free" className="bg-surface text-fg">
                       Free
                     </option>
-                    <option value="paid" className="bg-[#111317] text-fg">
+                    <option value="paid" className="bg-surface text-fg">
                       PRO
                     </option>
                   </select>
@@ -913,11 +913,11 @@ export default function CatalogLayout({
                       onChange={handleMaterialChange}
                       className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1 [field-sizing:content]"
                     >
-                      <option value="" className="bg-[#111317] text-fg">
+                      <option value="" className="bg-surface text-fg">
                         All
                       </option>
                       {materialOptions.map((o) => (
-                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                        <option key={o.value} value={o.value} className="bg-surface text-fg">
                           {o.label} ({o.count})
                         </option>
                       ))}
@@ -936,11 +936,11 @@ export default function CatalogLayout({
                       onChange={handleStyleChange}
                       className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1 [field-sizing:content]"
                     >
-                      <option value="" className="bg-[#111317] text-fg">
+                      <option value="" className="bg-surface text-fg">
                         All
                       </option>
                       {styleOptions.map((o) => (
-                        <option key={o.value} value={o.value} className="bg-[#111317] text-fg">
+                        <option key={o.value} value={o.value} className="bg-surface text-fg">
                           {o.label} ({o.count})
                         </option>
                       ))}
@@ -959,20 +959,20 @@ export default function CatalogLayout({
                     className="bg-transparent text-fg text-xs font-mono focus:outline-none cursor-pointer pr-1"
                   >
                     {activeFilters.search && (
-                      <option value="best" className="bg-[#111317] text-fg">
+                      <option value="best" className="bg-surface text-fg">
                         Best match
                       </option>
                     )}
-                    <option value="newest" className="bg-[#111317] text-fg">
+                    <option value="newest" className="bg-surface text-fg">
                       Newest
                     </option>
-                    <option value="oldest" className="bg-[#111317] text-fg">
+                    <option value="oldest" className="bg-surface text-fg">
                       Oldest
                     </option>
-                    <option value="lowpoly" className="bg-[#111317] text-fg">
+                    <option value="lowpoly" className="bg-surface text-fg">
                       Low Poly
                     </option>
-                    <option value="highpoly" className="bg-[#111317] text-fg">
+                    <option value="highpoly" className="bg-surface text-fg">
                       High Poly
                     </option>
                   </select>
@@ -1069,7 +1069,7 @@ export default function CatalogLayout({
                           {/* Top-Left Pricing Badge */}
                           <div className="absolute top-2 left-2 z-10 pointer-events-none">
                             {asset.access_type === "paid" ? (
-                              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-[#322B15] text-[#E8C96A] border border-[#5F5125]">
+                              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-pro-tintBg text-pro border border-pro-tintLine">
                                 PRO
                               </span>
                             ) : (
@@ -1216,7 +1216,7 @@ export default function CatalogLayout({
 
                   {/* Gradient Fade Overlay on Mobile when Collapsed */}
                   {!isOverviewExpanded && isLongDescription && (
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111317]/95 via-[#111317]/60 to-transparent pointer-events-none sm:hidden" />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface/95 via-surface/60 to-transparent pointer-events-none sm:hidden" />
                   )}
                 </div>
 

@@ -263,7 +263,7 @@ export default function SupportDesk() {
                   className={`p-3 rounded-tile text-xs font-mono border ${
                     feedback.success
                       ? "bg-action-tintBg border-action-tintLine text-action-tintFg"
-                      : "bg-red-950/40 border-red-800 text-red-200"
+                      : "bg-danger/10 border-danger/40 text-danger"
                   }`}
                 >
                   {feedback.message}

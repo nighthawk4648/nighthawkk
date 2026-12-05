@@ -267,7 +267,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
 
                 {/* Browse Flyout Panel (Golden Ratio Layout: 1.618fr : 1fr) */}
                 {isBrowseOpen && (
-                  <div className="absolute top-12 left-0 w-[780px] !bg-[#0d1a14]/55 backdrop-blur-2xl rounded-panel p-6 shadow-float border border-line-strong transition-all z-50 text-fg">
+                  <div className="absolute top-12 left-0 w-[780px] !bg-glass/55 backdrop-blur-2xl rounded-panel p-6 shadow-float border border-line-strong transition-all z-50 text-fg">
                     {/* Header bar inside Browse with compact, non-stretched Search Button */}
                     <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-line/60">
                       <div className="flex items-center gap-2">
@@ -367,7 +367,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               sizes="(max-width: 768px) 100vw, 320px"
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-tag text-[11px] font-mono bg-action-tintBg text-action-tintFg border border-action-tintLine">
+                            <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-tag text-[11px] font-mono border ${featuredAccessType === "paid" ? "bg-pro-tintBg text-pro-tintFg border-pro-tintLine" : "bg-action-tintBg text-action-tintFg border-action-tintLine"}`}>
                               {featuredAccessType === "paid" ? "PRO" : "Free"}
                             </span>
                           </div>
@@ -398,7 +398,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
               </Link>
               <Link
                 href="/pricing"
-                className="px-3.5 py-1.5 rounded-full font-bold text-white hover:bg-surface-raised transition-colors"
+                className="px-3.5 py-1.5 rounded-full font-bold text-fg hover:bg-surface-raised transition-colors"
               >
                 Pricing
               </Link>
@@ -592,7 +592,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   </Link>
                   <Link
                     href="/pricing"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FF424D] text-white hover:bg-[#E63A42] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-member text-white hover:bg-member-hover transition-colors"
                   >
                     Become a member
                   </Link>
@@ -664,7 +664,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
               <Link
                 href="/pricing"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded-control font-bold text-white hover:bg-surface-raised"
+                className="p-2 rounded-control font-bold text-fg hover:bg-surface-raised"
               >
                 Pricing
               </Link>

@@ -2,8 +2,8 @@ const Loader = () => {
     return (
       <div className="fixed top-0 left-0 w-full z-50">
         {/* Simple line loader at top */}
-        <div className="w-full h-1 bg-gray-700 relative overflow-hidden">
-          <div className="absolute top-0 left-0 h-full w-1/3 bg-gradient-to-r from-transparent via-gray-100 to-transparent animate-slide"></div>
+        <div className="w-full h-1 bg-line relative overflow-hidden">
+          <div className="absolute top-0 left-0 h-full w-1/3 bg-gradient-to-r from-transparent via-action to-transparent animate-slide"></div>
         </div>
         
         <style jsx>{`

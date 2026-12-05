@@ -110,7 +110,7 @@ function SocialOptions({ next }) {
           <FcGoogle className="h-5 w-5" /> Continue with Google
         </a>
         <a href={patreonStartUrl(next)} className={socialClass}>
-          <SiPatreon className="h-4 w-4 text-[#FF424D]" /> Continue with Patreon
+          <SiPatreon className="h-4 w-4 text-member" /> Continue with Patreon
         </a>
       </div>
       <div className="my-6 flex items-center gap-3 text-[11px] font-mono uppercase text-fg-muted">
@@ -389,7 +389,7 @@ export function ExtensionConnectForm() {
             <Message type="success">Go back to SketchUp and press &quot;check again&quot;.</Message>
           ) : (
             <a href={patreonStartUrl(next)} className={socialClass}>
-              <SiPatreon className="h-4 w-4 text-[#FF424D]" /> Connect Patreon
+              <SiPatreon className="h-4 w-4 text-member" /> Connect Patreon
             </a>
           )}
         </Panel>
@@ -526,7 +526,7 @@ const secondaryBtn =
   "inline-flex items-center justify-center rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-action hover:text-action cursor-pointer disabled:opacity-60";
 const TONES = {
   ok: ["border-action/30 text-action", "bg-action"],
-  warn: ["border-amber-400/30 text-amber-300", "bg-amber-400"],
+  warn: ["border-pro-tintLine text-pro-tintFg", "bg-pro"],
   danger: ["border-danger/30 text-danger", "bg-danger"],
 };
 

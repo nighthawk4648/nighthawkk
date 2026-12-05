@@ -240,9 +240,9 @@ const ExtensionPage = ({ initialData }) => {
           {/* Top Frame Control Bar */}
           <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-surface border-b border-line text-xs font-mono text-fg-secondary">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-              <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-              <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-danger/80 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-pro/80 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-action/80 inline-block" />
               <span className="ml-2 text-fg/70">
                 viewport-session.skp &bull; [Sketch shaper Toolset]
               </span>

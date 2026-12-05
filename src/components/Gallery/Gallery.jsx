@@ -141,7 +141,7 @@ export const Gallery = ({ initialData = null }) => {
 
       {/* 2. Error State */}
       {error && (
-        <div className="mb-8 p-4 bg-red-950/30 border border-red-500/40 rounded-tile text-red-300 max-w-2xl mx-auto text-sm font-mono flex items-center gap-3">
+        <div className="mb-8 p-4 bg-danger/10 border border-danger/40 rounded-tile text-danger max-w-2xl mx-auto text-sm font-mono flex items-center gap-3">
           <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path
               fillRule="evenodd"
@@ -281,14 +281,14 @@ export const Gallery = ({ initialData = null }) => {
                 <h4 className="text-sm sm:text-base font-semibold text-white font-sans line-clamp-1">
                   {selectedImage.title || "Render Preview"}
                 </h4>
-                <div className="text-xs font-mono text-zinc-300/80">
+                <div className="text-xs font-mono text-fg-secondary">
                   {selectedImageIndex + 1} of {images.length}
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline text-xs font-mono text-zinc-300/80 mr-2">
+              <span className="hidden sm:inline text-xs font-mono text-fg-secondary mr-2">
                 Use &larr; / &rarr; keys
               </span>
               <button
@@ -380,7 +380,7 @@ export const Gallery = ({ initialData = null }) => {
 
           {/* Bottom Caption / Action Pill */}
           <div
-            className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-zinc-300/80"
+            className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-fg-secondary"
             onClick={(e) => e.stopPropagation()}
           >
             <span className="uppercase">Sketch shaper CAD render archive</span>

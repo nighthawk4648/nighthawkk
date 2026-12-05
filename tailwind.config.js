@@ -43,6 +43,8 @@ module.exports = {
           tintFg: '#EDD58C',
         },
         danger: '#F28B82',
+        glass: '#0D1A14', // dropdown and modal glass, used at /55
+        member: { DEFAULT: '#FF424D', hover: '#E63A42' }, // "Become a member" buttons and the Patreon mark
         hairline: {
           DEFAULT: 'rgba(255, 255, 255, 0.08)',
           strong: 'rgba(255, 255, 255, 0.16)',

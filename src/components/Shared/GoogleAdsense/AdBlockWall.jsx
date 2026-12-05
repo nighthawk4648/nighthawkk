@@ -214,7 +214,7 @@ export default function AdBlockWall() {
           </button>
           <Link
             href="/pricing"
-            className="flex w-full items-center justify-center rounded-full bg-[#FF424D] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-white transition-all hover:bg-[#E63A42]"
+            className="flex w-full items-center justify-center rounded-full bg-member px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wide text-white transition-all hover:bg-member-hover"
           >
             Go ad-free
           </Link>

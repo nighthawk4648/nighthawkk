@@ -13,6 +13,8 @@ const BANNED = [
   [/(bg|border)-white\//, "white tint: use bg-tint-N or border-hairline(-strong)"],
   [/text-fg-secondary\/|text-line-control/, "faint text: use text-fg-muted"],
   [/text-\[(8|9|10)px\]/, "small text: use text-[11px] or text-xs"],
+  [/(?<![\w-])(?:bg|text|border|from|via|to|ring|fill|stroke|outline|decoration)-\[#/, "hex colour: add a token in tailwind.config.js"],
+  [/(?<![\w-])(?:bg|text|border|from|via|to|ring|fill|stroke|outline|decoration)-(?:gray|zinc|slate|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d/, "palette colour: use a design token"],
 ];
 
 test("source files use the design tokens, not ad-hoc classes", () => {

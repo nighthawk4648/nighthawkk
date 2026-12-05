@@ -83,7 +83,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
         {/* Free / PRO Access Badge */}
         <div className="absolute top-1.5 right-1.5 z-10">
           {asset.access_type === "paid" ? (
-            <span className="px-1.5 py-0.2 rounded-tag text-[11px] font-mono font-bold bg-[#E8C96A] text-canvas">
+            <span className="px-1.5 py-0.2 rounded-tag text-[11px] font-mono font-bold bg-pro text-canvas">
               PRO
             </span>
           ) : (
@@ -194,7 +194,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
               {/* Free / PRO Access Badge */}
               <div className="absolute top-2 right-2 z-10">
                 {asset.access_type === "paid" ? (
-                  <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-[#E8C96A] text-canvas">
+                  <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-pro text-canvas">
                     PRO
                   </span>
                 ) : (

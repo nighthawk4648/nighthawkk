@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  @apply text-fg bg-canvas;
+  @apply font-sans text-fg bg-canvas;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   position: relative;
@@ -98,14 +97,14 @@ select:focus-visible {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070B14;
+  background: theme('colors.canvas');
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A3A30;
+  background: theme('colors.line.DEFAULT');
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3A4F42;
+  background: theme('colors.line.strong');
 }
 
 /* Hide scrollbar on swipe rows (phone chip lists) */
@@ -183,15 +182,15 @@ select:focus-visible {
 }
 
 .blog-content a {
-  color: #60a5fa;
+  color: theme('colors.action.DEFAULT');
   text-decoration: underline;
 }
 
 .blog-content blockquote {
-  border-left: 3px solid #f59e0b;
+  border-left: 3px solid theme('colors.action.DEFAULT');
   padding-left: 1rem;
   margin: 1.25rem 0;
-  color: #d1d5db;
+  color: theme('colors.fg.secondary');
 }
 
 .blog-content img {

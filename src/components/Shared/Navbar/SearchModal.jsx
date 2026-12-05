@@ -212,7 +212,7 @@ export default function SearchModal({
       <div aria-hidden="true" className="absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-[#0d1a14]/55 backdrop-blur-2xl rounded-panel border border-hairline p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg"
+        className="relative w-full max-w-2xl bg-glass/55 backdrop-blur-2xl rounded-panel border border-hairline p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg"
       >
         {/* Search Input Form (Form submit handles Enter key natively on desktop & mobile) */}
         <form
