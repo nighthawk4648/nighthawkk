@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { patreonStartUrl, PATREON_MANAGE_URL } from "@/utils/authApi";
 import { membershipKind, polarProblem } from "@/utils/membership";
 import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
+import PlanPromo from "@/components/Pricing/PlanPromo";
 import {
   FiDownload,
   FiBox,
@@ -428,8 +429,13 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
           </Link>
         </div>
 
-        {/* 2. TOP LEADERBOARD AD BANNER */}
-        <ResponsiveBannerAd className="mb-2" fixedOnPhone />
+        {/* 2. TOP ROW: ad 70% | plan box 30% (phones get the plan box only) */}
+        <div className="mb-2 grid grid-cols-1 lg:grid-cols-[7fr_3fr] gap-4 items-stretch">
+          <div className="hidden lg:block min-w-0">
+            <ResponsiveBannerAd className="h-full" />
+          </div>
+          <PlanPromo />
+        </div>
 
         {/* 3. MAIN 12-COLUMN ASYMMETRIC SPLIT */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
