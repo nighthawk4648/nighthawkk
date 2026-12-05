@@ -14,7 +14,6 @@ const LONG_LIVED = [
   "social",
   "pages",
   "supportedby",
-  "innovative",
   "sliders",
 ];
 

@@ -1,10 +1,8 @@
 import HeroSection from "@/components/Home/HeroSection";
 import Features from "@/components/Home/Features";
-import Innovative from "@/components/HomePage/Innovative/Innovative";
 import ExtensionBanner from "@/components/Home/ExtensionBanner";
 import NewAssets from "@/components/Home/NewAssets";
 import ArticlesSection from "@/components/Home/ArticlesSection";
-import AboutUs from "@/components/Shared/AboutUs/AboutUs";
 import SupportDesk from "@/components/Home/SupportDesk";
 import SupportedBy from "@/components/Shared/SupportedBy/SupportedBy";
 import getData, { getOptional } from "@/utils/getData";
@@ -24,8 +22,6 @@ export default async function Home() {
   const extensionPromise = getOptional("extension-downloads/MyExtension");
   const blogsPromise = getData("blogs");
   const supportedByPromise = getData("supportedby");
-  const innovativesPromise = getData("innovative");
-  const aboutUsPromise = getData("general/about-us");
 
   const [
     carousels,
@@ -34,8 +30,6 @@ export default async function Home() {
     extension,
     blogs,
     supportedby,
-    innovatives,
-    aboutUs,
   ] = await Promise.all([
     carouselsPromise,
     categoriesPromise,
@@ -43,8 +37,6 @@ export default async function Home() {
     extensionPromise,
     blogsPromise,
     supportedByPromise,
-    innovativesPromise,
-    aboutUsPromise,
   ]);
 
   // Calculate live total models from database or fallback to 4,280
@@ -88,9 +80,6 @@ export default async function Home() {
       {/* 2. Features Category Section (Fluid 0.5-inch 3-Pillar Row) */}
       <Features categories={categories?.data || []} />
 
-      {/* 3. Innovative Highlights Section */}
-      <Innovative innovatives={innovatives?.data || []} />
-
       {/* 4. SketchUp Extension Promo Banner (Mirrored Golden Split 1.618fr : 1fr) */}
       <ExtensionBanner initialDownloads={extension?.data?.count ?? 0} />
 
@@ -102,9 +91,6 @@ export default async function Home() {
 
       {/* 6. Articles / Editorial Section (Golden Split 1.618fr : 1fr) */}
       <ArticlesSection blogs={blogs?.data || []} />
-
-      {/* 7. About Us Section (Dynamic Studio Mission & Story) */}
-      <AboutUs aboutUs={aboutUs?.data} />
 
       {/* 8. Support & Custom 3D Modeling Desk */}
       <SupportDesk />

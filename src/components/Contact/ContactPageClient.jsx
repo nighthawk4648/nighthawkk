@@ -138,6 +138,12 @@ export default function ContactPageClient() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [referenceUrl, setReferenceUrl] = useState("");
+
+  // /contact?type=support (homepage "General support" card) opens with that request type chosen
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get("type");
+    if (REQUEST_OPTIONS.some((o) => o.id === type)) setSelectedType(type);
+  }, []);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -760,15 +766,10 @@ export default function ContactPageClient() {
                           {selectedType === "support"
                             ? "Attach screenshot or file"
                             : "Attach reference photo"}
-                        </strong>{" "}
-                        {selectedType === "support"
-                          ? "(optional — max 50 MB)"
-                          : "or drag & drop (plans, sketches, images)"}
+                        </strong>
+                        {selectedType !== "support" && " or drag & drop (plans, sketches, images)"}
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-fg-muted">
-                      Max 50 MB
-                    </span>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between p-3 rounded-tile border border-action-tintLine bg-action-tintBg/30">

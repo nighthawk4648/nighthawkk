@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { FiMessageSquare } from "react-icons/fi";
 
 const WHATSAPP_NUMBER = "+880 1956274648";
 const phoneFormatted = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
@@ -148,10 +150,6 @@ export default function SupportDesk() {
               Need help or have a model request?
             </h2>
 
-            <p className="mt-2.5 sm:mt-4 max-w-md text-xs sm:text-base leading-relaxed text-fg-secondary">
-              Custom models, dimension scaling, or extension help &mdash; send us the details and we&apos;ll handle it.
-            </p>
-
             {/* Direct WhatsApp Action Card */}
             <div className="mt-5 sm:mt-8 flex items-center justify-between gap-3 sm:gap-4 rounded-tile border border-hairline bg-surface-raised/40 p-3 sm:p-4 backdrop-blur-md sm:max-w-xl">
               <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -163,9 +161,6 @@ export default function SupportDesk() {
                 <div className="min-w-0">
                   <div className="truncate text-xs sm:text-sm font-medium text-fg font-sans">
                     Direct WhatsApp Desk
-                  </div>
-                  <div className="mt-0.5 font-mono text-[11px] text-action">
-                    Average reply: &lt; 30 mins
                   </div>
                 </div>
               </div>
@@ -179,6 +174,27 @@ export default function SupportDesk() {
               >
                 Chat now <span aria-hidden="true">&rarr;</span>
               </a>
+            </div>
+
+            {/* Anything else (questions, problems, reports) goes to the full contact form, support type chosen */}
+            <div className="mt-3 flex items-center justify-between gap-3 sm:gap-4 rounded-tile border border-hairline bg-surface-raised/40 p-3 sm:p-4 backdrop-blur-md sm:max-w-xl">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <div className="flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-control bg-action-tintBg text-action ring-1 ring-inset ring-action-tintLine">
+                  <FiMessageSquare aria-hidden="true" className="h-4 w-4 sm:h-5 sm:w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="truncate text-xs sm:text-sm font-medium text-fg font-sans">General support</div>
+                  <div className="mt-0.5 text-[11px] sm:text-xs text-fg-secondary">
+                    Questions, problems or reports
+                  </div>
+                </div>
+              </div>
+              <Link
+                href="/contact?type=support"
+                className="shrink-0 rounded-full border border-line px-3.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-fg transition-colors hover:border-action hover:text-action"
+              >
+                Open form <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
           </div>
 
@@ -270,10 +286,7 @@ export default function SupportDesk() {
                 </div>
               )}
 
-              <div className="flex flex-col gap-3 border-t border-hairline pt-3.5 sm:pt-4 sm:flex-row sm:items-center sm:justify-between">
-                <span className="font-mono text-[11px] text-fg-secondary">
-                  Direct studio inbox • No spam
-                </span>
+              <div className="flex flex-col gap-3 border-t border-hairline pt-3.5 sm:pt-4 sm:flex-row sm:items-center sm:justify-end">
                 <button
                   id="support-submit"
                   type="submit"
