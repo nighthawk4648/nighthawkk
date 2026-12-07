@@ -1,8 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  INDEXED,
-  INDEXED_SLUGS,
   catalogTextures,
   describeTexture,
   findTexture,
@@ -71,19 +69,13 @@ test("listTextures sorts by downloads, ties by id, and adds slug and sub", () =>
   assert.equal(first.sub, "wood");
 });
 
-test("listTextures sorts indexed textures first, then by downloads", () => {
+test("listTextures sorts by downloads, no texture is pinned first", () => {
   const sorted = listTextures({
     popular: raw("Popular", "Stone/Rock/Rough", 500),
     plywood: raw("Plywood", "Wood/Plywood/Birch", 1),
     oak_veneer_01: raw("Oak Veneer 01", "Wood/Veneer/Oak Veneer", 2),
   });
-  assert.deepEqual(ids(sorted), ["oak_veneer_01", "plywood", "popular"]);
-});
-
-test("INDEXED has 50 unique slugs that are already slugs", () => {
-  assert.equal(Object.values(INDEXED).flat().length, 50);
-  assert.equal(INDEXED_SLUGS.size, 50);
-  for (const slug of INDEXED_SLUGS) assert.equal(textureSlug(slug), slug);
+  assert.deepEqual(ids(sorted), ["popular", "oak_veneer_01", "plywood"]);
 });
 
 test("every category rule maps to its sub-category, first match wins", () => {
@@ -130,7 +122,7 @@ test("similarTextures lists the same group first, then the same sub-category, ne
     oak_veneer_03: raw("Oak Veneer 03", "Wood/Veneer/Oak Veneer", 1),
   });
   const oak = more.find((t) => t.id === "oak_veneer_01");
-  assert.deepEqual(ids(similarTextures(more, oak)), ["oak_veneer_02", "oak_veneer_03", "plywood", "pallet"]); // plywood is indexed, so it sorts before pallet
+  assert.deepEqual(ids(similarTextures(more, oak)), ["oak_veneer_02", "oak_veneer_03", "pallet", "plywood"]); // pallet has more downloads
   assert.deepEqual(ids(similarTextures(more, oak, 2)), ["oak_veneer_02", "oak_veneer_03"]);
   assert.deepEqual(ids(similarTextures(list, list.find((t) => t.id === "new_stuff"))), []);
 });

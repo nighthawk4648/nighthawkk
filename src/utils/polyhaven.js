@@ -46,20 +46,6 @@ const SUB_RULES = [
 const subFor = (category) =>
   SUB_RULES.find(([prefix]) => category === prefix || category.startsWith(`${prefix}/`))?.[1] ?? "new-textures";
 
-// Only these may be indexed and are in the sitemap; add about 50 at a time. Keyed by sub-category
-export const INDEXED = {
-  wood: ["plywood", "laminate-floor-02", "wood-table-001", "oak-veneer-01", "wood-floor", "dark-wood", "kitchen-wood", "synthetic-wood", "wood-floor-deck", "laminate-floor-03", "rosewood-veneer1"],
-  brick: ["red-brick", "red-brick-03", "brick-4", "brick-wall-001", "castle-brick-02-red", "large-floor-tiles-02", "stone-brick-wall-001", "pavement-02"],
-  concrete: ["concrete-floor-worn-001", "beige-wall-001", "painted-plaster-wall", "white-plaster-02", "concrete-floor-02", "grey-plaster", "gravel-embedded-concrete", "concrete-wall-007"],
-  marble: ["marble-01", "floor-tiles-06"],
-  tiles: ["granite-tile", "stone-tiles-02", "large-grey-tiles", "tiled-floor-001", "floor-tiles-08", "long-white-tiles", "marble-mosaic-tiles", "clay-roof-tiles-02"],
-  stones: ["rustic-stone-wall-02"],
-  "fabric-leather": ["brown-leather", "leather-white", "velour-velvet", "rough-linen", "crepe-satin", "ribbed-corduroy", "curly-teddy-natural"],
-  metal: ["metal-plate", "corrugated-iron"],
-  asphalt: ["clean-asphalt"],
-  ground: ["leafy-grass", "gravelly-sand"],
-};
-export const INDEXED_SLUGS = new Set(Object.values(INDEXED).flat());
 export const RESOLUTIONS = ["1k", "2k", "4k"];
 
 // Zip order: color first (a texture without it is useless), then the optional maps
@@ -113,8 +99,7 @@ export function loadTextures(now = Date.now()) {
 
 const twoLevelGroup = (category) => category.split("/").slice(0, 2).join("/");
 
-// textures = the /assets?t=textures object. Indexed first (so the list page links to the indexed pages),
-// then most downloaded, ties by id for a stable order
+// textures = the /assets?t=textures object. Most downloaded first, ties by id for a stable order
 export function listTextures(textures) {
   const list = [];
   for (const [id, texture] of Object.entries(textures ?? {})) {
@@ -124,7 +109,6 @@ export function listTextures(textures) {
   }
   return list.sort(
     (a, b) =>
-      INDEXED_SLUGS.has(b.slug) - INDEXED_SLUGS.has(a.slug) ||
       (b.download_count ?? 0) - (a.download_count ?? 0) ||
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );

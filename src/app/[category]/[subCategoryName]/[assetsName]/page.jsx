@@ -9,7 +9,6 @@ import { validateAsset, notFoundMeta, safeDecode } from "@/utils/validateSlug";
 import buildAssetPath from "@/utils/buildAssetPath";
 import { subCategoryOwnItems } from "@/utils/catalogSearch";
 import {
-  INDEXED_SLUGS,
   describeTexture,
   findTexture,
   findTexturesSub,
@@ -79,7 +78,6 @@ export async function generateMetadata({ params, searchParams }) {
       pathname: view.canonicalPath,
       image: textureThumbnail(view.texture, 1024),
       imageAlt: view.texture.name,
-      noIndex: !INDEXED_SLUGS.has(view.texture.slug),
     });
   }
 
