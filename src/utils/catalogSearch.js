@@ -44,6 +44,21 @@ export function toCatalogCard(item) {
   };
 }
 
+// A photo-search match as the popup draws it
+export function toPhotoMatch(item) {
+  const card = toCatalogCard(item);
+  return {
+    id: card.id,
+    name: card.name,
+    href: card.href,
+    cover: card.cover || null,
+    thumbnail: card.thumbnail || null,
+    subCategoryName: card.sub_category_name,
+    source: card.source || null,
+    match: item.match,
+  };
+}
+
 export async function loadCatalogPage(filters, scope) {
   // Searches skip the data cache: visitors type endless different words and each would stay on disk as a cache entry.
   // Browsing keeps getData's default cache (tag "catalog", which the backend purges when its index changes)

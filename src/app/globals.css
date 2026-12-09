@@ -308,3 +308,13 @@ html:active-view-transition .site-header {
     animation-delay: 0s !important;
   }
 }
+
+/* Photo search: the line that sweeps down the area being searched */
+@keyframes photo-sweep {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+.animate-photo-sweep {
+  animation: photo-sweep 1.4s ease-in-out infinite alternate;
+}

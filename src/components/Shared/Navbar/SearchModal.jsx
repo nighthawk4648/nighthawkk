@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef, useMemo, useCallback } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { buildAssetPath } from "@/utils/buildAssetPath";
@@ -9,11 +9,31 @@ import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { useAuth } from "@/contexts/AuthContext";
 import { sawWall } from "@/utils/adBlock";
 import { isAdFree } from "@/utils/membership";
+import { isAcceptedPhoto } from "@/utils/photoSearch";
+import PhotoSearch from "./PhotoSearch";
 
 // Module-scope LRU cache: survives unmounts, capped at 40 entries
 const SEARCH_CACHE_MAX = 40;
 const searchCache = new Map();
 const getCacheKey = (q) => (q || "").trim().toLowerCase();
+
+const REFUSED = {
+  type: "This file type isn't supported. Choose a JPEG, PNG or WebP photo.",
+  size: "This photo is too large. Choose one under 25 MB.",
+};
+
+const CameraIcon = ({ className }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9zm12 4a3 3 0 11-6 0 3 3 0 016 0z"
+    />
+  </svg>
+);
+
+const hasFiles = (e) => e.dataTransfer.types.includes("Files");
 
 export default function SearchModal({
   isOpen,
@@ -28,6 +48,11 @@ export default function SearchModal({
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
   const abortControllerRef = useRef(null);
+  // The photo to search ({ file }) or why one was refused ({ message }); null means text search
+  const [photo, setPhoto] = useState(null);
+  const [dragging, setDragging] = useState(false);
+  const dragDepth = useRef(0);
+  const fileInputRef = useRef(null);
 
   // Sync initial query and focus input on open
   useEffect(() => {
@@ -39,11 +64,32 @@ export default function SearchModal({
       setQuery("");
       setResults(null);
       setSelectedIndex(-1);
+      setPhoto(null);
+      setDragging(false);
+      dragDepth.current = 0;
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
     }
   }, [isOpen, initialQuery]);
+
+  const choosePhoto = useCallback((file) => {
+    const check = isAcceptedPhoto(file);
+    setPhoto(check.ok ? { file } : { message: REFUSED[check.reason] });
+  }, []);
+
+  // A pasted image searches; anything else pastes into the input as usual
+  useEffect(() => {
+    if (!isOpen) return;
+    const handlePaste = (e) => {
+      const file = Array.from(e.clipboardData?.files || []).find((f) => f.type.startsWith("image/"));
+      if (!file) return;
+      e.preventDefault();
+      choosePhoto(file);
+    };
+    document.addEventListener("paste", handlePaste);
+    return () => document.removeEventListener("paste", handlePaste);
+  }, [isOpen, choosePhoto]);
 
   // Global ESC listener
   useEffect(() => {
@@ -201,19 +247,74 @@ export default function SearchModal({
     }
   };
 
+  const dropHandlers = {
+    onDragEnter: (e) => {
+      if (!hasFiles(e)) return;
+      dragDepth.current += 1;
+      setDragging(true);
+    },
+    onDragLeave: (e) => {
+      if (!hasFiles(e)) return;
+      dragDepth.current -= 1;
+      if (dragDepth.current <= 0) setDragging(false);
+    },
+    onDragOver: (e) => {
+      if (hasFiles(e)) e.preventDefault();
+    },
+    onDrop: (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      dragDepth.current = 0;
+      setDragging(false);
+      const file = e.dataTransfer.files[0];
+      if (file) choosePhoto(file);
+    },
+  };
+
   if (!isOpen) return null;
 
   return (
     <div
       onClick={onClose}
+      {...dropHandlers}
       className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 animate-in fade-in duration-150"
     >
       {/* The dimming is its own layer: a blur on the wrapper would stop the panel's glass from seeing the page */}
       <div aria-hidden="true" className="absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-glass/55 backdrop-blur-2xl rounded-panel border border-hairline p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg"
+        className={`relative w-full bg-glass/55 backdrop-blur-2xl rounded-panel border border-hairline p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg ${
+          photo ? "max-w-4xl max-sm:fixed max-sm:inset-0 max-sm:max-w-none max-sm:rounded-none max-sm:overflow-y-auto" : "max-w-2xl"
+        }`}
       >
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files[0];
+            // Reset, so choosing the same photo again still fires
+            e.target.value = "";
+            if (file) choosePhoto(file);
+          }}
+        />
+        {dragging && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-panel max-sm:rounded-none border-2 border-dashed border-action bg-glass/80 text-action font-medium pointer-events-none">
+            Drop to search
+          </div>
+        )}
+        {photo ? (
+          <PhotoSearch
+            file={photo.file}
+            message={photo.message}
+            onBack={() => setPhoto(null)}
+            onClose={onClose}
+            onPick={() => fileInputRef.current?.click()}
+            onSelect={handleSelect}
+          />
+        ) : (
+          <>
         {/* Search Input Form (Form submit handles Enter key natively on desktop & mobile) */}
         <form
           onSubmit={(e) => {
@@ -247,6 +348,15 @@ export default function SearchModal({
             placeholder="Search models, categories, textures..."
             className="bg-transparent border-none outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 text-fg placeholder:text-fg-secondary w-full text-base font-normal shadow-none"
           />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            aria-label="Search with a photo"
+            title="Search with a photo"
+            className="text-fg-secondary hover:text-action transition-colors cursor-pointer flex-shrink-0"
+          >
+            <CameraIcon className="w-5 h-5" />
+          </button>
           {loading && (
             <div className="w-4 h-4 border-2 border-action border-t-transparent rounded-full animate-spin flex-shrink-0" />
           )}
@@ -428,6 +538,15 @@ export default function SearchModal({
             )
           ) : (
             <div>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full mb-4 flex flex-col items-center gap-1 rounded-tile border border-dashed border-line-strong px-4 py-5 text-center hover:bg-tint-2 transition-colors cursor-pointer"
+              >
+                <CameraIcon className="w-6 h-6 text-action" />
+                <span className="text-sm font-medium text-fg">Search with a photo</span>
+                <span className="text-xs text-fg-secondary">Drop a photo here, paste it, or choose one</span>
+              </button>
               <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-2">
                 Popular Collections
               </div>
@@ -461,6 +580,8 @@ export default function SearchModal({
           <span>Press Enter to select &bull; &uarr;&darr; to navigate</span>
           <span>ESC to close</span>
         </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { catalogApiPath, toCatalogCard, loadCatalogPage, subCategoryOwnItems } from "./catalogSearch.js";
+import { catalogApiPath, toCatalogCard, toPhotoMatch, loadCatalogPage, subCategoryOwnItems } from "./catalogSearch.js";
 import { toCatalogItem } from "./polyhaven.js";
 
 process.env.API_URL_INTERNAL = "http://backend.test";
@@ -51,6 +51,29 @@ test("toCatalogCard shapes a Poly Haven item like toCatalogItem", () => {
     { id: "oak_veneer_01", name: "Oak Veneer 01", slug: "oak-veneer-01" },
   );
   assert.deepEqual(Object.keys(card), Object.keys(viaCatalogItem));
+});
+
+test("toPhotoMatch shapes own items and textures, with null for what is missing", () => {
+  assert.deepEqual(toPhotoMatch({ ...own, match: "close" }), {
+    id: 7,
+    name: "Oak Dining Chair",
+    href: "/furniture/chairs/oak-dining-chair-7",
+    cover: "c.jpg",
+    thumbnail: null,
+    subCategoryName: "Chairs",
+    source: null,
+    match: "close",
+  });
+  assert.deepEqual(toPhotoMatch({ ...poly, match: "related" }), {
+    id: "ph-oak_veneer_01",
+    name: "Oak Veneer 01",
+    href: "/textures/wood-floors/oak-veneer-01-texture",
+    cover: null,
+    thumbnail: "https://cdn.polyhaven.com/t.png",
+    subCategoryName: "Wood Floors",
+    source: "Poly Haven",
+    match: "related",
+  });
 });
 
 // Fake backend: answers the queued bodies in order and records every call
