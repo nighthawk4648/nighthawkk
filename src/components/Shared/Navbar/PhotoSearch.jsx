@@ -73,6 +73,7 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
   const [area, setArea] = useState(null); // natural pixels { x, y, w, h }, null = whole photo
   const [status, setStatus] = useState("loading"); // loading | done | error
   const [matches, setMatches] = useState([]);
+  const [notInCatalog, setNotInCatalog] = useState(null); // plural name of what the photo shows but we don't sell
   const [message, setMessage] = useState("");
   const [stressHint, setStressHint] = useState(false);
   const abortRef = useRef(null);
@@ -84,6 +85,7 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
     const controller = new AbortController();
     abortRef.current = controller;
     setStatus("loading");
+    setNotInCatalog(null);
     try {
       const src = rect || { x: 0, y: 0, w: bitmap.width, h: bitmap.height };
       const size = fitSize(src.w, src.h);
@@ -99,7 +101,7 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
       // PNG on purpose: JPEG compression changes the matches
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("The photo could not be prepared");
-      const res = await fetch("/api/assets/search-image", {
+      const res = await fetch(rect ? "/api/assets/search-image?area=1" : "/api/assets/search-image", {
         method: "POST",
         headers: { "Content-Type": "image/png" },
         body: blob,
@@ -114,6 +116,7 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
         return;
       }
       setMatches(json.data.result);
+      setNotInCatalog(json.data.notInCatalog ?? null);
       setStatus("done");
     } catch (err) {
       if (controller.signal.aborted) return;
@@ -132,6 +135,7 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
     setPhoto(null);
     setArea(null);
     setMatches([]);
+    setNotInCatalog(null);
     setStatus("loading");
     // Older browsers reject the orientation option; they then open the file as it is
     createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => createImageBitmap(file)).then(
@@ -290,17 +294,6 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
                   Change photo
                 </button>
               </div>
-              <p className="flex items-center gap-1.5 text-[11px] text-fg-muted">
-                <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                </svg>
-                Your photo is only used for this search and is never saved.
-              </p>
             </div>
           </div>
         )}
@@ -325,7 +318,9 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
             </div>
           ) : close.length + related.length === 0 ? (
             <div className="py-6 text-center space-y-3">
-              <p className="text-sm text-fg-secondary">No close match in our catalogue.</p>
+              <p className="text-sm text-fg-secondary">
+                {notInCatalog ? `We don't have ${notInCatalog} yet.` : "No close match in our catalogue."}
+              </p>
               <div className="flex flex-wrap justify-center gap-2">
                 <button
                   type="button"
@@ -345,6 +340,11 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
             </div>
           ) : (
             <>
+              {notInCatalog && (
+                <p className="text-sm text-fg-secondary">
+                  {`We don't have ${notInCatalog} yet. Here are the closest looks we have:`}
+                </p>
+              )}
               <Section title="Close matches" matches={close} onSelect={onSelect} />
               <Section title="Related" note="Similar kind or look" matches={related} onSelect={onSelect} />
             </>

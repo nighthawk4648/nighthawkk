@@ -8,6 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { SiPatreon } from "react-icons/si";
 import {
   patreonStartUrl,
+  PATREON_JOIN_URL,
   PATREON_MANAGE_URL,
 } from "@/utils/authApi";
 import { hasLivePolar, membershipKind, planBadge, polarProblem, polarText, proUntilText } from "@/utils/membership";
@@ -590,12 +591,14 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   >
                     Sign in
                   </Link>
-                  <Link
-                    href="/pricing"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-member text-white hover:bg-member-hover transition-colors"
+                  <a
+                    href={PATREON_JOIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-member text-white hover:bg-member-hover transition-colors"
                   >
                     Become a member
-                  </Link>
+                  </a>
                 </div>
               )}
             </div>
@@ -688,13 +691,15 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   >
                     Sign in
                   </Link>
-                  <Link
-                    href="/pricing"
+                  <a
+                    href={PATREON_JOIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="p-2 rounded-control hover:bg-surface-raised flex items-center gap-2"
                   >
                     Become a member
-                  </Link>
+                  </a>
                 </>
               )}
             </div>

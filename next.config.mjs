@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Dev server only: lets a phone on the home Wi-Fi run the page (it blocks other addresses by default)
+  allowedDevOrigins: ["192.168.*.*"],
   experimental: {
     cpus: 1,
     // Some upload originals are 3-6 MB PNGs; the default 7s can time out on slow links

@@ -28,7 +28,10 @@ export async function POST(request) {
       process.env.NEXT_PUBLIC_BACKEND_BASE_URL ||
       "https://api.sketchshaper.com/api";
 
-    const res = await fetch(`${backendBaseUrl}/search/image`, {
+    // area=1: the picture is a box the visitor drew
+    const area = new URL(request.url).searchParams.get("area") === "1" ? "?area=1" : "";
+
+    const res = await fetch(`${backendBaseUrl}/search/image${area}`, {
       method: "POST",
       headers: { "Content-Type": type, Accept: "application/json" },
       body,
@@ -38,7 +41,10 @@ export async function POST(request) {
     const payload = await res.json().catch(() => null);
 
     if (res.ok && Array.isArray(payload?.data?.result)) {
-      return reply({ success: true, data: { result: payload.data.result.map(toPhotoMatch) } });
+      const { notInCatalog } = payload.data;
+      const data = { result: payload.data.result.map(toPhotoMatch) };
+      if (typeof notInCatalog === "string" && notInCatalog) data.notInCatalog = notInCatalog;
+      return reply({ success: true, data });
     }
     if (PASS_THROUGH.includes(res.status) && payload?.message) return fail(payload.message, res.status);
     throw new Error(`Upstream photo search responded with HTTP ${res.status}`);
