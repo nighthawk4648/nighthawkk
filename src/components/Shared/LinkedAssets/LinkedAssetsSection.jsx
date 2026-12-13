@@ -73,10 +73,10 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
                   />
                 )}
                 <span
-                  className={`absolute top-2 left-2 px-1.5 py-0.5 rounded-full text-[11px] font-semibold font-mono border backdrop-blur-sm ${
+                  className={`absolute top-2 right-2 px-1.5 py-0.5 rounded-full text-[11px] font-semibold font-mono border backdrop-blur-sm ${
                     isPaid
-                      ? "text-pro-tintFg border-pro-tintLine bg-pro-tintBg/90"
-                      : "text-action border-action-tintLine bg-action-tintBg/90"
+                      ? "text-canvas border-pro bg-pro"
+                      : "text-white border-free bg-free"
                   }`}
                 >
                   {isPaid ? "PRO ✦" : "FREE"}

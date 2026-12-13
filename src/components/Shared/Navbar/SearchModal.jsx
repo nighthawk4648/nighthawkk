@@ -22,6 +22,8 @@ const REFUSED = {
   size: "This photo is too large. Choose one under 25 MB.",
 };
 
+const kbdClass = "px-1.5 py-0.5 rounded-tag text-[11px] font-mono text-fg-secondary bg-tint-2 border border-hairline";
+
 const CameraIcon = ({ className }) => (
   <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
     <path
@@ -279,11 +281,11 @@ export default function SearchModal({
       {...dropHandlers}
       className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 animate-in fade-in duration-150"
     >
-      {/* The dimming is its own layer: a blur on the wrapper would stop the panel's glass from seeing the page */}
+      {/* The dimming is its own layer, so the panel above it stays sharp */}
       <div aria-hidden="true" className="absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full bg-glass/55 backdrop-blur-2xl rounded-panel border border-hairline p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg ${
+        className={`relative w-full bg-surface rounded-panel border border-hairline-strong p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg ${
           photo ? "max-w-4xl max-sm:fixed max-sm:inset-0 max-sm:max-w-none max-sm:rounded-none max-sm:overflow-y-auto" : "max-w-2xl"
         }`}
       >
@@ -300,7 +302,7 @@ export default function SearchModal({
           }}
         />
         {dragging && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-panel max-sm:rounded-none border-2 border-dashed border-action bg-glass/80 text-action font-medium pointer-events-none">
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-panel max-sm:rounded-none border-2 border-dashed border-action bg-surface/90 text-action font-medium pointer-events-none">
             Drop to search
           </div>
         )}
@@ -321,10 +323,10 @@ export default function SearchModal({
             e.preventDefault();
             handleEnterPress();
           }}
-          className="h-14 w-full rounded-full bg-tint-2 border border-action px-5 flex items-center gap-3 mb-4 focus-within:ring-2 focus-within:ring-action/30 transition-all"
+          className="h-12 w-full rounded-control bg-tint-2 border border-hairline px-4 flex items-center gap-3 mb-4 focus-within:border-hairline-strong focus-within:bg-tint-3 transition-colors"
         >
           <svg
-            className="w-5 h-5 text-action flex-shrink-0"
+            className="w-4 h-4 text-fg-muted flex-shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -346,16 +348,16 @@ export default function SearchModal({
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Search models, categories, textures..."
-            className="bg-transparent border-none outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 text-fg placeholder:text-fg-secondary w-full text-base font-normal shadow-none"
+            className="bg-transparent border-none outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 text-fg placeholder:text-fg-muted w-full text-base font-normal shadow-none"
           />
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Search with a photo"
             title="Search with a photo"
-            className="text-fg-secondary hover:text-action transition-colors cursor-pointer flex-shrink-0"
+            className="text-fg-secondary hover:text-fg transition-colors cursor-pointer flex-shrink-0 w-8 h-8 rounded-tag flex items-center justify-center hover:bg-tint-3"
           >
-            <CameraIcon className="w-5 h-5" />
+            <CameraIcon className="w-4 h-4" />
           </button>
           {loading && (
             <div className="w-4 h-4 border-2 border-action border-t-transparent rounded-full animate-spin flex-shrink-0" />
@@ -390,10 +392,10 @@ export default function SearchModal({
                 {/* 1. Subcategories (Clean prominence at top for fast navigation) */}
                 {subCategories.length > 0 && (
                   <div>
-                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-1.5">
-                      Subcategories ({subCategories.length})
+                    <div className="text-xs font-medium text-fg-secondary px-3 mb-1">
+                      Subcategories · {subCategories.length}
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="space-y-1">
                       {subCategories.map((sub) => {
                         const url = sub.slug;
                         const isSelected =
@@ -403,16 +405,16 @@ export default function SearchModal({
                           <div
                             key={sub.id}
                             onClick={() => handleSelect(url)}
-                            className={`flex items-center justify-between p-2 rounded-control cursor-pointer group border transition-all ${
+                            className={`flex items-center justify-between h-10 px-3 rounded-control cursor-pointer border transition-colors ${
                               isSelected
-                                ? "bg-tint-3 border-action text-action"
-                                : "hover:bg-tint-3 border-line/60 text-fg"
+                                ? "bg-tint-3 border-hairline-strong"
+                                : "border-transparent hover:bg-tint-2"
                             }`}
                           >
-                            <span className="text-sm font-medium truncate">
+                            <span className="text-sm text-fg truncate">
                               {sub.name}
                             </span>
-                            <span className="text-xs font-mono text-fg-secondary">
+                            <span className="text-xs text-fg-muted">
                               &rarr;
                             </span>
                           </div>
@@ -425,10 +427,10 @@ export default function SearchModal({
                 {/* 2. Categories */}
                 {categories.length > 0 && (
                   <div>
-                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-1.5">
-                      Categories ({categories.length})
+                    <div className="text-xs font-medium text-fg-secondary px-3 mb-1">
+                      Categories · {categories.length}
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="space-y-1">
                       {categories.map((cat) => {
                         const url = cat.slug || categoryPath(cat);
                         const isSelected =
@@ -440,16 +442,16 @@ export default function SearchModal({
                             onClick={() =>
                               handleSelect(url)
                             }
-                            className={`flex items-center justify-between p-2 rounded-control cursor-pointer group border transition-all ${
+                            className={`flex items-center justify-between h-10 px-3 rounded-control cursor-pointer border transition-colors ${
                               isSelected
-                                ? "bg-tint-3 border-action text-action"
-                                : "hover:bg-tint-3 border-line/60 text-fg"
+                                ? "bg-tint-3 border-hairline-strong"
+                                : "border-transparent hover:bg-tint-2"
                             }`}
                           >
-                            <span className="text-sm font-medium truncate">
+                            <span className="text-sm text-fg truncate">
                               {cat.name}
                             </span>
-                            <span className="text-xs font-mono text-fg-secondary">
+                            <span className="text-xs text-fg-muted">
                               &rarr;
                             </span>
                           </div>
@@ -462,8 +464,8 @@ export default function SearchModal({
                 {/* 3. 3D Models */}
                 {assets.length > 0 && (
                   <div>
-                    <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-1.5">
-                      3D Models ({assets.length})
+                    <div className="text-xs font-medium text-fg-secondary px-3 mb-1">
+                      Models · {assets.length}
                     </div>
                     <div className="space-y-1">
                       {assets.map((asset) => {
@@ -478,10 +480,10 @@ export default function SearchModal({
                           <div
                             key={asset.id}
                             onClick={() => handleSelect(assetUrl)}
-                            className={`flex items-center justify-between p-2.5 rounded-control cursor-pointer group transition-all border ${
+                            className={`flex items-center justify-between px-3 py-2 rounded-control cursor-pointer transition-colors border ${
                               isSelected
-                                ? "bg-tint-3 border-action text-action"
-                                : "border-transparent hover:bg-tint-3"
+                                ? "bg-tint-3 border-hairline-strong"
+                                : "border-transparent hover:bg-tint-2"
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
@@ -512,7 +514,7 @@ export default function SearchModal({
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <div className={`text-sm font-medium truncate ${isSelected ? "text-action" : "text-fg group-hover:text-action"}`}>
+                                <div className="text-sm text-fg truncate">
                                   {asset.name}
                                 </div>
                                 <div className="text-xs text-fg-secondary font-mono truncate">
@@ -531,7 +533,7 @@ export default function SearchModal({
               </div>
             ) : (
               !loading && (
-                <div className="py-8 text-center text-sm text-fg-secondary font-mono">
+                <div className="py-8 text-center text-sm text-fg-secondary">
                   No models or categories found for &ldquo;{query}&rdquo;
                 </div>
               )
@@ -547,8 +549,8 @@ export default function SearchModal({
                 <span className="text-sm font-medium text-fg">Search with a photo</span>
                 <span className="text-xs text-fg-secondary">Drop a photo here, paste it, or choose one</span>
               </button>
-              <div className="text-xs font-mono text-fg-secondary uppercase tracking-wide px-2 mb-2">
-                Popular Collections
+              <div className="text-xs font-medium text-fg-secondary px-3 mb-1">
+                Popular collections
               </div>
               <div className="space-y-1">
                 {[
@@ -563,9 +565,9 @@ export default function SearchModal({
                       setQuery(item.query);
                       inputRef.current?.focus();
                     }}
-                    className="flex items-center justify-between p-2 rounded-control hover:bg-tint-3 cursor-pointer group text-sm text-fg"
+                    className="flex items-center justify-between h-10 px-3 rounded-control border border-transparent hover:bg-tint-2 cursor-pointer text-sm text-fg transition-colors"
                   >
-                    <span className="group-hover:text-action truncate">
+                    <span className="truncate">
                       {item.title}
                     </span>
                   </div>
@@ -576,9 +578,10 @@ export default function SearchModal({
         </div>
 
         {/* Footer info bar */}
-        <div className="mt-4 pt-3 border-t border-line text-[11px] text-fg-secondary flex justify-between font-mono">
-          <span>Press Enter to select &bull; &uarr;&darr; to navigate</span>
-          <span>ESC to close</span>
+        <div className="hidden sm:flex items-center mt-4 pt-3 border-t border-hairline text-xs text-fg-muted">
+          <span>
+            <kbd className={kbdClass}>Enter</kbd> to open · <kbd className={kbdClass}>↑</kbd> <kbd className={kbdClass}>↓</kbd> to move
+          </span>
         </div>
           </>
         )}

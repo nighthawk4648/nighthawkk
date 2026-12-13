@@ -42,6 +42,7 @@ module.exports = {
           tintLine: '#5F5125',
           tintFg: '#EDD58C',
         },
+        free: '#3D5A80', // Free badges, with white text (about 7:1)
         danger: '#F28B82',
         glass: '#0D1A14', // dropdown and modal glass, used at /55
         member: { DEFAULT: '#FF424D', hover: '#E63A42' }, // "Become a member" buttons and the Patreon mark

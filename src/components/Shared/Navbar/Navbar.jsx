@@ -268,15 +268,10 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
 
                 {/* Browse Flyout Panel (Golden Ratio Layout: 1.618fr : 1fr) */}
                 {isBrowseOpen && (
-                  <div className="absolute top-12 left-0 w-[780px] !bg-glass/55 backdrop-blur-2xl rounded-panel p-6 shadow-float border border-line-strong transition-all z-50 text-fg">
+                  <div className="absolute top-12 left-0 z-50 w-[720px] p-6 bg-surface border border-hairline-strong rounded-panel shadow-float text-fg">
                     {/* Header bar inside Browse with compact, non-stretched Search Button */}
-                    <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-line/60">
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-action" />
-                        <span className="text-xs font-mono uppercase tracking-wide text-fg-secondary">
-                          Browse Catalog
-                        </span>
-                      </div>
+                    <div className="flex items-center justify-between pb-4 mb-4 border-b border-hairline">
+                      <span className="text-sm font-medium text-fg">Browse</span>
 
                       <button
                         type="button"
@@ -285,34 +280,32 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                           setIsSearchOpen(true);
                         }}
                         onMouseEnter={preloadSearchModal}
-                        className="w-72 max-w-full flex items-center justify-between px-3 py-1.5 rounded-control bg-tint-2 hover:bg-tint-3 border border-hairline hover:border-action/40 transition-all text-left group"
+                        className="w-64 flex items-center gap-2 h-9 px-3 rounded-control bg-tint-2 hover:bg-tint-3 border border-hairline hover:border-hairline-strong transition-colors text-left text-xs text-fg-secondary hover:text-fg"
                       >
-                        <div className="flex items-center gap-2 text-fg-secondary group-hover:text-fg text-xs truncate">
-                          <svg
-                            className="w-3.5 h-3.5 text-fg-secondary group-hover:text-action transition-colors flex-shrink-0"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                            />
-                          </svg>
-                          <span className="truncate">Search 3D models...</span>
-                        </div>
+                        <svg
+                          className="w-4 h-4 shrink-0"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                          />
+                        </svg>
+                        <span className="truncate">Search</span>
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-[1.618fr_1fr] gap-8">
+                    <div className="grid grid-cols-[1.618fr_1fr] gap-6">
                       {/* Left: Top Categories */}
                       <div>
-                        <div className="text-xs font-mono uppercase tracking-wide text-fg-secondary mb-4">
-                          Top Categories (Live Catalog)
+                        <div className="text-xs font-medium text-fg-secondary mb-2">
+                          Categories
                         </div>
-                        <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div className="space-y-1">
                           {topCategories.map((category) => {
                             const assetCount =
                               category.sub_categories?.reduce(
@@ -325,13 +318,11 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                                 key={category.id}
                                 href={categoryPath(category)}
                                 onClick={() => setIsBrowseOpen(false)}
-                                className="flex items-center justify-between p-2.5 rounded-control hover:bg-surface-raised group transition-colors"
+                                className="flex items-center justify-between h-10 px-3 rounded-control text-sm text-fg hover:bg-tint-2 transition-colors"
                               >
-                                <span className="text-fg group-hover:text-action transition-colors truncate">
-                                  {category.name}
-                                </span>
+                                <span className="truncate">{category.name}</span>
                                 {assetCount > 0 && (
-                                  <span className="text-xs text-fg-secondary font-mono ml-2 flex-shrink-0">
+                                  <span className="text-xs font-mono text-fg-secondary tabular-nums ml-3 shrink-0">
                                     {assetCount.toLocaleString()}
                                   </span>
                                 )}
@@ -339,26 +330,26 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                             );
                           })}
                         </div>
-                        <div className="mt-4 pt-4 border-t border-line flex justify-end items-center text-xs">
+                        <div className="mt-3 pt-3 border-t border-hairline flex justify-end">
                           <Link
-                            href="/#categories"
+                            href="/all-assets"
                             onClick={() => setIsBrowseOpen(false)}
-                            className="text-action hover:underline font-medium"
+                            className="text-xs font-medium text-action hover:underline"
                           >
-                            View all categories &rarr;
+                            View all assets &rarr;
                           </Link>
                         </div>
                       </div>
 
                       {/* Right: Featured Release */}
-                      <div className="border-l border-line/60 pl-6 hidden md:block">
-                        <div className="text-xs font-mono uppercase tracking-wide text-fg-secondary mb-3">
-                          Featured Release
+                      <div className="border-l border-hairline pl-6">
+                        <div className="text-xs font-medium text-fg-secondary mb-2">
+                          Featured
                         </div>
                         <Link
                           href={featuredAssetHref}
                           onClick={() => setIsBrowseOpen(false)}
-                          className="block rounded-tile overflow-hidden border border-line bg-surface group cursor-pointer hover:border-action/50 transition-colors"
+                          className="block rounded-tile overflow-hidden border border-hairline bg-surface-raised hover:border-hairline-strong transition-colors group"
                         >
                           <div className="aspect-video relative overflow-hidden bg-surface-raised">
                             <Image
@@ -368,9 +359,17 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               sizes="(max-width: 768px) 100vw, 320px"
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
-                            <span className={`absolute top-2 left-2 px-2 py-0.5 rounded-tag text-[11px] font-mono border ${featuredAccessType === "paid" ? "bg-pro-tintBg text-pro-tintFg border-pro-tintLine" : "bg-action-tintBg text-action-tintFg border-action-tintLine"}`}>
-                              {featuredAccessType === "paid" ? "PRO" : "Free"}
+                            <span className={`absolute top-2 right-2 px-2 py-0.5 rounded-tag text-[11px] font-mono border ${featuredAccessType === "paid" ? "bg-pro text-canvas border-pro" : "bg-free text-white border-free"}`}>
+                              {featuredAccessType === "paid" ? "PRO" : "FREE"}
                             </span>
+                          </div>
+                          <div className="p-3">
+                            <p className="text-sm text-fg truncate" title={featuredName}>
+                              {featuredName}
+                            </p>
+                            <p className="mt-1 text-xs font-mono text-fg-secondary truncate">
+                              {featuredSubCategoryName} · {featuredSize}
+                            </p>
                           </div>
                         </Link>
                       </div>

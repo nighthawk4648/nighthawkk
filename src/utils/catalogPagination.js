@@ -12,10 +12,10 @@ export function parsePageParam(rawPage) {
 // The backend's filter values (MATERIALS / STYLES in its search.config.mjs); it answers 400 to any other
 export const MATERIALS = ["wood", "fabric", "leather", "metal", "glass", "rattan", "marble", "stone", "ceramic", "concrete", "plastic"];
 export const STYLES = ["modern", "contemporary", "minimalist", "scandinavian", "industrial", "mid-century", "classic", "vintage", "rustic", "boho", "luxury", "japandi"];
-// Best match needs search words
-export const defaultSort = (search) => (search ? "best" : "newest");
+// Best match needs search words; browseSort is the page's default without them (all-assets: popular)
+export const defaultSort = (search, browseSort = "newest") => (search ? "best" : browseSort);
 
-export function resolveActiveFilters(searchParams = {}) {
+export function resolveActiveFilters(searchParams = {}, browseSort = "newest") {
   const read = (value) => (typeof value === "string" ? value.trim() : "");
   const search = read(searchParams?.search);
   const access = read(searchParams?.access);
@@ -29,33 +29,33 @@ export function resolveActiveFilters(searchParams = {}) {
     material: MATERIALS.includes(material) ? material : "",
     style: STYLES.includes(style) ? style : "",
     sort:
-      ["best", "newest", "oldest", "lowpoly", "highpoly"].includes(sort) && (sort !== "best" || search)
+      ["best", "popular", "newest", "oldest", "lowpoly", "highpoly"].includes(sort) && (sort !== "best" || search)
         ? sort
-        : defaultSort(search),
+        : defaultSort(search, browseSort),
   };
 }
 
-export function hasActiveFilters(activeFilters = {}) {
+export function hasActiveFilters(activeFilters = {}, browseSort = "newest") {
   return Boolean(
     activeFilters.search ||
     (activeFilters.access && activeFilters.access !== "all") ||
     activeFilters.material ||
     activeFilters.style ||
-    (activeFilters.sort && activeFilters.sort !== defaultSort(activeFilters.search))
+    (activeFilters.sort && activeFilters.sort !== defaultSort(activeFilters.search, browseSort))
   );
 }
 
 // The catalog URL for a page of the given filters
-export function catalogHref(basePath, activeFilters = {}, overrides = {}, page = 1) {
-  // A sort left at its default stays out of the URL, so it follows the search: best match with words, newest without
-  const keptSort = activeFilters.sort !== defaultSort(activeFilters.search) ? activeFilters.sort : "";
-  const f = resolveActiveFilters({ ...activeFilters, sort: keptSort, ...overrides });
+export function catalogHref(basePath, activeFilters = {}, overrides = {}, page = 1, browseSort = "newest") {
+  // A sort left at its default stays out of the URL, so it follows the search: best match with words, the page's browseSort without
+  const keptSort = activeFilters.sort !== defaultSort(activeFilters.search, browseSort) ? activeFilters.sort : "";
+  const f = resolveActiveFilters({ ...activeFilters, sort: keptSort, ...overrides }, browseSort);
   const q = new URLSearchParams();
   if (f.search) q.set("search", f.search);
   if (f.access !== "all") q.set("access", f.access);
   if (f.material) q.set("material", f.material);
   if (f.style) q.set("style", f.style);
-  if (f.sort !== defaultSort(f.search)) q.set("sort", f.sort);
+  if (f.sort !== defaultSort(f.search, browseSort)) q.set("sort", f.sort);
   if (page > 1) q.set("page", String(page));
   const qs = q.toString();
   return qs ? `${basePath}?${qs}` : basePath || "/";

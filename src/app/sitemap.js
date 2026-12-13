@@ -84,6 +84,11 @@ export default async function sitemap() {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/all-assets`,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/gallery`,
       changeFrequency: "weekly",
       priority: 0.8,

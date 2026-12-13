@@ -71,3 +71,18 @@ test("facetOptions appends a selected value without a count", () => {
   ]);
   assert.deepEqual(facetOptions(undefined), []);
 });
+
+test("browseSort sets the default sort of a page", () => {
+  assert.equal(resolveActiveFilters({}, "popular").sort, "popular");
+  assert.equal(resolveActiveFilters({ search: "sofa" }, "popular").sort, "best");
+  assert.equal(resolveActiveFilters({ sort: "popular" }).sort, "popular");
+  assert.equal(hasActiveFilters(resolveActiveFilters({}, "popular"), "popular"), false);
+  assert.equal(hasActiveFilters(resolveActiveFilters({ sort: "newest" }, "popular"), "popular"), true);
+});
+
+test("catalogHref keeps the page's default sort out of the URL", () => {
+  const f = resolveActiveFilters({}, "popular");
+  assert.equal(catalogHref("/all-assets", f, {}, 1, "popular"), "/all-assets");
+  assert.equal(catalogHref("/all-assets", f, { sort: "newest" }, 1, "popular"), "/all-assets?sort=newest");
+  assert.equal(catalogHref("/c-3", resolveActiveFilters(), { sort: "popular" }), "/c-3?sort=popular");
+});

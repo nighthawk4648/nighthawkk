@@ -779,11 +779,11 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
                   ASSET #{assetDetails?.id || "SKP"}
                 </span>
                 {assetDetails?.access_type === "paid" ? (
-                  <span className="glass-panel px-3 py-1 rounded-full text-xs font-semibold text-pro border border-pro-tintLine bg-pro-tintBg/80 font-mono">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold text-canvas border border-pro bg-pro font-mono">
                     PRO
                   </span>
                 ) : (
-                  <span className="glass-panel px-3 py-1 rounded-full text-xs font-semibold text-action border border-action-tintLine bg-action-tintBg font-mono">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold text-white border border-free bg-free font-mono">
                     FREE
                   </span>
                 )}
@@ -1001,7 +1001,7 @@ const SubCategoryDetails = ({ assetDetails, relatedAssets = [] }) => {
 
             <div className="relative z-10 space-y-4">
               {!freeLimit && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-pro-tintLine bg-pro-tintBg px-3 py-1 font-mono text-xs text-pro">
+              <div className="inline-flex items-center gap-2 rounded-full border border-pro bg-pro px-3 py-1 font-mono text-xs text-canvas">
                 <span>PRO Asset</span>
               </div>
               )}
@@ -1437,15 +1437,15 @@ function RelatedAssetCard({
             </div>
           )}
 
-          {/* Top-Left Pricing Badge */}
-          <div className="absolute top-2 left-2 z-10 pointer-events-none">
+          {/* Top-Right Pricing Badge */}
+          <div className="absolute top-2 right-2 z-10 pointer-events-none">
             {asset?.access_type === "paid" ? (
-              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-pro-tintBg text-pro border border-pro-tintLine">
+              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-semibold bg-pro text-canvas border border-pro">
                 PRO
               </span>
             ) : (
-              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-bold bg-action-tintBg text-action border border-action-tintLine">
-                Free
+              <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-semibold bg-free text-white border border-free">
+                FREE
               </span>
             )}
           </div>
