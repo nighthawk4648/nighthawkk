@@ -6,11 +6,18 @@ import {
   cleanText,
   getOgImageUrl,
 } from "./seo.js";
+import { stripHtml } from "./sanitizeHtml.js";
+
+test("stripHtml keeps a quoted '>' inside the tag", () => {
+  assert.equal(stripHtml('<p class="[&>*]:mt-2">Sofa sizes</p>'), "Sofa sizes");
+});
 
 test("cleanText removes markup, decodes entities, and truncates at word boundaries", () => {
   assert.equal(cleanText(" <p>Hi &amp; &#x1F600; &#169;</p> there "), "Hi & 😀 © there");
   assert.equal(cleanText("<b>one two three</b>", 7), "one...");
   assert.equal(cleanText("  <p> </p> "), "");
+  // pasted ChatGPT markup: a ">" inside a quoted class must not end the tag
+  assert.equal(cleanText('<div class="[&amp;:has([data-x])&gt;*]:pointer-events-auto">Solid oak bed</div>'), "Solid oak bed");
   assert.equal(cleanText(null), "");
 });
 

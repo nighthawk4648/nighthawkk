@@ -42,11 +42,14 @@ function decodeHtmlEntities(value) {
     });
 }
 
+// One HTML tag; a ">" inside a quoted attribute (text pasted from ChatGPT has class="[&>*]:...") does not end it
+export const HTML_TAG = /<(?:"[^"]*"|'[^']*'|[^'">])*>/g;
+
 export function cleanText(value, maxLength = 160) {
   if (typeof value !== "string" || !value.trim()) return "";
 
   const text = decodeHtmlEntities(value)
-    .replace(/<[^>]*>/g, " ")
+    .replace(HTML_TAG, " ")
     .replace(/\s+/g, " ")
     .trim();
 

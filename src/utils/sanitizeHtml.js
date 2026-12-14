@@ -1,3 +1,5 @@
+import { HTML_TAG } from "./seo.js";
+
 const allowedTags = new Set([
   "p", "br", "hr", "strong", "b", "em", "i", "u", "s", "sub", "sup", "mark", "a", "ul", "ol", "li",
   "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code", "pre",
@@ -108,7 +110,7 @@ export function stripHtml(html, maxLength = 160) {
   if (!html) return "";
 
   const text = String(html)
-    .replace(/<[^>]*>/g, " ")
+    .replace(HTML_TAG, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
