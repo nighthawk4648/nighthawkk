@@ -66,7 +66,7 @@ export default function TexturePage({ texture, category, sub, list }) {
         </nav>
 
         {/* Same ad spots as the own-asset page: top banner, under the card, before similar textures */}
-        <ResponsiveBannerAd fixedOnPhone />
+        <ResponsiveBannerAd fixedSize />
 
         {/* One DOM order (picture, card, info) so phones read in that order; on lg the card sits in the right column */}
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-8 items-start">

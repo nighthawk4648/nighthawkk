@@ -311,10 +311,7 @@ const BlogDetailPage = async ({ params }) => {
                   const hasHtml = /<[a-z][\s\S]*>/i.test(section.html);
                   const isLead = section.key === "short_description";
                   const showAdAfter =
-                    section.key === "short_description" ||
-                    section.key === "paragraph_one" ||
-                    section.key === "paragraph_two" ||
-                    section.key === "paragraph_three";
+                    section.key === "short_description" || section.key === "paragraph_two";
 
                   return (
                     <React.Fragment key={section.key}>
@@ -337,7 +334,7 @@ const BlogDetailPage = async ({ params }) => {
                         />
                       )}
 
-                      {/* In-Article Horizontal Ad Box after paragraph 1, 2, and 3 */}
+                      {/* In-article ad after the intro and after paragraph two */}
                       {showAdAfter && (
                         <BlogHorizontalAd slot="2114378043" />
                       )}

@@ -117,7 +117,8 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
           fetchData(page + 1);
         }
       },
-      { threshold: 0.1 }
+      // Start 800px before the end: new items must be in place before the footer scrolls into view, or they push it down (layout shift)
+      { rootMargin: "0px 0px 800px 0px", threshold: 0.1 }
     );
 
     const target = observerTarget.current;

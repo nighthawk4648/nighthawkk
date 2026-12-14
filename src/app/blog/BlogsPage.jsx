@@ -8,7 +8,6 @@ import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { formatDate } from "@/utils/formateDate";
 import { stripHtml, estimateReadingTime } from "@/utils/sanitizeHtml";
-import BlogHorizontalAd from "@/components/Blog/BlogHorizontalAd";
 import BlogGutterAd from "@/components/Blog/BlogGutterAd";
 import AdUnit from "@/components/Shared/GoogleAdsense/AdUnit";
 import { blogPath } from "@/utils/paths";
@@ -188,22 +187,15 @@ const BlogsPage = ({ initialData = null }) => {
                 </div>
               </article>
 
-              {/* Right Stacked Column: Alternating Compact Articles, Ad, and Promo */}
-              <div className="flex flex-col gap-5 sm:gap-6 justify-between h-full">
+              {/* Right Stacked Column: Compact Articles and Promo */}
+              <div className="flex flex-col gap-5 sm:gap-6 h-full">
                 {/* 1. First Compact Article */}
                 {compactArticles[0] && <CompactArticle article={compactArticles[0]} />}
 
-                {/* 2. Horizontal Ad #1 (Between Blog 1 and Blog 2) */}
-                <BlogHorizontalAd
-                  slot="2114378043"
-                  className="!my-0"
-                  minHeight="min-h-[250px] sm:min-h-[125px]"
-                />
-
-                {/* 3. Second Compact Article */}
+                {/* 2. Second Compact Article */}
                 {compactArticles[1] && <CompactArticle article={compactArticles[1]} />}
 
-                {/* 4. Official Sketch shaper Extension Promo Card */}
+                {/* 3. Official Sketch shaper Extension Promo Card */}
                 <div className="p-4 sm:p-5 rounded-tile border border-hairline hover:border-action/40 bg-surface/30 hover:bg-surface/40 backdrop-blur-2xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden group">
                   <div className="absolute inset-0 bg-gradient-to-br from-action/[0.04] via-transparent to-transparent pointer-events-none" />
                   <div className="relative z-10">
@@ -354,8 +346,8 @@ const BlogsPage = ({ initialData = null }) => {
                   </div>
                 </article>
 
-                {/* In-feed Ad placed after every 4 articles */}
-                {(index + 1) % 4 === 0 && index < archiveArticles.length - 1 && (
+                {/* In-feed ad after every 6 articles */}
+                {(index + 1) % 6 === 0 && index < archiveArticles.length - 1 && (
                   <BlogFeedAd key={`blog-feed-ad-${index}`} />
                 )}
               </React.Fragment>

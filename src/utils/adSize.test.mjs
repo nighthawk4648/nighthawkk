@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { insSizeProps } from "./adSize.js";
+import { insSizeProps, topBannerSize } from "./adSize.js";
 
 test("a fixed size gives exact pixels and leaves out the responsive attributes", () => {
   const props = insSizeProps({ format: "auto", fullWidthResponsive: true, fixedSize: { width: 300, height: 250 } });
@@ -19,4 +19,11 @@ test("without a fixed size the ad stays responsive", () => {
   const fluid = insSizeProps({ format: "fluid", fullWidthResponsive: false });
   assert.equal(fluid.style.minWidth, "250px");
   assert.equal(fluid["data-full-width-responsive"], "false");
+});
+
+test("top banners get an exact size that fits their box", () => {
+  assert.deepEqual(topBannerSize(400, true), { width: 300, height: 250 });
+  assert.deepEqual(topBannerSize(758, false), { width: 728, height: 90 });
+  assert.deepEqual(topBannerSize(646, false), { width: 468, height: 60 });
+  assert.equal(topBannerSize(400, false), null);
 });

@@ -2,7 +2,6 @@
 
 import { useMemo, useOptimistic, startTransition } from "react";
 import { useRouter } from "next/navigation";
-import InFeedAd from "@/components/Shared/GoogleAdsense/InFeedAd";
 import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
 import CollapsibleHtml from "@/components/Shared/CollapsibleHtml";
 import { hasActiveFilters, catalogHref } from "@/utils/catalogPagination";
@@ -143,8 +142,6 @@ export default function CatalogLayout({
                 totalCount={totalCatalogAssetsCount}
                 onReset={handleResetFilters}
               />
-
-              <InFeedAd className="mt-4" />
             </div>
           </aside>
 
@@ -162,7 +159,7 @@ export default function CatalogLayout({
               </div>
 
               <div className="w-full xl:max-w-[760px] 2xl:max-w-[980px]">
-                <ResponsiveBannerAd fixedOnPhone />
+                <ResponsiveBannerAd fixedSize />
               </div>
             </div>
 
@@ -182,11 +179,6 @@ export default function CatalogLayout({
                 activeSubCategoryId={activeSubCategoryId}
                 totalCount={totalCatalogAssetsCount}
               />
-
-              {/* Mobile In-Feed AdSense Card (Full mobile width >= 250px) */}
-              <div className="pt-1">
-                <InFeedAd />
-              </div>
 
               {/* Mobile Access switch and Sort (50/50 split) */}
               <div className="grid grid-cols-2 gap-2.5 pt-1 w-full">
@@ -260,9 +252,6 @@ export default function CatalogLayout({
               totalCount={displayTotalCount}
               hrefFor={buildUrl}
             />
-
-            {/* Horizontal Banner Ad: Right below pagination and above Overview */}
-            <ResponsiveBannerAd className="mt-6" />
 
             {/* Admin Panel Description (Rendered directly after pagination) */}
             {activeDescription && (

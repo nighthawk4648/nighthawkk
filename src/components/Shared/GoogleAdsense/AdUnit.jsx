@@ -47,7 +47,7 @@ export default function AdUnit({
   className = "",
   adTest = false,
   bare = false,
-  phoneSize = null, // { width, height }: exact ad size on phones, so the box never grows after load
+  sizeFor = null, // (boxWidth, isPhone) => { width, height } | null: exact ad size, so the box never grows after load
 }) {
   const containerRef = useRef(null);
   const adRef = useRef(null);
@@ -82,7 +82,7 @@ export default function AdUnit({
 
     const show = () => {
       if (pushedRef.current) return; // the pushed ad keeps its size
-      setFixedSize(phoneSize && window.matchMedia(PHONE_QUERY).matches ? phoneSize : null);
+      setFixedSize(sizeFor ? sizeFor(el.clientWidth, window.matchMedia(PHONE_QUERY).matches) : null);
       setIsVisible(true);
     };
 
@@ -104,7 +104,7 @@ export default function AdUnit({
       observer.observe(el);
       return () => observer.disconnect();
     }
-  }, [loading, isPatron, minRequiredWidth, phoneSize]);
+  }, [loading, isPatron, minRequiredWidth, sizeFor]);
 
   // 2. Safe push to adsbygoogle: execute only AFTER browser completes layout and paint pass
   useEffect(() => {
