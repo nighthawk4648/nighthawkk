@@ -332,6 +332,13 @@ export function generateTextureSchema({ name, description, pathname, image, auth
 /**
  * Generates one Schema.org Product per membership plan, with a monthly and a yearly offer
  */
+// Google's merchant listings require an image per product
+const PLAN_IMAGES = {
+  early_access: `${SITE_URL}/assets/seo/plan-early-access.webp`,
+  pro: `${SITE_URL}/assets/seo/social-card-v2.jpg`,
+  sponsor: `${SITE_URL}/assets/seo/plan-sponsor.webp`,
+};
+
 export function generatePlanSchemas(plans = []) {
   const offer = (price, unitCode) => ({
     "@type": "Offer",
@@ -347,6 +354,7 @@ export function generatePlanSchemas(plans = []) {
     "@type": "Product",
     name: plan.name,
     description: plan.features.join(". "),
+    ...(PLAN_IMAGES[plan.id] && { image: PLAN_IMAGES[plan.id] }),
     brand: { "@type": "Brand", name: "Sketch shaper" },
     offers: [offer(plan.monthly, "MON"), offer(yearlyPrice(plan.monthly), "ANN")],
   }));

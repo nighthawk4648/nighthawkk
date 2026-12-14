@@ -247,6 +247,7 @@ test("generatePlanSchemas builds a Product per plan with monthly and yearly offe
     assert.equal(schema.name, plan.name);
     assert.equal(schema.description, plan.features.join(". "));
     assert.equal(schema.brand.name, "Sketch shaper");
+    assert.match(schema.image, /^https:\/\/www\.sketchshaper\.com\/assets\/seo\//);
 
     const [monthly, yearly] = schema.offers;
     assert.equal(monthly.price, String(plan.monthly));
