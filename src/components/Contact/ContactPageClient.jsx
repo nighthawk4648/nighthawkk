@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useHydrated } from "@/hooks/useHydrated";
 import {
   FiGrid,
   FiHome,
@@ -131,8 +132,9 @@ export default function ContactPageClient() {
   const fileInputRef = useRef(null);
   const dropdownRef = useRef(null);
 
+  const hydrated = useHydrated();
   // Form State: defaults to architecture so form is displayed right away in the 65% column
-  const [selectedType, setSelectedType] = useState("architecture");
+  const [chosenType, setChosenType] = useState(null);
   const [serviceScope, setServiceScope] = useState("");
   const [customScope, setCustomScope] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -140,10 +142,8 @@ export default function ContactPageClient() {
   const [referenceUrl, setReferenceUrl] = useState("");
 
   // /contact?type=support (homepage "General support" card) opens with that request type chosen
-  useEffect(() => {
-    const type = new URLSearchParams(window.location.search).get("type");
-    if (REQUEST_OPTIONS.some((o) => o.id === type)) setSelectedType(type);
-  }, []);
+  const urlType = hydrated ? new URLSearchParams(window.location.search).get("type") : null;
+  const selectedType = chosenType ?? (REQUEST_OPTIONS.some((o) => o.id === urlType) ? urlType : "architecture");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -297,7 +297,7 @@ export default function ContactPageClient() {
   }, [filePreview]);
 
   const selectProjectFromShowcase = (typeId, defaultScope) => {
-    setSelectedType(typeId);
+    setChosenType(typeId);
     if (defaultScope) setServiceScope(defaultScope);
     setCustomScope("");
     setIsDropdownOpen(false);
@@ -453,7 +453,7 @@ export default function ContactPageClient() {
                       key={opt.id}
                       type="button"
                       onClick={() => {
-                        setSelectedType(opt.id);
+                        setChosenType(opt.id);
                         setServiceScope("");
                         setCustomScope("");
                         setIsDropdownOpen(false);
@@ -775,6 +775,7 @@ export default function ContactPageClient() {
                   <div className="flex items-center justify-between p-3 rounded-tile border border-action-tintLine bg-action-tintBg/30">
                     <div className="flex items-center gap-3 min-w-0">
                       {filePreview ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- a local blob: preview, which the image optimizer cannot load
                         <img
                           src={filePreview}
                           alt="Preview"

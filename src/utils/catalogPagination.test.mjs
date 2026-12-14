@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveActiveFilters, hasActiveFilters, catalogHref, facetOptions } from "./catalogPagination.js";
+import { resolveActiveFilters, hasActiveFilters, catalogHref, facetOptions, pageList, adSlots } from "./catalogPagination.js";
 
 test("resolveActiveFilters gives the defaults", () => {
   assert.deepEqual(resolveActiveFilters(), { search: "", access: "all", material: "", style: "", sort: "newest" });
@@ -85,4 +85,20 @@ test("catalogHref keeps the page's default sort out of the URL", () => {
   assert.equal(catalogHref("/all-assets", f, {}, 1, "popular"), "/all-assets");
   assert.equal(catalogHref("/all-assets", f, { sort: "newest" }, 1, "popular"), "/all-assets?sort=newest");
   assert.equal(catalogHref("/c-3", resolveActiveFilters(), { sort: "popular" }), "/c-3?sort=popular");
+});
+
+test("pageList shows every page up to 7, then a window with gaps", () => {
+  assert.deepEqual(pageList(1, 1), [1]);
+  assert.deepEqual(pageList(3, 7), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(pageList(1, 20), [1, 2, 3, 4, 5, "...", 20]);
+  assert.deepEqual(pageList(18, 20), [1, "...", 16, 17, 18, 19, 20]);
+  assert.deepEqual(pageList(10, 20), [1, "...", 9, 10, 11, "...", 20]);
+});
+
+test("adSlots picks a pattern per page and drops slots past the last card", () => {
+  assert.deepEqual(adSlots(1, 24), new Set([2, 12, 18]));
+  assert.deepEqual(adSlots(2, 24), new Set([4, 10, 16]));
+  assert.deepEqual(adSlots(7, 24), adSlots(1, 24));
+  assert.equal(adSlots(1, 5).size, 0);
+  assert.deepEqual(adSlots(1, 12), new Set([2]));
 });

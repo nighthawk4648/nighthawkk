@@ -1,7 +1,7 @@
 export const revalidate = 300;
 
 import { cache } from "react";
-import SubCategoryDetails from "@/components/SubCategory/SubCategoryDetails/SubCategoryDetails";
+import AssetDetails from "@/components/AssetDetails/AssetDetails";
 import { notFound, redirect, permanentRedirect } from "next/navigation";
 import getData from "@/utils/getData";
 import { buildPageMetadata, cleanText } from "@/utils/seo";
@@ -187,7 +187,7 @@ const Page = async ({ params, searchParams }) => {
     <div className="">
       <JsonLd data={productSchema} />
       <JsonLd data={breadcrumbsSchema} />
-      <SubCategoryDetails assetDetails={asset} relatedAssets={relatedAssets} />
+      <AssetDetails assetDetails={asset} relatedAssets={relatedAssets} />
     </div>
   );
 };

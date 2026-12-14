@@ -1,45 +1,60 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sketch shaper website
 
-## Getting Started
+The public site at [sketchshaper.com](https://www.sketchshaper.com): a library of SketchUp models, textures and plugins, with the catalog, model pages, search (text and photo), blog, pricing and the SketchUp extension page.
 
-1. Install dependencies:
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS 3. All content comes from the Sketch shaper API in the `nighthawk-server-mysql_version` repo; admins edit it in `NightHawk_Admin_Dashboard-main`.
+
+## Run it locally
+
+Needs Node 22 or newer.
 
 ```bash
 npm install
+# create .env.local with the settings listed below
+npm run dev   # http://localhost:3000
 ```
 
-2. Create your local environment file from the example:
+For a local API, the addresses are `http://localhost:5000/api` and `http://localhost:5000/api/uploads/` for images. To browse live data without running the API, use `https://api.sketchshaper.com/api` and `https://api.sketchshaper.com/api/uploads/` instead.
 
-```bash
-cp .env.example .env.local
+## Settings
+
+| Variable | Required | What it does |
+| --- | --- | --- |
+| `NEXT_PUBLIC_BACKEND_BASE_URL` | yes | The API address the browser calls |
+| `NEXT_PUBLIC_BACKEND_BASE_URL_FOR_IMAGE` | yes | Where uploaded images are served from |
+| `API_URL_INTERNAL` | no | The API address for server-side requests; falls back to `NEXT_PUBLIC_BACKEND_BASE_URL` |
+| `REVALIDATION_SECRET` | in production | Lets the API refresh cached pages after an admin edit; must equal the API's `REVALIDATION_SECRET` |
+| `NEXT_PUBLIC_ENABLE_ADSENSE` | no | `true` loads real ads outside production |
+| `NEXT_PUBLIC_ADBLOCK_WALL` | no | `off` turns the ad-block wall off |
+| `NEXT_PUBLIC_USE_PERMANENT_REDIRECT` | no | `true` fixes old model URLs with a 308 instead of a 307 |
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server on port 3000 |
+| `npm run build` | Production build. The API must be reachable: a failed request fails the build instead of caching an error page |
+| `npm start` | Serves the production build |
+| `npm test` | Runs every `src/**/*.test.mjs` with Node's built-in test runner |
+| `npm run lint` | ESLint |
+
+## Where things are
+
+```text
+src/
+├── app/           Routes: catalog pages, model pages, blog, pricing, API routes, sitemap, robots
+├── components/
+│   ├── AssetDetails/   Model page: viewer, download card, access modal, related models
+│   ├── Catalog/        Catalog page: CatalogLayout and its toolbar, sidebar, grid and pagination
+│   ├── Home/           Homepage sections
+│   └── Shared/         Navbar and search popup, footer, ads, AccessBadge, CollapsibleHtml
+├── contexts/      AuthContext (the signed-in member)
+├── hooks/         useHydrated, useInfiniteScroll
+└── utils/         Plain logic (URLs, SEO, caching, pagination, membership) with its tests
 ```
 
-3. Update the values in `.env.local` if your backend or image host differs from the defaults.
+[AGENTS.md](AGENTS.md) has the rules for URLs, caching, SEO and code style. Read it before changing routing or data fetching.
 
-4. Run the development server:
+## Deploying
 
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-If the app is missing data or images on another machine, the most common cause is that `.env.local` was not created or the required API URLs were not set.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-# sketch_front
+Production runs `npm run build` and `npm start` under pm2 (app `frontend`). When a change needs a new API feature, deploy the API first, then this site.

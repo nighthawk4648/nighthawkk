@@ -7,3 +7,5 @@ export const subCategoryPath = (cat, sub) =>
   `${categoryPath(cat)}/${sub.slug || slugify(sub.name)}-${sub.id}`;
 
 export const blogPath = (blog) => `/blog/${blog.slug || slugify(blog.title)}-${blog.id}`;
+
+export const ALL_ASSETS_PATH = "/all-assets";

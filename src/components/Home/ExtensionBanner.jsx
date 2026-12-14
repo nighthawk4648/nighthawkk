@@ -58,6 +58,7 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
           <div className="grid grid-cols-1 lg:grid-cols-[1.618fr_1fr] gap-6 sm:gap-10 lg:gap-14 items-center relative z-10">
             {/* Left Major Column: Extension Demo Frame */}
             <div className="aspect-[16/9] w-full rounded-tile overflow-hidden border border-hairline bg-canvas/80 relative group backdrop-blur-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element -- an Unsplash photo; that host is not in next.config images.remotePatterns */}
               <img
                 src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80"
                 alt="SketchUp Extension in-app interface viewport"

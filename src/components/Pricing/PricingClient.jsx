@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { FiCheck } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext";
+import { useHydrated } from "@/hooks/useHydrated";
 import { authRequest, startCheckout } from "@/utils/authApi";
 import { hasLivePolar, isAdFree, polarProblem } from "@/utils/membership";
 import { PLANS, REQUEST_NOTE, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
@@ -16,12 +17,13 @@ const planButton = (popular) =>
 
 export default function PricingClient() {
   const { user, loading, setUser, openAuth } = useAuth();
+  const hydrated = useHydrated();
   const [yearly, setYearly] = useState(false);
   const [busyPlan, setBusyPlan] = useState(null);
   const [error, setError] = useState("");
-  const [paid, setPaid] = useState(false); // Polar sent the visitor back here after paying
   const [slow, setSlow] = useState(false); // still not active after the whole waiting time
   const [round, setRound] = useState(0); // "Check again" starts a new round of asking
+  const paid = hydrated && new URLSearchParams(window.location.search).get("checkout") === "success"; // Polar sent the visitor back here after paying
   const period = yearly ? "yearly" : "monthly";
   const live = hasLivePolar(user);
   const problem = polarProblem(user); // a failed payment is fixed in billing, never by paying a second time
@@ -29,10 +31,6 @@ export default function PricingClient() {
     `px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
       active ? "bg-action text-canvas" : "text-fg-secondary hover:text-fg"
     }`;
-
-  useEffect(() => {
-    setPaid(new URLSearchParams(window.location.search).get("checkout") === "success");
-  }, []);
 
   // Polar tells our server about the payment a moment after the visitor returns, so ask again until it shows
   useEffect(() => {

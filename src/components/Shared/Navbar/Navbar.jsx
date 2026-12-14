@@ -16,6 +16,7 @@ import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
 import { formatAssetSize } from "@/utils/formatAssetSize";
 import dynamic from "next/dynamic";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
+import AccessBadge from "@/components/Shared/AccessBadge";
 import { categoryPath } from "@/utils/paths";
 import { buildAssetPath } from "@/utils/buildAssetPath";
 import { nextNavState } from "@/utils/navbarScroll";
@@ -359,9 +360,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               sizes="(max-width: 768px) 100vw, 320px"
                               className="object-cover group-hover:scale-105 transition-transform duration-300"
                             />
-                            <span className={`absolute top-2 right-2 px-2 py-0.5 rounded-tag text-[11px] font-mono border ${featuredAccessType === "paid" ? "bg-pro text-canvas border-pro" : "bg-free text-white border-free"}`}>
-                              {featuredAccessType === "paid" ? "PRO" : "FREE"}
-                            </span>
+                            <AccessBadge accessType={featuredAccessType} className="absolute top-2 right-2" />
                           </div>
                           <div className="p-3">
                             <p className="text-sm text-fg truncate" title={featuredName}>
@@ -727,7 +726,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
       {/* Universal Command Palette / Search Modal (Cmd+K) */}
       {isSearchOpen && (
         <SearchModal
-          isOpen={isSearchOpen}
+          key={initialSearchQuery}
           initialQuery={initialSearchQuery}
           onClose={() => setIsSearchOpen(false)}
         />

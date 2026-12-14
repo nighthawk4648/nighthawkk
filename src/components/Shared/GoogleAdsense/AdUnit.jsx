@@ -8,6 +8,10 @@ import { PHONE_QUERY, insSizeProps } from "@/utils/adSize";
 const AD_SCRIPT_SRC =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5557791257949251";
 
+const isProduction =
+  process.env.NODE_ENV === "production" ||
+  process.env.NEXT_PUBLIC_ENABLE_ADSENSE === "true";
+
 let adScript = null;
 
 // Adds the script once per page and tells whether it loaded or failed ("loaded" | "error"); AdBlockWall reads this too.
@@ -48,27 +52,19 @@ export default function AdUnit({
   const containerRef = useRef(null);
   const adRef = useRef(null);
   const pushedRef = useRef(false);
-  const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [fixedSize, setFixedSize] = useState(null); // chosen once, before the ad is pushed
   const { user, loading } = useAuth();
 
   const isPatron = isAdFree(user); // PRO or an ad-free tier
-  const isProduction =
-    process.env.NODE_ENV === "production" ||
-    process.env.NEXT_PUBLIC_ENABLE_ADSENSE === "true";
 
   // Google AdSense requirement: fluid native ads require at least 250px available width
   const minRequiredWidth = format === "fluid" ? 250 : 50;
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // 1. Observe container visibility: only render <ins> into DOM when container width >= minRequiredWidth
   // (strictly prevents TagError: No slot size for availableWidth=0 & Fluid responsive ads must be at least 250px wide)
   useEffect(() => {
-    if (!mounted || loading || isPatron) return;
+    if (loading || isPatron) return;
 
     const el = containerRef.current;
     if (!el || typeof window === "undefined") return;
@@ -108,7 +104,7 @@ export default function AdUnit({
       observer.observe(el);
       return () => observer.disconnect();
     }
-  }, [mounted, loading, isPatron, minRequiredWidth, phoneSize]);
+  }, [loading, isPatron, minRequiredWidth, phoneSize]);
 
   // 2. Safe push to adsbygoogle: execute only AFTER browser completes layout and paint pass
   useEffect(() => {

@@ -10,21 +10,22 @@ import {
 } from "react-icons/fi";
 import { FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 
+// One shared empty list: a new [] each render would re-run the heading scan without end
+const NO_ITEMS = [];
+
 export default function BlogLeftRail({
-  tocItems: initialTocItems = [],
+  tocItems: initialTocItems = NO_ITEMS,
   title = "",
   url = "",
 }) {
-  const [tocItems, setTocItems] = useState(initialTocItems);
+  const [foundTocItems, setFoundTocItems] = useState([]);
+  const tocItems = initialTocItems.length > 0 ? initialTocItems : foundTocItems;
   const [activeId, setActiveId] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Sync initialTocItems if passed or updated
+  // When the server sent no headings, read them from the page
   useEffect(() => {
-    if (initialTocItems && initialTocItems.length > 0) {
-      setTocItems(initialTocItems);
-      return;
-    }
+    if (initialTocItems.length > 0) return;
 
     // Client-side fallback if headings were rendered dynamically
     const timer = setTimeout(() => {
@@ -64,7 +65,7 @@ export default function BlogLeftRail({
       });
 
       if (extracted.length > 0) {
-        setTocItems(extracted);
+        setFoundTocItems(extracted);
       }
     }, 150);
 

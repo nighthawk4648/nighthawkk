@@ -132,11 +132,6 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
     let cancelled = false;
     let bitmap;
     const url = URL.createObjectURL(file);
-    setPhoto(null);
-    setArea(null);
-    setMatches([]);
-    setNotInCatalog(null);
-    setStatus("loading");
     // Older browsers reject the orientation option; they then open the file as it is
     createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => createImageBitmap(file)).then(
       (bm) => {

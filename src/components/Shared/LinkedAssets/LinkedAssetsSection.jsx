@@ -5,6 +5,7 @@ import { buildAssetPath } from "@/utils/buildAssetPath";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { cleanText } from "@/utils/seo";
 import { subCategoryPath } from "@/utils/paths";
+import AccessBadge from "@/components/Shared/AccessBadge";
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action";
@@ -48,7 +49,6 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
       <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 relative z-10">
         {items.map((item) => {
           const name = cleanText(item.name, 60) || "Untitled asset";
-          const isPaid = item.access_type === "paid";
           const href = buildAssetPath(item);
           const subName = item.sub_category?.name?.trim();
           const subHref = subCategoryHref(item.sub_category);
@@ -72,15 +72,7 @@ const LinkedAssetsSection = ({ assets, title, eyebrow, className = "" }) => {
                     sizes="(max-width: 640px) 50vw, 200px"
                   />
                 )}
-                <span
-                  className={`absolute top-2 right-2 px-1.5 py-0.5 rounded-full text-[11px] font-semibold font-mono border backdrop-blur-sm ${
-                    isPaid
-                      ? "text-canvas border-pro bg-pro"
-                      : "text-white border-free bg-free"
-                  }`}
-                >
-                  {isPaid ? "PRO ✦" : "FREE"}
-                </span>
+                <AccessBadge accessType={item.access_type} className="absolute top-2 right-2" />
               </Link>
 
               <div className="flex flex-1 flex-col gap-1.5 p-2 border-t border-hairline">

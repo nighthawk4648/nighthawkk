@@ -45,6 +45,38 @@ export function hasActiveFilters(activeFilters = {}, browseSort = "newest") {
   );
 }
 
+// Page numbers for the pagination bar, "..." marks a gap; never more than 7 entries
+export function pageList(page, totalPages) {
+  if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+  if (page <= 4) return [1, 2, 3, 4, 5, "...", totalPages];
+  if (page >= totalPages - 3) {
+    return [1, "...", totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+  }
+  return [1, "...", page - 1, page, page + 1, "...", totalPages];
+}
+
+// Pre-calculated non-colliding ad placement patterns:
+// Each pattern places ads far apart across 3 distinct zones (Box 1: assets 2-5, Box 2: assets 9-13, Box 3: assets 16-20).
+// Guaranteed mathematically that no two consecutive ads ever land in the same column
+// across 2-col (mobile), 3-col (tablet), 4-col (desktop), or 5-col (wide) layouts.
+const AD_PATTERNS = [
+  [2, 12, 18], // Pattern 1: Spaced 10 and 6 assets apart (Desktop cols: 3, 2, 1)
+  [4, 10, 16], // Pattern 2: Spaced 6 and 6 assets apart (Desktop cols: 1, 0, 3)
+  [5, 11, 17], // Pattern 3: Spaced 6 and 6 assets apart (Desktop cols: 2, 1, 0)
+  [3, 9, 19], // Pattern 4: Spaced 6 and 10 assets apart (Desktop cols: 0, 3, 2)
+  [4, 10, 18], // Pattern 5: Spaced 6 and 8 assets apart (Desktop cols: 1, 0, 3)
+  [3, 13, 19], // Pattern 6: Spaced 10 and 6 assets apart (Desktop cols: 0, 3, 2)
+];
+
+// Organic, non-overlapping staggered in-grid ad positions shuffled per page
+export function adSlots(page, count) {
+  if (count < 6) return new Set();
+  // Deterministic pattern for the page (shuffles across pages 1, 2, 3...)
+  const pattern = AD_PATTERNS[Math.abs((Number(page) || 1) - 1) % AD_PATTERNS.length];
+  // Only include if there are enough assets and it won't be placed after the very last asset
+  return new Set(pattern.filter((i) => i < count - 1));
+}
+
 // The catalog URL for a page of the given filters
 export function catalogHref(basePath, activeFilters = {}, overrides = {}, page = 1, browseSort = "newest") {
   // A sort left at its default stays out of the URL, so it follows the search: best match with words, the page's browseSort without

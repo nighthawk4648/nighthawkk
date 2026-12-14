@@ -344,6 +344,7 @@ export const Gallery = ({ initialData = null }) => {
                 );
 
                 return (
+                  // eslint-disable-next-line @next/next/no-img-element -- modalUrl is already an optimizer URL (1200px); a plain img keeps each render's own aspect ratio
                   <img
                     src={modalUrl}
                     alt={selectedImage.title || "Full resolution render preview"}

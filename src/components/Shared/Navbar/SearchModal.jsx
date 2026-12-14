@@ -38,51 +38,34 @@ const CameraIcon = ({ className }) => (
 const hasFiles = (e) => e.dataTransfer.types.includes("Files");
 
 export default function SearchModal({
-  isOpen,
   initialQuery = "",
   onClose,
 }) {
   const router = useRouter();
   const { user } = useAuth();
   const [query, setQuery] = useState(initialQuery);
-  const [results, setResults] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [answer, setAnswer] = useState({ key: "", data: null }); // the server's last reply
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
-  const abortControllerRef = useRef(null);
   // The photo to search ({ file }) or why one was refused ({ message }); null means text search
   const [photo, setPhoto] = useState(null);
   const [dragging, setDragging] = useState(false);
   const dragDepth = useRef(0);
   const fileInputRef = useRef(null);
 
-  // Sync initial query and focus input on open
+  // Focus the input on open
   useEffect(() => {
-    if (isOpen) {
-      setQuery(initialQuery || "");
-      setSelectedIndex(-1);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setQuery("");
-      setResults(null);
-      setSelectedIndex(-1);
-      setPhoto(null);
-      setDragging(false);
-      dragDepth.current = 0;
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    }
-  }, [isOpen, initialQuery]);
+    const t = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => clearTimeout(t);
+  }, []);
 
   const choosePhoto = useCallback((file) => {
     const check = isAcceptedPhoto(file);
-    setPhoto(check.ok ? { file } : { message: REFUSED[check.reason] });
+    setPhoto((prev) => ({ ...(check.ok ? { file } : { message: REFUSED[check.reason] }), n: (prev?.n ?? 0) + 1 }));
   }, []);
 
   // A pasted image searches; anything else pastes into the input as usual
   useEffect(() => {
-    if (!isOpen) return;
     const handlePaste = (e) => {
       const file = Array.from(e.clipboardData?.files || []).find((f) => f.type.startsWith("image/"));
       if (!file) return;
@@ -91,49 +74,33 @@ export default function SearchModal({
     };
     document.addEventListener("paste", handlePaste);
     return () => document.removeEventListener("paste", handlePaste);
-  }, [isOpen, choosePhoto]);
+  }, [choosePhoto]);
 
   // Global ESC listener
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && isOpen) {
+      if (e.key === "Escape") {
         onClose();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [onClose]);
+
+  const trimmed = query.trim();
+  const cacheKey = getCacheKey(trimmed);
+  const searchable = trimmed.length >= 2;
+  const cached = searchable ? searchCache.get(cacheKey) : undefined;
+  const results = !searchable ? null : cached !== undefined ? cached : answer.data;
+  const loading = searchable && cached === undefined && answer.key !== cacheKey;
 
   // Debounced search query using BFF route with AbortController cancellation & module cache
   useEffect(() => {
-    const trimmed = query.trim();
-    if (!trimmed || trimmed.length < 2) {
-      setResults(null);
-      setLoading(false);
-      setSelectedIndex(-1);
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-      return;
-    }
+    if (!searchable || searchCache.has(cacheKey)) return;
 
-    const cacheKey = getCacheKey(trimmed);
-    if (searchCache.has(cacheKey)) {
-      setResults(searchCache.get(cacheKey));
-      setLoading(false);
-      setSelectedIndex(-1);
-      return;
-    }
-
-    setLoading(true);
+    const controller = new AbortController();
 
     const timeoutId = setTimeout(async () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-
       try {
         const res = await fetch(
           `/api/assets/search?q=${encodeURIComponent(trimmed)}`,
@@ -149,19 +116,15 @@ export default function SearchModal({
             searchCache.delete(oldestKey);
           }
           searchCache.set(cacheKey, data);
-          setResults(data);
+          setAnswer({ key: cacheKey, data });
           setSelectedIndex(-1);
         } else {
-          setResults(null);
+          setAnswer({ key: cacheKey, data: null });
         }
       } catch (err) {
         if (err.name !== "AbortError") {
           console.error("Search fetch error:", err);
-          setResults(null);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
+          setAnswer({ key: cacheKey, data: null });
         }
       }
     }, 140);
@@ -169,9 +132,9 @@ export default function SearchModal({
     return () => {
       clearTimeout(timeoutId);
       // A slower earlier request must not overwrite results for a newer query
-      abortControllerRef.current?.abort();
+      controller.abort();
     };
-  }, [query]);
+  }, [searchable, cacheKey, trimmed]);
 
   const handleSelect = (url) => {
     onClose();
@@ -189,15 +152,14 @@ export default function SearchModal({
 
   // Flatten active items for keyboard arrow navigation: Subcategories -> Categories -> 3D Models
   const flatItems = useMemo(() => {
-    if (!hasResults) return [];
     const items = [];
-    subCategories.forEach((sub) => {
+    (results?.subCategory || []).forEach((sub) => {
       items.push({ type: "subCategory", id: `sub-${sub.id}`, name: sub.name, url: sub.slug });
     });
-    categories.forEach((cat) => {
+    (results?.category || []).forEach((cat) => {
       items.push({ type: "category", id: `cat-${cat.id}`, name: cat.name, url: cat.slug });
     });
-    assets.forEach((asset) => {
+    (results?.asset || []).forEach((asset) => {
       const assetUrl =
         asset.slug && typeof asset.slug === "string" && asset.slug.startsWith("/")
           ? asset.slug
@@ -205,7 +167,7 @@ export default function SearchModal({
       items.push({ type: "asset", id: `asset-${asset.id}`, name: asset.name, url: assetUrl });
     });
     return items;
-  }, [hasResults, subCategories, categories, assets]);
+  }, [results]);
 
   const handleEnterPress = () => {
     // 1. If an item is selected via arrow keys, open that item
@@ -273,8 +235,6 @@ export default function SearchModal({
     },
   };
 
-  if (!isOpen) return null;
-
   return (
     <div
       onClick={onClose}
@@ -307,7 +267,9 @@ export default function SearchModal({
           </div>
         )}
         {photo ? (
+          // A new photo gets a fresh PhotoSearch, so nothing of the last one shows while it loads
           <PhotoSearch
+            key={photo.n}
             file={photo.file}
             message={photo.message}
             onBack={() => setPhoto(null)}
@@ -343,8 +305,10 @@ export default function SearchModal({
             type="text"
             value={query}
             onChange={(e) => {
-              setQuery(e.target.value);
+              const next = e.target.value;
+              setQuery(next);
               setSelectedIndex(-1);
+              if (next.trim().length < 2) setAnswer({ key: "", data: null });
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Search models, categories, textures..."
@@ -367,6 +331,7 @@ export default function SearchModal({
               type="button"
               onClick={() => {
                 setQuery("");
+                setAnswer({ key: "", data: null });
                 setSelectedIndex(-1);
                 inputRef.current?.focus();
               }}

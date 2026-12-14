@@ -125,6 +125,7 @@ export default function AdBlockWall() {
     if (!show) return;
     const box = document.createElement("div");
     document.body.appendChild(box);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the box is created on <body> here, and the portal can only render into it after that
     setHost(box);
     return () => {
       box.remove();

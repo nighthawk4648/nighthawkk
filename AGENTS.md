@@ -41,12 +41,14 @@ src/
 │   ├── robots.js                         # Dynamic robots.txt (blocks _rsc crawl waste)
 │   └── sitemap.js                        # Dynamic XML sitemap generation
 ├── components/                           # Modular UI component tree
-│   ├── Catalog/                          # Filterable catalog, sort dropdowns, pagination
+│   ├── AssetDetails/                     # Model page: AssetDetails shell, viewer + lightbox, download card, access modal, related models
+│   ├── Catalog/                          # Catalog page: CatalogLayout shell, toolbar parts, category tree/chips, grid, pagination
 │   ├── Home/                             # Hero, NewAssets showcase, feature sections
-│   ├── SubCategory/                      # SubCategoryDetails & RelatedAssetCards
-│   └── Shared/                           # Navbar, Footer, SearchModal, Ads
-├── contexts/                             # React context providers (e.g. PatreonAuthContext)
-└── utils/                                # Core domain logic, helpers, and test suites
+│   ├── SubCategory/                      # Wrappers that render CatalogLayout for category and subcategory pages
+│   └── Shared/                           # Navbar, Footer, SearchModal, Ads, AccessBadge (FREE/PRO tag), CollapsibleHtml
+├── contexts/                             # React context providers (AuthContext)
+├── hooks/                                # useHydrated (browser-only values after hydration), useInfiniteScroll
+└── utils/                                # Core domain logic, helpers, and test suites (npm test runs every src/**/*.test.mjs)
     ├── buildAssetPath.js                 # Single source of truth for asset URL construction
     ├── validateSlug.js                   # Self-healing slug validation & safeDecode
     ├── getData.js                        # Tagged server-side fetch with ISR caching

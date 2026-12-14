@@ -23,9 +23,6 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
   const pageRef = useRef(page);
   const hasMoreRef = useRef(hasMore);
 
-  pageRef.current = page;
-  hasMoreRef.current = hasMore;
-
   // Fetch data for current page with in-flight locking and ID deduplication
   const fetchData = useCallback(async (pageNum) => {
     if (isFetchingRef.current) return;
@@ -123,15 +120,10 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
       { threshold: 0.1 }
     );
 
-    if (observerTarget.current) {
-      observer.observe(observerTarget.current);
-    }
+    const target = observerTarget.current;
+    if (target) observer.observe(target);
 
-    return () => {
-      if (observerTarget.current) {
-        observer.unobserve(observerTarget.current);
-      }
-    };
+    return () => observer.disconnect();
   }, [page, hasMore, isLoading, fetchData]);
 
   // Reset function to fetch fresh data

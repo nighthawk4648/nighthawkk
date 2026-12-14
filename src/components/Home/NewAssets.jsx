@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { buildAssetPath } from "@/utils/buildAssetPath";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
+import AccessBadge from "@/components/Shared/AccessBadge";
 
 export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
   // Latest assets arrive newest-first from the server. Skip any asset with a missing
@@ -82,15 +83,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
 
         {/* Free / PRO Access Badge */}
         <div className="absolute top-1.5 right-1.5 z-10">
-          {asset.access_type === "paid" ? (
-            <span className="px-1.5 py-0.2 rounded-tag text-[11px] font-mono font-semibold bg-pro text-canvas">
-              PRO
-            </span>
-          ) : (
-            <span className="px-1.5 py-0.2 rounded-tag text-[11px] font-mono font-semibold bg-free text-white">
-              FREE
-            </span>
-          )}
+          <AccessBadge accessType={asset.access_type} />
         </div>
       </div>
 
@@ -193,15 +186,7 @@ export default function NewAssets({ assets = [], totalAssetsCount = 0 }) {
 
               {/* Free / PRO Access Badge */}
               <div className="absolute top-2 right-2 z-10">
-                {asset.access_type === "paid" ? (
-                  <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-semibold bg-pro text-canvas">
-                    PRO
-                  </span>
-                ) : (
-                  <span className="px-1.5 py-0.5 rounded-tag text-[11px] font-mono font-semibold bg-free text-white">
-                    FREE
-                  </span>
-                )}
+                <AccessBadge accessType={asset.access_type} />
               </div>
             </div>
 

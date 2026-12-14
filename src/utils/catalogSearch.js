@@ -20,7 +20,7 @@ export function catalogApiPath(filters, { category, subcategory, page = 1 }) {
   return `catalog?${q}`;
 }
 
-// The card shape CatalogLayout draws. A truthy `source` means Poly Haven there
+// The card shape the catalog's AssetCard draws. A truthy `source` means Poly Haven there
 export function toCatalogCard(item) {
   const sub = item.sub_category;
   if (item.source === "polyhaven") {
