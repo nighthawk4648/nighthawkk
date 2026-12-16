@@ -8,10 +8,8 @@ test("yearly bills 10 months for 12", () => {
   assert.deepEqual(PLANS.map((p) => [p.monthly, yearlyPrice(p.monthly)]), [[3, 30], [5, 50], [30, 300]]);
 });
 
-test("exactly one plan is most popular in each billing period", () => {
-  for (const period of ["monthly", "yearly"]) {
-    assert.equal(PLANS.filter((p) => p.popular === period).length, 1);
-  }
+test("PRO is the only most popular plan", () => {
+  assert.deepEqual(PLANS.filter((p) => p.popular).map((p) => p.id), ["pro"]);
 });
 
 test("plan ids are the names the server knows", () => {

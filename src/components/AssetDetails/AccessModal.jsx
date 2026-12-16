@@ -66,9 +66,6 @@ export default function AccessModal({ access, onClose }) {
               <li className="flex items-center gap-2">
                 <span className="text-action font-bold">✓</span> Ad-free browsing across Sketch shaper
               </li>
-              <li className="flex items-center gap-2">
-                <span className="text-action font-bold">✓</span> One model request per month for our library
-              </li>
             </ul>
           </div>
           )}

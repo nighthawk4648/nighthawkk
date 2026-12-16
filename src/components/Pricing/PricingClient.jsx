@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useHydrated } from "@/hooks/useHydrated";
 import { authRequest, startCheckout } from "@/utils/authApi";
 import { hasLivePolar, isAdFree, polarProblem } from "@/utils/membership";
-import { PLANS, REQUEST_NOTE, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
+import { PLANS, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
 import ManageBillingButton from "./ManageBillingButton";
 
 const planButton = (popular) =>
@@ -128,7 +128,7 @@ export default function PricingClient() {
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {PLANS.map((plan) => {
-            const popular = plan.popular === period;
+            const popular = plan.popular;
             const samePlan = live && user.polar.plan === plan.id;
             const current = samePlan && user.polar.period === period;
             return (
@@ -187,8 +187,6 @@ export default function PricingClient() {
             );
           })}
         </div>
-
-        <p className="mt-6 text-center text-xs text-fg-secondary">{REQUEST_NOTE}</p>
 
         {error && (
           <p role="alert" className="mt-6 text-center text-sm text-danger">

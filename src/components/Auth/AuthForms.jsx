@@ -8,7 +8,7 @@ import { FcGoogle } from "react-icons/fc";
 import { SiPatreon } from "react-icons/si";
 import { approveExtension, authRequest, googleStartUrl, patreonStartUrl, PATREON_MANAGE_URL } from "@/utils/authApi";
 import { accountStatus, membershipFacts, membershipKind, planBadge, polarProblem } from "@/utils/membership";
-import { planName, REQUEST_NOTE } from "@/utils/pricing";
+import { planName } from "@/utils/pricing";
 import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
 import { cleanConnectCode, forgetConnect, recallConnectPath, rememberConnect } from "@/utils/extensionConnect";
 import { safeReturnPath } from "@/utils/safeReturnPath";
@@ -657,7 +657,6 @@ function MembershipCard({ user }) {
               </a>
             </p>
           )}
-          {user.plan && <p className="mt-3 text-xs text-fg-secondary">Members can request one model a month. {REQUEST_NOTE}</p>}
         </>
       )}
     </div>
