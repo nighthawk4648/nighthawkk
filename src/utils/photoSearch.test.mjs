@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isAcceptedPhoto, fitSize, selectionBox, toImageRect, groupMatches } from "./photoSearch.js";
+import { isAcceptedPhoto, fitSize, selectionBox, toImageRect, groupMatches, needsSignIn } from "./photoSearch.js";
 
 test("isAcceptedPhoto checks the type, then the size", () => {
   assert.deepEqual(isAcceptedPhoto({ type: "image/heic", size: 1 }), { ok: true });
@@ -44,4 +44,9 @@ test("groupMatches splits close and related and keeps the order", () => {
     related: [items[1], items[3]],
   });
   assert.deepEqual(groupMatches([]), { close: [], related: [] });
+});
+
+test("needsSignIn is true only for a 401", () => {
+  assert.equal(needsSignIn(401), true);
+  for (const status of [429, 0, 503]) assert.equal(needsSignIn(status), false);
 });

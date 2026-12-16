@@ -3,7 +3,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
-import { fitSize, selectionBox, toImageRect, groupMatches } from "@/utils/photoSearch";
+import { fitSize, selectionBox, toImageRect, groupMatches, needsSignIn, SIGN_IN_TO_SEARCH } from "@/utils/photoSearch";
+import { searchImage } from "@/utils/authApi";
 
 const SEARCH_FAILED = "Photo search failed. Please try again.";
 const imageShadow = "drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]";
@@ -67,14 +68,16 @@ function Section({ title, note, matches, onSelect }) {
 
 const pct = (v, total) => `${(v / total) * 100}%`;
 
-// `file` is a photo to search; `message` replaces it with an error (a file we refused before opening it)
-export default function PhotoSearch({ file, message: refused, onBack, onClose, onPick, onSelect }) {
+// `file` is a photo to search; `message` replaces it with an error (a file we refused before opening it).
+// `signIn` makes that error a sign-in prompt
+export default function PhotoSearch({ file, message: refused, signIn, onBack, onClose, onPick, onSelect, onSignIn }) {
   const [photo, setPhoto] = useState(null); // { bitmap, url }
   const [area, setArea] = useState(null); // natural pixels { x, y, w, h }, null = whole photo
   const [status, setStatus] = useState("loading"); // loading | done | error
   const [matches, setMatches] = useState([]);
   const [notInCatalog, setNotInCatalog] = useState(null); // plural name of what the photo shows but we don't sell
   const [message, setMessage] = useState("");
+  const [signInNeeded, setSignInNeeded] = useState(false);
   const [stressHint, setStressHint] = useState(false);
   const abortRef = useRef(null);
   const dragStart = useRef(null);
@@ -101,22 +104,17 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
       // PNG on purpose: JPEG compression changes the matches
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("The photo could not be prepared");
-      const res = await fetch(rect ? "/api/assets/search-image?area=1" : "/api/assets/search-image", {
-        method: "POST",
-        headers: { "Content-Type": "image/png" },
-        body: blob,
-        cache: "no-store",
-        signal: controller.signal,
-      });
-      const json = await res.json().catch(() => null);
+      const res = await searchImage(blob, { area: Boolean(rect), signal: controller.signal });
       if (controller.signal.aborted) return;
-      if (!res.ok || !json?.data) {
-        setMessage(json?.message || SEARCH_FAILED);
+      if (!res.ok) {
+        setSignInNeeded(needsSignIn(res.status));
+        setMessage(res.message || SEARCH_FAILED);
         setStatus("error");
         return;
       }
-      setMatches(json.data.result);
-      setNotInCatalog(json.data.notInCatalog ?? null);
+      setSignInNeeded(false);
+      setMatches(res.data.result);
+      setNotInCatalog(res.data.notInCatalog ?? null);
       setStatus("done");
     } catch (err) {
       if (controller.signal.aborted) return;
@@ -197,7 +195,8 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
 
   // No photo column for a refused file or one the browser could not open
   const showPhoto = !refused && (photo || status !== "error");
-  const error = refused || (status === "error" ? message : "");
+  const mustSignIn = signIn || signInNeeded;
+  const error = mustSignIn ? SIGN_IN_TO_SEARCH : refused || (status === "error" ? message : "");
   const { close, related } = groupMatches(matches);
   const nw = photo?.bitmap.width;
   const nh = photo?.bitmap.height;
@@ -299,10 +298,10 @@ export default function PhotoSearch({ file, message: refused, onBack, onClose, o
               <p className="text-sm text-danger">{error}</p>
               <button
                 type="button"
-                onClick={onPick}
+                onClick={mustSignIn ? onSignIn : onPick}
                 className="text-sm text-fg bg-tint-2 px-4 py-2 rounded-control border border-hairline hover:border-line-strong transition-colors cursor-pointer"
               >
-                Choose another photo
+                {mustSignIn ? "Sign in" : "Choose another photo"}
               </button>
             </div>
           ) : status === "loading" ? (

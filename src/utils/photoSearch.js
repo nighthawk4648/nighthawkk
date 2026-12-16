@@ -1,5 +1,8 @@
 // Pure helpers for searching by photo (used by PhotoSearch.jsx)
 const MAX_PHOTO_BYTES = 25 * 1024 * 1024;
+export const SIGN_IN_TO_SEARCH = "Sign in to search by image.";
+export const needsSignIn = (status) => status === 401;
+
 // A drag shorter than this on either side is a click, not a box
 const MIN_BOX = 24;
 

@@ -1,3 +1,5 @@
+import { toPhotoMatch } from "./catalogCard.js";
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
 // Patreon's own pages: the plans/join page (set up on Patreon) and where a patron manages their plan
@@ -37,3 +39,28 @@ export const openBilling = () => apiRequest("/polar/portal", { body: {} });
 
 // The signed-in visitor connects the SketchUp window that shows this code
 export const approveExtension = (code) => apiRequest("/extension/approve", { body: { code } });
+
+// Search the catalog by photo (a PNG, JPEG or WebP blob); the backend limits it per visitor
+export async function searchImage(blob, { area = false, signal } = {}) {
+  try {
+    const res = await fetch(`${API_BASE_URL}/search/image${area ? "?area=1" : ""}`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": blob.type },
+      body: blob,
+      cache: "no-store",
+      signal,
+    });
+    const json = await res.json().catch(() => null);
+    const out = { ok: res.ok, status: res.status, message: json?.message };
+    if (!res.ok || !Array.isArray(json?.data?.result)) return { ...out, ok: false };
+    const { notInCatalog } = json.data;
+    const data = { result: json.data.result.map(toPhotoMatch) };
+    if (typeof notInCatalog === "string" && notInCatalog) data.notInCatalog = notInCatalog;
+    return { ...out, data };
+  } catch (err) {
+    // PhotoSearch checks signal.aborted, so an abort is not an answer
+    if (err.name === "AbortError") throw err;
+    return { ok: false, status: 0, message: undefined };
+  }
+}

@@ -9,7 +9,7 @@ import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { useAuth } from "@/contexts/AuthContext";
 import { sawWall } from "@/utils/adBlock";
 import { isAdFree } from "@/utils/membership";
-import { isAcceptedPhoto } from "@/utils/photoSearch";
+import { isAcceptedPhoto, SIGN_IN_TO_SEARCH } from "@/utils/photoSearch";
 import PhotoSearch from "./PhotoSearch";
 
 // Module-scope LRU cache: survives unmounts, capped at 40 entries
@@ -42,7 +42,7 @@ export default function SearchModal({
   onClose,
 }) {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, loading: authLoading, openAuth } = useAuth();
   const [query, setQuery] = useState(initialQuery);
   const [answer, setAnswer] = useState({ key: "", data: null }); // the server's last reply
   const [selectedIndex, setSelectedIndex] = useState(-1);
@@ -61,8 +61,9 @@ export default function SearchModal({
 
   const choosePhoto = useCallback((file) => {
     const check = isAcceptedPhoto(file);
-    setPhoto((prev) => ({ ...(check.ok ? { file } : { message: REFUSED[check.reason] }), n: (prev?.n ?? 0) + 1 }));
-  }, []);
+    const shown = !authLoading && !user ? { message: SIGN_IN_TO_SEARCH, signIn: true } : check.ok ? { file } : { message: REFUSED[check.reason] };
+    setPhoto((prev) => ({ ...shown, n: (prev?.n ?? 0) + 1 }));
+  }, [authLoading, user]);
 
   // A pasted image searches; anything else pastes into the input as usual
   useEffect(() => {
@@ -272,10 +273,15 @@ export default function SearchModal({
             key={photo.n}
             file={photo.file}
             message={photo.message}
+            signIn={photo.signIn}
             onBack={() => setPhoto(null)}
             onClose={onClose}
             onPick={() => fileInputRef.current?.click()}
             onSelect={handleSelect}
+            onSignIn={() => {
+              onClose();
+              openAuth("login");
+            }}
           />
         ) : (
           <>
