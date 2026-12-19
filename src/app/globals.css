@@ -318,3 +318,22 @@ html:active-view-transition .site-header {
 .animate-photo-sweep {
   animation: photo-sweep 1.4s ease-in-out infinite alternate;
 }
+
+/* Site numbers: arrowheads on the lines either side of each number; they take the line's colour */
+.sn-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 0 1px 1px;
+}
+.sn-line:first-child::after {
+  left: 0;
+  transform: rotate(45deg);
+}
+.sn-line:last-child::after {
+  right: 0;
+  transform: rotate(225deg);
+}

@@ -1,43 +1,31 @@
 "use client";
 
 import React, { useState } from "react";
-import { EXTENSION_DOWNLOAD_BASELINE, EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
+import { EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
 import Link from "next/link";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
-export default function ExtensionBanner({ initialDownloads = 0 }) {
-  const [downloadCount, setDownloadCount] = useState(
-    EXTENSION_DOWNLOAD_BASELINE + (Number(initialDownloads) || 0),
-  );
+export default function ExtensionBanner() {
   const [isDownloading, setIsDownloading] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   // The link is a real <a download>: the browser downloads the file, this only counts it
   const handleDownload = () => {
     if (isDownloading) return;
-    // 1. Optimistic increment
-    setDownloadCount((prev) => prev + 1);
     setIsDownloading(true);
 
-    // 2. Increment backend counter
+    // 1. Increment backend counter
     if (API_BASE_URL) {
       fetch(`${API_BASE_URL}/extension-downloads/increment`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ extensionName: "MyExtension" }),
         keepalive: true,
-      })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data?.data?.count != null) {
-            setDownloadCount(EXTENSION_DOWNLOAD_BASELINE + data.data.count);
-          }
-        })
-        .catch((err) => console.error("Extension counter error:", err));
+      }).catch((err) => console.error("Extension counter error:", err));
     }
 
-    // 3. Reset download animation state
+    // 2. Reset download animation state
     setTimeout(() => {
       setIsDownloading(false);
     }, 2000);
@@ -96,9 +84,6 @@ export default function ExtensionBanner({ initialDownloads = 0 }) {
                 </span>
                 <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-fg-secondary border border-hairline">
                   SketchUp 2022 &ndash; 2026
-                </span>
-                <span className="glass-panel px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs text-action border border-action-tintLine bg-action-tintBg/80">
-                  {downloadCount.toLocaleString()}+ downloads
                 </span>
               </div>
 
