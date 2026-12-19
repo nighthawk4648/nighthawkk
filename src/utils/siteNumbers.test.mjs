@@ -1,31 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { siteNumbers } from "./siteNumbers.js";
-import { EXTENSION_DOWNLOAD_BASELINE } from "./constants.js";
+import { EXTENSION_DOWNLOAD_BASELINE, START_NUMBERS as START } from "./constants.js";
 
-const stats = { members: 1200, paidMembers: 30, modelDownloads: 5000 };
+const values = (input) => siteNumbers(input).map((c) => c.value);
+const { models, extension } = START.counted;
 
-test("all stats present: four cells in order, total adds the extension downloads", () => {
-  const ext = EXTENSION_DOWNLOAD_BASELINE + 10;
-  assert.deepEqual(siteNumbers({ extensionCount: 10, stats }), [
-    { key: "extension", value: ext, label: "SketchUp extension downloads" },
-    { key: "members", value: 1200, label: "registered members" },
-    { key: "paid", value: 30, label: "paid members" },
-    { key: "total", value: 5000 + ext, label: "total downloaded" },
-  ]);
+test("on the start day the totals are exactly the start numbers", () => {
+  const stats = { newMembers: 0, newPaidMembers: 0, modelDownloads: models };
+  assert.deepEqual(values({ extensionCount: extension, stats }), [EXTENSION_DOWNLOAD_BASELINE + extension, START.members, START.paidMembers, START.downloads]);
 });
 
-test("no stats: only the extension cell remains", () => {
-  const cells = siteNumbers({ extensionCount: 10, stats: null });
-  assert.deepEqual(cells.map((c) => c.key), ["extension"]);
+test("new members, payers and downloads are added on top", () => {
+  const stats = { newMembers: 12, newPaidMembers: 3, modelDownloads: models + 40 };
+  assert.deepEqual(values({ extensionCount: extension + 5, stats }), [EXTENSION_DOWNLOAD_BASELINE + extension + 5, START.members + 12, START.paidMembers + 3, START.downloads + 45]);
 });
 
-test("a zero or non-numeric stat is left out", () => {
-  const cells = siteNumbers({ extensionCount: 0, stats: { members: 0, paidMembers: "30", modelDownloads: 5000 } });
-  assert.deepEqual(cells.map((c) => c.key), ["extension", "total"]);
-});
-
-test("a non-numeric extensionCount counts as 0", () => {
-  assert.equal(siteNumbers({ extensionCount: undefined, stats: null })[0].value, EXTENSION_DOWNLOAD_BASELINE);
-  assert.equal(siteNumbers({ extensionCount: "abc", stats: null })[0].value, EXTENSION_DOWNLOAD_BASELINE);
+test("missing, odd or shrunken counts never push a total below its start", () => {
+  const start = [EXTENSION_DOWNLOAD_BASELINE, START.members, START.paidMembers, START.downloads];
+  assert.deepEqual(values({ extensionCount: undefined, stats: null }), start);
+  assert.deepEqual(values({ extensionCount: "abc", stats: { newMembers: "x", newPaidMembers: -4, modelDownloads: models - 100 } }), start);
 });

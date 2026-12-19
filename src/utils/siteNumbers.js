@@ -1,15 +1,16 @@
-import { EXTENSION_DOWNLOAD_BASELINE } from "./constants.js";
+import { EXTENSION_DOWNLOAD_BASELINE, START_NUMBERS as START } from "./constants.js";
 
-// A stat the backend did not send (or sent as 0) is left out rather than shown as "0"
-const usable = (n) => Number.isFinite(n) && n > 0;
+const count = (n) => (Number.isFinite(Number(n)) ? Math.max(0, Number(n)) : 0);
+// Counted since the start day. Never below 0: a deleted model takes its downloads with it
+const since = (now, then) => Math.max(0, count(now) - then);
 
+// Start totals plus what came after; with the backend down the start totals still show
 export function siteNumbers({ extensionCount, stats }) {
-  const extension = EXTENSION_DOWNLOAD_BASELINE + (Number(extensionCount) || 0);
-  const cells = [{ key: "extension", value: extension, label: "SketchUp extension downloads" }];
-  if (usable(stats?.members)) cells.push({ key: "members", value: stats.members, label: "registered members" });
-  if (usable(stats?.paidMembers)) cells.push({ key: "paid", value: stats.paidMembers, label: "paid members" });
-  if (usable(stats?.modelDownloads)) {
-    cells.push({ key: "total", value: stats.modelDownloads + extension, label: "total downloaded" });
-  }
-  return cells;
+  const newDownloads = since(stats?.modelDownloads, START.counted.models) + since(extensionCount, START.counted.extension);
+  return [
+    { key: "extension", value: EXTENSION_DOWNLOAD_BASELINE + count(extensionCount), label: "SketchUp extension downloads" },
+    { key: "members", value: START.members + count(stats?.newMembers), label: "registered members" },
+    { key: "paid", value: START.paidMembers + count(stats?.newPaidMembers), label: "paid members" },
+    { key: "total", value: START.downloads + newDownloads, label: "total downloaded" },
+  ];
 }
