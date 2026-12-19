@@ -2,27 +2,14 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import useSWR from "swr";
 import SiteNumbers from "@/components/Home/SiteNumbers";
 import { EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
-import { siteNumbers } from "@/utils/siteNumbers";
+import { countExtensionDownload } from "@/hooks/useLiveNumbers";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
-const fetcher = (url) => fetch(url).then((res) => res.json());
-
-const ExtensionPage = ({ initialData, stats }) => {
+const ExtensionPage = ({ downloads, stats }) => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const feedbackTimeoutRef = useRef(null);
-
-  const { data: downloadData, mutate: mutateDownloadData } = useSWR(
-    API_BASE_URL ? `${API_BASE_URL}/extension-downloads/MyExtension` : null,
-    fetcher,
-    {
-      fallbackData: initialData,
-      revalidateOnFocus: false,
-    }
-  );
 
   useEffect(() => {
     return () => {
@@ -35,49 +22,9 @@ const ExtensionPage = ({ initialData, stats }) => {
   // The links are real <a download>: the browser downloads the file, this only counts it
   const handleDownload = () => {
     if (isDownloading) return;
-    // 1. Immediately increment the counter on screen (optimistic UI update)
-    mutateDownloadData(
-      (current) => ({
-        ...current,
-        data: {
-          ...(current?.data || {}),
-          count: (current?.data?.count || 0) + 1,
-        },
-      }),
-      false
-    );
+    countExtensionDownload();
 
-    // 2. Dispatch increment request to backend (keepalive: true)
-    if (API_BASE_URL) {
-      fetch(`${API_BASE_URL}/extension-downloads/increment`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ extensionName: "MyExtension" }),
-        keepalive: true,
-      })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((resData) => {
-          if (resData?.data?.count != null) {
-            mutateDownloadData(
-              (current) => ({
-                ...current,
-                data: {
-                  ...(current?.data || {}),
-                  count: Math.max(current?.data?.count || 0, resData.data.count),
-                },
-              }),
-              false
-            );
-          }
-        })
-        .catch((error) => {
-          console.error("Error incrementing click count:", error);
-        });
-    }
-
-    // 3. Brief visual feedback on button
+    // Brief visual feedback on button
     setIsDownloading(true);
     if (feedbackTimeoutRef.current) {
       clearTimeout(feedbackTimeoutRef.current);
@@ -205,7 +152,8 @@ const ExtensionPage = ({ initialData, stats }) => {
         </div>
 
         <SiteNumbers
-          cells={siteNumbers({ extensionCount: downloadData?.data?.count, stats })}
+          extension={downloads}
+          stats={stats}
           compact
           className="max-w-2xl mx-auto mt-10 sm:mt-12"
         />

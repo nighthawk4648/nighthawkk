@@ -2,9 +2,8 @@
 
 import React, { useState } from "react";
 import { EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
+import { countExtensionDownload } from "@/hooks/useLiveNumbers";
 import Link from "next/link";
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
 export default function ExtensionBanner() {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -15,17 +14,9 @@ export default function ExtensionBanner() {
     if (isDownloading) return;
     setIsDownloading(true);
 
-    // 1. Increment backend counter
-    if (API_BASE_URL) {
-      fetch(`${API_BASE_URL}/extension-downloads/increment`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ extensionName: "MyExtension" }),
-        keepalive: true,
-      }).catch((err) => console.error("Extension counter error:", err));
-    }
+    countExtensionDownload();
 
-    // 2. Reset download animation state
+    // Reset download animation state
     setTimeout(() => {
       setIsDownloading(false);
     }, 2000);

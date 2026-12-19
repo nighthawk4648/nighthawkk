@@ -93,7 +93,7 @@ export default async function Page() {
       <JsonLd data={faqStructuredData} />
       <JsonLd data={softwareStructuredData} />
       <JsonLd data={breadcrumbsSchema} />
-      <Extension initialData={downloadData} stats={stats?.data} />
+      <Extension downloads={downloadData} stats={stats} />
     </>
   );
 }

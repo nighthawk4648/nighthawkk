@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useLiveNumbers } from "@/hooks/useLiveNumbers";
 
 const COUNT_MS = 1100;
 
@@ -15,7 +16,8 @@ const TONES = {
 const fmt = (n) => n.toLocaleString("en-US");
 
 // `className` is the space around the section; the default fits the homepage. `compact` is smaller, without the arrow lines
-export default function SiteNumbers({ cells = [], compact = false, className = "px-4 md:px-[0.5in] mt-2 md:-mt-7" }) {
+export default function SiteNumbers({ extension, stats, compact = false, className = "px-4 md:px-[0.5in] mt-2 md:-mt-7" }) {
+  const cells = useLiveNumbers({ extension, stats });
   const rowRef = useRef(null);
   const [waiting, setWaiting] = useState(false); // lines hidden, numbers at 0, until the row is seen
   const [progress, setProgress] = useState(1); // 0..1, eased

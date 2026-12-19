@@ -8,7 +8,6 @@ import SupportDesk from "@/components/Home/SupportDesk";
 import SupportedBy from "@/components/Shared/SupportedBy/SupportedBy";
 import getData, { getOptional } from "@/utils/getData";
 import { buildPageMetadata } from "@/utils/seo";
-import { siteNumbers } from "@/utils/siteNumbers";
 
 export const metadata = buildPageMetadata({
   title: "Sketch shaper: Free SketchUp 3D Models, Textures & Plugins",
@@ -89,9 +88,7 @@ export default async function Home() {
       <ExtensionBanner />
 
       {/* Site numbers, just under the banner */}
-      <SiteNumbers
-        cells={siteNumbers({ extensionCount: extension?.data?.count, stats: stats?.data })}
-      />
+      <SiteNumbers extension={extension} stats={stats} />
 
       {/* 5. New Assets Feed (Band #0E1611, Segmented Tabs, Responsive CAD Grid) */}
       <NewAssets
