@@ -19,7 +19,8 @@ const TONES = {
 
 const fmt = (n) => n.toLocaleString("en-US");
 
-export default function SiteNumbers({ cells = [] }) {
+// `className` is the space around the section; the default fits the homepage
+export default function SiteNumbers({ cells = [], className = "px-4 md:px-[0.5in] mt-2 md:-mt-7 md:-mb-2" }) {
   const rowRef = useRef(null);
   const [waiting, setWaiting] = useState(false); // lines hidden, numbers at 0, until the row is seen
   const [progress, setProgress] = useState(1); // 0..1, eased
@@ -66,7 +67,7 @@ export default function SiteNumbers({ cells = [] }) {
   return (
     <section
       aria-labelledby="site-numbers-title"
-      className="px-4 md:px-[0.5in] mt-2 md:-mt-7 md:-mb-2 text-fg"
+      className={`${className} text-fg`}
     >
       <h2
         id="site-numbers-title"

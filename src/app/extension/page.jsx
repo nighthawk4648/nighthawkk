@@ -50,7 +50,10 @@ const extensionFaqs = [
 ];
 
 export default async function Page() {
-  const downloadData = await getOptional('extension-downloads/MyExtension');
+  const [downloadData, stats] = await Promise.all([
+    getOptional('extension-downloads/MyExtension'),
+    getOptional('site-stats'),
+  ]);
 
   const faqStructuredData = {
     '@context': 'https://schema.org',
@@ -90,7 +93,7 @@ export default async function Page() {
       <JsonLd data={faqStructuredData} />
       <JsonLd data={softwareStructuredData} />
       <JsonLd data={breadcrumbsSchema} />
-      <Extension initialData={downloadData} />
+      <Extension initialData={downloadData} stats={stats?.data} />
     </>
   );
 }

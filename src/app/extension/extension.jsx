@@ -3,12 +3,14 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import useSWR from "swr";
-import { EXTENSION_DOWNLOAD_BASELINE, EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
+import SiteNumbers from "@/components/Home/SiteNumbers";
+import { EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
+import { siteNumbers } from "@/utils/siteNumbers";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 const fetcher = (url) => fetch(url).then((res) => res.json());
 
-const ExtensionPage = ({ initialData }) => {
+const ExtensionPage = ({ initialData, stats }) => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const feedbackTimeoutRef = useRef(null);
@@ -29,9 +31,6 @@ const ExtensionPage = ({ initialData }) => {
       }
     };
   }, []);
-
-  const totalDownloads =
-    EXTENSION_DOWNLOAD_BASELINE + (downloadData?.data?.count || 0);
 
   // The links are real <a download>: the browser downloads the file, this only counts it
   const handleDownload = () => {
@@ -205,7 +204,12 @@ const ExtensionPage = ({ initialData }) => {
           </a>
         </div>
 
-        {/* Minimalist Telemetry Strip (Exact downloads count with no plus sign) */}
+        <SiteNumbers
+          cells={siteNumbers({ extensionCount: downloadData?.data?.count, stats })}
+          className="mt-10 sm:mt-12"
+        />
+
+        {/* Minimalist Telemetry Strip */}
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-mono text-fg-secondary mt-10 sm:mt-12 pt-6 sm:pt-7 border-t border-line/40 max-w-2xl mx-auto">
           <span>
             Version <span className="text-fg font-medium">{EXTENSION_VERSION}</span>
@@ -213,13 +217,6 @@ const ExtensionPage = ({ initialData }) => {
           <span className="text-line-strong hidden sm:inline">&bull;</span>
           <span>
             SketchUp <span className="text-fg font-medium">2022&ndash;2026</span>
-          </span>
-          <span className="text-line-strong hidden sm:inline">&bull;</span>
-          <span>
-            <strong className="text-action font-semibold">
-              {totalDownloads.toLocaleString()}
-            </strong>{" "}
-            downloads
           </span>
         </div>
       </section>
