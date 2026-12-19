@@ -206,7 +206,8 @@ const ExtensionPage = ({ initialData, stats }) => {
 
         <SiteNumbers
           cells={siteNumbers({ extensionCount: downloadData?.data?.count, stats })}
-          className="mt-10 sm:mt-12"
+          compact
+          className="max-w-2xl mx-auto mt-10 sm:mt-12"
         />
 
         {/* Minimalist Telemetry Strip */}
