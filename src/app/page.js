@@ -22,7 +22,7 @@ export default async function Home() {
   const categoriesPromise = getData("categories/nav");
   const latestAssetsPromise = getData("assets/pages?page=1&limit=18&order=desc");
   const extensionPromise = getOptional("extension-downloads/MyExtension");
-  const statsPromise = getOptional("site-stats", { revalidate: 3600 });
+  const statsPromise = getOptional("site-stats");
   const blogsPromise = getData("blogs");
   const supportedByPromise = getData("supportedby");
 
