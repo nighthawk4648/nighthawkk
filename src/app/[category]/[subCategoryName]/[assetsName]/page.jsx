@@ -2,11 +2,12 @@ export const revalidate = 300;
 
 import { cache } from "react";
 import AssetDetails from "@/components/AssetDetails/AssetDetails";
-import { notFound, redirect, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import getData from "@/utils/getData";
 import { buildPageMetadata, cleanText } from "@/utils/seo";
 import { validateAsset, notFoundMeta, safeDecode } from "@/utils/validateSlug";
 import buildAssetPath from "@/utils/buildAssetPath";
+import { categoryPath, subCategoryPath } from "@/utils/paths";
 import { subCategoryOwnItems } from "@/utils/catalogSearch";
 import {
   describeTexture,
@@ -23,18 +24,11 @@ import {
   generateBreadcrumbSchema,
 } from "@/utils/schema";
 
-// Single constant flag to toggle between 307 (temporary, safe during slug stabilization) and 308 (permanent SEO)
-const USE_PERMANENT_REDIRECT =
-  process.env.NEXT_PUBLIC_USE_PERMANENT_REDIRECT === "true";
-
+// 308: tells Google to replace the old address with the current one
 function executeRedirect(targetUrl, searchParamsObj = {}) {
   const qs = new URLSearchParams(searchParamsObj).toString();
   const destination = qs ? `${targetUrl}?${qs}` : targetUrl;
-  if (USE_PERMANENT_REDIRECT) {
-    permanentRedirect(destination);
-  } else {
-    redirect(destination);
-  }
+  permanentRedirect(destination);
 }
 
 // Poly Haven textures live under the Textures category. Own assets end in -<id>, so this never matches one
@@ -156,11 +150,13 @@ const Page = async ({ params, searchParams }) => {
 
   const breadcrumbsSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
-    { name: cat?.name || "Models", url: `/${category}` },
-    {
-      name: subCategory?.name || "Category",
-      url: `/${category}/${subCategoryName}`,
-    },
+    // The list pages carry an id (/textures-4); this page's own address does not, and /textures is a 404
+    ...(cat
+      ? [
+          { name: cat.name, url: categoryPath(cat) },
+          { name: subCategory.name, url: subCategoryPath(cat, subCategory) },
+        ]
+      : []),
     { name: asset.name, url: canonicalPath },
   ]);
 

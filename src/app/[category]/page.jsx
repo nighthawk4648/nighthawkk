@@ -18,6 +18,7 @@ import {
   hasActiveFilters,
   catalogHref,
   buildCatalogMetadata,
+  listLabel,
 } from "@/utils/catalogPagination";
 
 export async function generateMetadata({ params, searchParams }) {
@@ -33,10 +34,10 @@ export async function generateMetadata({ params, searchParams }) {
 
   const catData = categoryData.data;
   const catName = catData?.name || "Models";
-  const baseTitle = catData?.meta_title || `${catName} 3D Models`;
+  const baseTitle = catData?.meta_title || listLabel(catName);
   const baseDesc =
     catData?.meta_description ||
-    `Download free and PRO ${catName} 3D models for SketchUp.`;
+    `Download free and PRO ${listLabel(catName)} for SketchUp.`;
 
   return buildCatalogMetadata({
     pathname: `/${category}`,
@@ -85,10 +86,10 @@ const Page = async ({ params, searchParams }) => {
   ]);
 
   const collectionSchema = generateCollectionSchema({
-    name: `${catName} 3D Models for SketchUp`,
+    name: `${listLabel(catName)} for SketchUp`,
     description:
       categoryData.data.meta_description ||
-      `Explore and download curated ${catName} 3D models for SketchUp.`,
+      `Explore and download curated ${listLabel(catName)} for SketchUp.`,
     pathname: `/${category}`,
     items: paginatedAssets.map((asset) => ({
       name: asset.name,

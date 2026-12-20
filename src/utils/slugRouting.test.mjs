@@ -140,7 +140,7 @@ describe("Frontend Slug Routing, Self-Healing URLs & Canonicalization", () => {
         decodedAsset === canonicalParts[2];
 
       if (!isMatch) {
-        return { status: 307, redirectUrl: canonicalPath };
+        return { status: 308, redirectUrl: canonicalPath };
       }
 
       return { status: 200, canonicalPath };
@@ -148,13 +148,13 @@ describe("Frontend Slug Routing, Self-Healing URLs & Canonicalization", () => {
 
     it("renamed asset redirects old slug to new canonical slug (Self-Healing)", () => {
       const res = computeRedirect("furniture", "table", "hello-ellow-6", liveAsset);
-      assert.equal(res.status, 307);
+      assert.equal(res.status, 308);
       assert.equal(res.redirectUrl, "/furniture/table/pokemon-yellow-6");
     });
 
     it("renamed parent category redirects old category slug to new canonical", () => {
       const res = computeRedirect("old-furniture", "table", "pokemon-yellow-6", liveAsset);
-      assert.equal(res.status, 307);
+      assert.equal(res.status, 308);
       assert.equal(res.redirectUrl, "/furniture/table/pokemon-yellow-6");
     });
 
@@ -169,13 +169,13 @@ describe("Frontend Slug Routing, Self-Healing URLs & Canonicalization", () => {
         },
       };
       const res = computeRedirect("furniture", "table", "pokemon-yellow-6", movedAsset);
-      assert.equal(res.status, 307);
+      assert.equal(res.status, 308);
       assert.equal(res.redirectUrl, "/furniture/office-desks/pokemon-yellow-6");
     });
 
     it("case-variant URL redirects to canonical lowercase URL", () => {
       const res = computeRedirect("FURNITURE", "Table", "POKEMON-YELLOW-6", liveAsset);
-      assert.equal(res.status, 307);
+      assert.equal(res.status, 308);
       assert.equal(res.redirectUrl, "/furniture/table/pokemon-yellow-6");
     });
 
@@ -188,7 +188,7 @@ describe("Frontend Slug Routing, Self-Healing URLs & Canonicalization", () => {
     it("rename-back scenario: renaming back to original slug produces clean deterministic URL without loops", () => {
       const revertedAsset = { ...liveAsset, slug: "hello-ellow" };
       const res = computeRedirect("furniture", "table", "pokemon-yellow-6", revertedAsset);
-      assert.equal(res.status, 307);
+      assert.equal(res.status, 308);
       assert.equal(res.redirectUrl, "/furniture/table/hello-ellow-6");
 
       // Verify the reverted URL now matches 200

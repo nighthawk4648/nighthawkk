@@ -18,6 +18,7 @@ import {
   hasActiveFilters,
   catalogHref,
   buildCatalogMetadata,
+  listLabel,
 } from "@/utils/catalogPagination";
 
 export async function generateMetadata({ params, searchParams }) {
@@ -32,11 +33,11 @@ export async function generateMetadata({ params, searchParams }) {
   const filtersActive = hasActiveFilters(activeFilters);
 
   const subData = result.subCategoryData?.data;
-  const subName = subData?.name || "Models";
-  const baseTitle = subData?.meta_title || `${subName} 3D Models`;
+  const label = listLabel(subData?.name || "Models", result.categoryData?.data?.name);
+  const baseTitle = subData?.meta_title || label;
   const baseDesc =
     subData?.meta_description ||
-    `Download free and PRO ${subName} 3D models for SketchUp.`;
+    `Download free and PRO ${label} for SketchUp.`;
 
   return buildCatalogMetadata({
     pathname: `/${category}/${subCategoryName}`,
@@ -93,11 +94,12 @@ const Page = async ({ params, searchParams }) => {
     { name: subName, url: `/${category}/${subCategoryName}` },
   ]);
 
+  const label = listLabel(subName, catName);
   const collectionSchema = generateCollectionSchema({
-    name: `${subName} 3D Models - ${catName}`,
+    name: `${label} - ${catName}`,
     description:
       result.subCategoryData?.data?.meta_description ||
-      `Download free and PRO ${subName} 3D models for SketchUp.`,
+      `Download free and PRO ${label} for SketchUp.`,
     pathname: `/${category}/${subCategoryName}`,
     items: paginatedAssets.map((asset) => ({
       name: asset.name,

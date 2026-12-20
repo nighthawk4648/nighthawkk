@@ -139,6 +139,10 @@ export function getOgImageUrl(image) {
   return url.toString();
 }
 
+// "Bed models | Sketch shaper" -> "Bed models": the layout adds the brand to every title
+export const stripBrand = (title) =>
+  title.replace(/\s*(?:\||-|–|—)\s*Sketch\s?Shaper(?:\s+Blog)?\s*$/i, "").trim();
+
 export function buildPageMetadata({
   title,
   description,
@@ -157,7 +161,7 @@ export function buildPageMetadata({
   const canonical = buildCanonicalUrl(pathname, searchParams, { preservePage });
   const cleanedTitle = cleanText(title, 200) || "Sketch shaper";
   const cleanTitle =
-    cleanedTitle.replace(/\s*(?:\||-|–|—)\s*Sketch\s?Shaper(?:\s+Blog)?$/i, "").trim() ||
+    stripBrand(cleanedTitle) ||
     "Sketch shaper";
   const cleanDescription =
     cleanText(description, 160) || DEFAULT_DESCRIPTION;

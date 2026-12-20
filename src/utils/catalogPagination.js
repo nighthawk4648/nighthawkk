@@ -1,4 +1,4 @@
-import { buildPageMetadata } from "./seo.js";
+import { buildPageMetadata, stripBrand } from "./seo.js";
 
 export const ITEMS_PER_PAGE = 21;
 
@@ -174,6 +174,16 @@ export function filterAndSortAssets(
   return result;
 }
 
+// Fallback name for a list page: "Stones Textures", "Chairs 3D Models". The kind comes from the parent category
+export function listLabel(name, categoryName = name) {
+  const [kind, said] = /texture/i.test(categoryName)
+    ? ["Textures", /texture|material/i]
+    : /plugin/i.test(categoryName)
+      ? ["Plugins", /plugin/i]
+      : ["3D Models", /3d model/i];
+  return said.test(name) ? name : `${name} ${kind}`;
+}
+
 export function buildCatalogMetadata({
   pathname,
   baseTitle,
@@ -183,7 +193,7 @@ export function buildCatalogMetadata({
   hasFilters = false,
 }) {
   const pageSuffix = page > 1 ? ` - Page ${page}` : "";
-  const title = `${baseTitle || "3D Models"}${pageSuffix}`;
+  const title = `${stripBrand(baseTitle || "") || "3D Models"}${pageSuffix}`; // before "- Page 2", or the brand shows twice
   const description = `${baseDesc || "Download 3D models for SketchUp."}${pageSuffix}`;
 
   return {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveActiveFilters, hasActiveFilters, catalogHref, facetOptions, pageList, adSlots } from "./catalogPagination.js";
+import { buildCatalogMetadata, listLabel, resolveActiveFilters, hasActiveFilters, catalogHref, facetOptions, pageList, adSlots } from "./catalogPagination.js";
 
 test("resolveActiveFilters gives the defaults", () => {
   assert.deepEqual(resolveActiveFilters(), { search: "", access: "all", material: "", style: "", sort: "newest" });
@@ -101,4 +101,22 @@ test("adSlots picks a pattern per page and drops slots past the last card", () =
   assert.deepEqual(adSlots(7, 24), adSlots(1, 24));
   assert.equal(adSlots(1, 5).size, 0);
   assert.deepEqual(adSlots(1, 12), new Set([2]));
+});
+
+test("a list title that already ends in the brand does not repeat it on later pages", () => {
+  const title = (baseTitle, page) => buildCatalogMetadata({ pathname: "/textures-4", baseTitle, page }).title;
+  assert.equal(title("Seamless PBR | Sketch shaper", 1), "Seamless PBR");
+  assert.equal(title("Seamless PBR | Sketch shaper", 20), "Seamless PBR - Page 20");
+  assert.equal(title("Free bed models -Sketch shaper", 2), "Free bed models - Page 2");
+  assert.equal(title("Wood | SketchShaper", 4), "Wood - Page 4");
+  assert.equal(title("", 2), "3D Models - Page 2");
+});
+
+test("the fallback list name says what the category holds", () => {
+  assert.equal(listLabel("Stones", "Textures"), "Stones Textures");
+  assert.equal(listLabel("Vray Materials", "Textures"), "Vray Materials");
+  assert.equal(listLabel("Chairs", "Sketchup 3D models"), "Chairs 3D Models");
+  assert.equal(listLabel("SketchUp Free plugins", "Sketchup plugins"), "SketchUp Free plugins");
+  assert.equal(listLabel("Textures"), "Textures");
+  assert.equal(listLabel("Models", undefined), "Models 3D Models");
 });

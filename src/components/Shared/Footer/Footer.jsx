@@ -130,6 +130,14 @@ const Footer = ({ categories = [], footerPages = [], socials = [] }) => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/rbzconverter"
+                  className="text-sm text-fg-secondary hover:text-action transition-colors inline-block"
+                >
+                  ZIP to RBZ Converter
+                </Link>
+              </li>
             </ul>
           </div>
 

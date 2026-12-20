@@ -167,7 +167,8 @@ export function SignInPanel({ next, modal = false, onSwitch, onDone, urlError })
           {busy ? "Signing in..." : "Sign in"}
         </button>
         <div className="text-right text-xs">
-          <Link href="/forgot-password" className={linkClass}>Forgot your password?</Link>
+          {/* In the popup, close it so it does not cover the page */}
+          <Link href="/forgot-password" onClick={modal ? onDone : undefined} className={linkClass}>Forgot your password?</Link>
         </div>
       </form>
     </Panel>
@@ -649,11 +650,11 @@ function MembershipCard({ user }) {
             )}
             {user.plan && <Link href="/contact" className={secondaryBtn}>Request a model &rarr;</Link>}
           </div>
-          {/* Patreon only for patrons: someone who pays on our site never needs it */}
-          {(user.patreonLinked || (kind === "free" && !user.polar)) && (
+          {/* For patrons who have not connected yet; connected ones can refresh from the PRO download pop-up */}
+          {kind === "free" && !user.polar && !user.patreonLinked && (
             <p className="mt-3 text-xs">
               <a href={patreonStartUrl("/account")} className={linkClass}>
-                {user.patreonLinked ? "Refresh Patreon status" : "Already a patron? Connect Patreon"} &rarr;
+                Already a patron? Connect Patreon &rarr;
               </a>
             </p>
           )}

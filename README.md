@@ -26,7 +26,6 @@ For a local API, the addresses are `http://localhost:5000/api` and `http://local
 | `REVALIDATION_SECRET` | in production | Lets the API refresh cached pages after an admin edit; must equal the API's `REVALIDATION_SECRET` |
 | `NEXT_PUBLIC_ENABLE_ADSENSE` | no | `true` loads real ads outside production |
 | `NEXT_PUBLIC_ADBLOCK_WALL` | no | `off` turns the ad-block wall off |
-| `NEXT_PUBLIC_USE_PERMANENT_REDIRECT` | no | `true` fixes old model URLs with a 308 instead of a 307 |
 
 ## Scripts
 

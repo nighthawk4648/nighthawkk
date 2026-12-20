@@ -547,16 +547,13 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               Become a member
                             </Link>
                           )}
-                          {/* Patreon only for patrons: someone who pays on our site never needs it */}
-                          {(siteUser.patreonLinked || (kind === "free" && !siteUser.polar)) && (
+                          {/* For patrons who have not connected yet; connected ones can refresh from the PRO download pop-up */}
+                          {kind === "free" && !siteUser.polar && !siteUser.patreonLinked && (
                             <a
                               href={patreonStartUrl(pathname)}
                               className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                             >
-                              {siteUser.patreonLinked
-                                ? "Refresh Patreon status"
-                                : "Already a patron? Connect Patreon"}{" "}
-                              &rarr;
+                              Already a patron? Connect Patreon &rarr;
                             </a>
                           )}
                         </>

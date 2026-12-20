@@ -29,7 +29,7 @@ src/
 │   ├── [category]/                       # Category listing route (/[category-slug]-[id])
 │   │   ├── [subCategoryName]/            # Subcategory listing (/[category]/[subcategory-slug]-[id])
 │   │   │   ├── [assetsName]/             # Canonical 3-tier asset detail route
-│   │   │   │   └── page.jsx              # Self-healing asset page (307 redirect + canonical meta)
+│   │   │   │   └── page.jsx              # Self-healing asset page (308 redirect + canonical meta)
 │   │   │   └── page.jsx
 │   │   └── page.jsx
 │   ├── api/                              # Next.js server route handlers
@@ -84,10 +84,10 @@ All asset detail URLs MUST follow the strict 3-tier structure:
    - Slugs fall back to `slugify(name)`.
    - Any slug that reduces to an empty string (e.g. non-Latin scripts, emojis, or symbols) MUST fall back to `"category"`, `"subcategory"`, or `"asset"`.
 
-4. **Self-Healing 307 Redirects:**
-   - If an asset ID exists, any mismatch in slug, category, subcategory, or letter casing automatically triggers a **307 Temporary Redirect** to the canonical path in `validateSlug.js` and `page.jsx`.
+4. **Self-Healing 308 Redirects:**
+   - If an asset ID exists, any mismatch in slug, category, subcategory, or letter casing automatically triggers a **308 Permanent Redirect** to the canonical path in `validateSlug.js` and `page.jsx`.
    - Query strings (e.g. `?ref=catalog&sort=price`) MUST be preserved during redirect via `new URLSearchParams`.
-   - 307 Temporary Redirects are the default to avoid browser redirect lock-in while slugs stabilize. A 308 permanent redirect is enabled via `NEXT_PUBLIC_USE_PERMANENT_REDIRECT=true`.
+   - The redirect is permanent so Google replaces old addresses. Browsers remember it, so avoid renaming a slug back and forth.
 
 5. **Safe URL Decoding:**
    - Always wrap `decodeURIComponent` in `safeDecode()`. Malformed percent-encoded sequences (e.g. `%E0%A4%A`) must produce a clean HTTP 404, never a 500 crash.

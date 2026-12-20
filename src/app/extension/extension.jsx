@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import SiteNumbers from "@/components/Home/SiteNumbers";
 import { EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
 import { countExtensionDownload } from "@/hooks/useLiveNumbers";
@@ -421,6 +422,13 @@ const ExtensionPage = ({ downloads, stats }) => {
             </div>
           </div>
         </div>
+
+        <p className="mt-8 text-center text-sm text-fg-secondary font-sans">
+          Have another plugin as a .zip?{" "}
+          <Link href="/rbzconverter" className="text-action hover:underline">
+            Turn it into an .rbz with our free converter &rarr;
+          </Link>
+        </p>
       </section>
 
       {/* 5. ARCHITECTURAL FAQ & SPECS MATRIX (Smooth 300ms transitions & SEO schema aligned) */}
