@@ -14,7 +14,7 @@ export default function BlogHorizontalAd({
   const { user, loading } = useAuth();
   const isPatron = isAdFree(user);
 
-  // Ad-free experience for Patreon supporters (renders fallback or null)
+  // Ad-free experience for paying members (renders fallback or null)
   if (!loading && isPatron) {
     return fallback;
   }

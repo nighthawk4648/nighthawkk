@@ -1,11 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PLANS, nextCheckDelay, planName, yearlyPrice, yearlyFullPrice } from "./pricing.js";
+import { PLANS, halfPrice, nextCheckDelay, planName, yearlyPrice, yearlyFullPrice } from "./pricing.js";
 
 test("yearly bills 10 months for 12", () => {
   assert.equal(yearlyFullPrice(3), 36);
   assert.equal(yearlyPrice(3), 30);
   assert.deepEqual(PLANS.map((p) => [p.monthly, yearlyPrice(p.monthly)]), [[3, 30], [5, 50], [30, 300]]);
+});
+
+test("the sale halves every price", () => {
+  assert.deepEqual(PLANS.map((p) => [halfPrice(p.monthly), halfPrice(yearlyPrice(p.monthly))]), [["1.50", "15"], ["2.50", "25"], ["15", "150"]]);
 });
 
 test("PRO is the only most popular plan", () => {

@@ -15,6 +15,7 @@ const LONG_LIVED = [
   "pages",
   "supportedby",
   "sliders",
+  "polar/offer", // in the layout: a shorter time would rebuild every page that often
 ];
 
 // "<resource>/<id>" also gets a per-item tag, e.g. assets/15 -> asset-15

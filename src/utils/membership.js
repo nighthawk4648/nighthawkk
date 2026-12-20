@@ -5,19 +5,19 @@ import { planName } from "./pricing.js";
 export const isAdFree = (user) => Boolean(user && (user.adFree ?? user.isPro));
 
 // What kind of access a signed-in visitor has, from the fields /api/auth/me returns: "blocked" (an admin paused PRO),
-// "manual" (PRO set by hand), "polar" (PRO bought on our Pricing page), "patreon" (active patron),
+// "manual" (PRO set by hand), "polar" (PRO bought on our Pricing page), "member" (PRO from anywhere else),
 // "adfree" (paying tier without PRO models) or "free"
 export function membershipKind(user) {
   if (!user) return "free";
   if (user.proSource === "blocked") return "blocked";
   if (user.isPro && user.proSource === "manual") return "manual";
   if (user.isPro && user.proSource === "polar") return "polar";
-  if (user.isPro) return "patreon";
+  if (user.isPro) return "member";
   if (isAdFree(user)) return "adfree";
   return "free";
 }
 
-// The badge next to the name: the highest plan from any source (Patreon, Polar or set by hand).
+// The badge next to the name: the highest plan from any source (Polar or set by hand).
 // An older server sends no plan; then PRO / ad-free decide, as before.
 const BADGES = { sponsor: "SPONSOR", pro: "PRO", early_access: "AD-FREE" };
 export function planBadge(user) {
@@ -74,9 +74,6 @@ export function membershipFacts(user) {
   }
   if (user.proSource === "manual") {
     return [{ label: "Access until", value: dayText(user.proUntil) || "No end date" }, { label: "Granted by", value: "Sketch shaper team" }];
-  }
-  if (user.proSource === "patreon") {
-    return [{ label: "Paid via", value: "Patreon" }, user.membershipTier && { label: "Tier", value: user.membershipTier }].filter(Boolean);
   }
   return polarProblem(user) ? [billing, card].filter(Boolean) : [];
 }

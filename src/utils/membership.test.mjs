@@ -5,14 +5,13 @@ import { accountStatus, dayText, hasLivePolar, isAdFree, membershipKind, planBad
 test("tells blocked, manual, patron and free visitors apart", () => {
   assert.equal(membershipKind(null), "free");
   assert.equal(membershipKind({ isPro: false, proSource: null }), "free");
-  assert.equal(membershipKind({ isPro: true, proSource: "patreon" }), "patreon");
+  assert.equal(membershipKind({ isPro: true, proSource: "other" }), "member");
   assert.equal(membershipKind({ isPro: true, proSource: "manual" }), "manual");
-  // A blocked patron is blocked even though Patreon says they pledge
-  assert.equal(membershipKind({ isPro: false, proSource: "blocked", patreonLinked: true }), "blocked");
+  assert.equal(membershipKind({ isPro: false, proSource: "blocked" }), "blocked");
 });
 
-test("older server answers without proSource still count as patron or free", () => {
-  assert.equal(membershipKind({ isPro: true }), "patreon");
+test("older server answers without proSource still count as member or free", () => {
+  assert.equal(membershipKind({ isPro: true }), "member");
   assert.equal(membershipKind({ isPro: false }), "free");
 });
 
@@ -24,7 +23,7 @@ test("writes the end date, or says there is none", () => {
 });
 
 test("Early Access members are ad-free without PRO; older server answers fall back to PRO", () => {
-  const early = { isPro: false, adFree: true, proSource: "patreon", membershipTier: "Early Access" };
+  const early = { isPro: false, adFree: true, proSource: "manual", membershipTier: "Early Access" };
   assert.equal(membershipKind(early), "adfree");
   assert.equal(isAdFree(early), true);
   assert.equal(isAdFree({ isPro: true }), true);
@@ -52,7 +51,7 @@ test("the plan line names the plan, its period and the date", () => {
 
 test("the badge shows the highest plan from any source; older servers fall back to PRO / ad-free", () => {
   assert.equal(planBadge({ isPro: true, adFree: true, proSource: "polar", plan: "sponsor" }), "SPONSOR");
-  assert.equal(planBadge({ isPro: true, adFree: true, proSource: "patreon", plan: "sponsor" }), "SPONSOR");
+  assert.equal(planBadge({ isPro: true, adFree: true, proSource: "manual", plan: "sponsor" }), "SPONSOR");
   assert.equal(planBadge({ isPro: true, adFree: true, proSource: "manual", plan: "pro" }), "PRO");
   assert.equal(planBadge({ isPro: false, adFree: true, proSource: "polar", plan: "early_access" }), "AD-FREE");
   assert.equal(planBadge({ isPro: false, adFree: false, proSource: null, plan: null }), null);
@@ -81,7 +80,7 @@ test("the status chip follows blocked, payment problem, cancelled, active", () =
   assert.deepEqual(accountStatus({ plan: "pro", polar: { status: "past_due" } }), { label: "Payment problem", tone: "danger" });
   assert.deepEqual(accountStatus({ plan: "pro", polar: { status: "active", cancelsAtPeriodEnd: true } }), { label: "Cancelled", tone: "warn" });
   assert.deepEqual(accountStatus({ plan: "pro", polar: { status: "active", cancelsAtPeriodEnd: false } }), { label: "Active", tone: "ok" });
-  assert.deepEqual(accountStatus({ plan: "early_access", proSource: "patreon" }), { label: "Active", tone: "ok" });
+  assert.deepEqual(accountStatus({ plan: "early_access", proSource: "manual" }), { label: "Active", tone: "ok" });
   assert.equal(accountStatus({ plan: null }), null);
   assert.equal(accountStatus(null), null);
 });
@@ -99,11 +98,6 @@ test("the account facts depend on where the plan comes from", () => {
     { label: "Granted by", value: "Sketch shaper team" },
   ]);
   assert.equal(membershipFacts({ proSource: "manual", proUntil: null })[0].value, "No end date");
-  assert.deepEqual(membershipFacts({ proSource: "patreon", membershipTier: "Pro" }), [
-    { label: "Paid via", value: "Patreon" },
-    { label: "Tier", value: "Pro" },
-  ]);
-  assert.deepEqual(membershipFacts({ proSource: "patreon", membershipTier: "" }), [{ label: "Paid via", value: "Patreon" }]);
   assert.deepEqual(membershipFacts({ polar: { status: "past_due", period: "monthly" } }), [
     { label: "Billing", value: "Monthly" },
     { label: "Paid via", value: "Card (Polar)" },

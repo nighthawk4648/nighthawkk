@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
 import { useAuth } from "@/contexts/AuthContext";
 import Link from "next/link";
-import { patreonStartUrl } from "@/utils/authApi";
 import { isAdFree } from "@/utils/membership";
 import {
   adBlockReason,
@@ -219,11 +218,7 @@ export default function AdBlockWall() {
           >
             Go ad-free
           </Link>
-          {user ? (
-            <a href={patreonStartUrl(pathname)} className="py-1 text-center font-mono text-xs text-action hover:underline">
-              Already a patron? Connect your Patreon
-            </a>
-          ) : (
+          {!user && (
             <button
               type="button"
               onClick={() => openAuth("login")}

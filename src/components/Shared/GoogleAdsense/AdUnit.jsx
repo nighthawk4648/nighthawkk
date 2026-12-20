@@ -35,7 +35,7 @@ export function loadAdScript() {
 
 /**
  * Consolidated Google AdSense Unit
- * Handles client mounting, Patreon ad-free bypass with loading guard,
+ * Handles client mounting, ad-free member bypass with loading guard,
  * AdSense script pushes, and clean glass framing.
  */
 export default function AdUnit({

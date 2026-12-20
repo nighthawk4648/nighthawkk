@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { patreonStartUrl, PATREON_MANAGE_URL } from "@/utils/authApi";
 import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
 
 export default function AccessModal({ access, onClose }) {
-  const { user, signOut, openAuth, isAuthenticated, isBlocked, isAdFreeOnly, upgradesOnPatreon, paymentProblem, freeLimit } = access;
+  const { user, signOut, openAuth, isAuthenticated, isBlocked, isAdFreeOnly, paymentProblem, freeLimit } = access;
   // Where to come back to after signing in
   const here = typeof window !== "undefined" ? window.location.pathname + window.location.search : "/";
 
@@ -81,16 +80,7 @@ export default function AccessModal({ access, onClose }) {
               </Link>
             ) : isAuthenticated ? (
               <>
-                {upgradesOnPatreon ? (
-                  <a
-                    href={PATREON_MANAGE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full bg-member hover:bg-member-hover text-white font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all"
-                  >
-                    <span>Upgrade on Patreon</span>
-                  </a>
-                ) : paymentProblem ? (
+                {paymentProblem ? (
                   <ManageBillingButton className="w-full bg-action hover:bg-action-hover text-canvas font-mono text-xs uppercase tracking-wide font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2 transition-all cursor-pointer" />
                 ) : (
                   <Link
@@ -100,17 +90,6 @@ export default function AccessModal({ access, onClose }) {
                   >
                     <span>See plans</span>
                   </Link>
-                )}
-                {/* Patreon only for patrons: someone who pays on our site never needs it */}
-                {(user.patreonLinked || (!isAdFreeOnly && !user.polar)) && (
-                  <a
-                    href={patreonStartUrl(here)}
-                    className="text-center text-xs font-mono text-action hover:underline py-1"
-                  >
-                    {user.patreonLinked
-                      ? `Just ${isAdFreeOnly ? "upgraded" : "joined"} on Patreon? Refresh my Patreon status`
-                      : "Already a patron? Connect your Patreon"}
-                  </a>
                 )}
               </>
             ) : (

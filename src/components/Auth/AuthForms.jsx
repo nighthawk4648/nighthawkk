@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { FcGoogle } from "react-icons/fc";
-import { SiPatreon } from "react-icons/si";
-import { approveExtension, authRequest, googleStartUrl, patreonStartUrl, PATREON_MANAGE_URL } from "@/utils/authApi";
+import { approveExtension, authRequest, googleStartUrl } from "@/utils/authApi";
 import { accountStatus, membershipFacts, membershipKind, planBadge, polarProblem } from "@/utils/membership";
 import { planName } from "@/utils/pricing";
 import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
@@ -22,7 +21,7 @@ const socialClass =
 const linkClass = "text-action hover:underline";
 const checkboxClass = "mt-0.5 h-4 w-4 cursor-pointer accent-action disabled:cursor-not-allowed";
 
-// Reasons the backend sends back after a Google or Patreon sign-in did not finish (/login?error=...)
+// Reasons the backend sends back after a Google sign-in did not finish (/login?error=...)
 const PROVIDER_ERRORS = {
   google_denied: "Google sign-in was cancelled.",
   google_failed: "Google sign-in did not work. Please try again.",
@@ -30,11 +29,6 @@ const PROVIDER_ERRORS = {
   google_in_use: "That Google account is already connected to a different account.",
   google_no_email: "Google did not share your email address. Please allow email access and try again.",
   google_unavailable: "Google sign-in is not available right now. Please use another option.",
-  patreon_denied: "Patreon sign-in was cancelled.",
-  patreon_failed: "Patreon sign-in did not work. Please try again.",
-  patreon_email_unverified: "Your Patreon email is not verified. Verify it on Patreon, or sign in with your email and password.",
-  patreon_in_use: "That Patreon account is already connected to a different account.",
-  patreon_no_email: "Patreon did not share your email address. Please allow email access and try again.",
 };
 
 // Page layout (used by /login, /signup and the email-link pages)
@@ -101,16 +95,13 @@ function useSubmit(action) {
   return { busy, error, submit };
 }
 
-// Google, Patreon, then "or": the same for signing in and signing up (each creates the account when it is new)
+// Google, then "or": the same for signing in and signing up (it creates the account when it is new)
 function SocialOptions({ next }) {
   return (
     <>
       <div className="space-y-3">
         <a href={googleStartUrl(next)} className={socialClass}>
           <FcGoogle className="h-5 w-5" /> Continue with Google
-        </a>
-        <a href={patreonStartUrl(next)} className={socialClass}>
-          <SiPatreon className="h-4 w-4 text-member" /> Continue with Patreon
         </a>
       </div>
       <div className="my-6 flex items-center gap-3 text-[11px] font-mono uppercase text-fg-muted">
@@ -214,7 +205,7 @@ export function SignUpPanel({ next, modal = false, onSwitch }) {
     <Panel
       modal={modal}
       title="Create your account"
-      subtitle="Free to join. Use Google, Patreon or your email."
+      subtitle="Free to join. Use Google or your email."
       footer={<>Already have an account? <SwitchLink mode="login" next={next} onSwitch={onSwitch}>Sign in</SwitchLink></>}
     >
       <SocialOptions next={next} />
@@ -326,12 +317,11 @@ export function ExtensionConnectForm() {
   const params = useSearchParams();
   const { user, loading, setUser, signOut } = useAuth();
   const linkCode = cleanConnectCode(params.get("code"));
-  const wantsPatreon = params.get("patreon") === "1"; // sent here to link Patreon to this account
   const [mode, setMode] = useState(params.get("mode") === "signup" ? "signup" : "login");
   const [connected, setConnected] = useState(false);
   const [resent, setResent] = useState("");
   const code = linkCode;
-  const next = `/extension/connect${wantsPatreon ? "?patreon=1" : linkCode ? `?code=${linkCode}` : ""}`;
+  const next = `/extension/connect${linkCode ? `?code=${linkCode}` : ""}`;
 
   useEffect(() => {
     if (linkCode) rememberConnect(linkCode);
@@ -374,26 +364,6 @@ export function ExtensionConnectForm() {
       <PageShell>
         <div className="mb-6"><Message type="success">Sign in or create your account to connect SketchUp.</Message></div>
         {mode === "signup" ? <SignUpPanel next={next} onSwitch={setMode} /> : <SignInPanel next={next} onSwitch={setMode} />}
-      </PageShell>
-    );
-  }
-
-  if (wantsPatreon) {
-    return (
-      <PageShell>
-        <Panel
-          title={user.patreonLinked ? "Patreon is connected" : "Connect your Patreon"}
-          subtitle={`Signed in as ${user.name || user.email}.`}
-          footer={<button type="button" onClick={signOut} className={linkClass}>Use a different account</button>}
-        >
-          {user.patreonLinked ? (
-            <Message type="success">Go back to SketchUp and press &quot;check again&quot;.</Message>
-          ) : (
-            <a href={patreonStartUrl(next)} className={socialClass}>
-              <SiPatreon className="h-4 w-4 text-member" /> Connect Patreon
-            </a>
-          )}
-        </Panel>
       </PageShell>
     );
   }
@@ -606,7 +576,6 @@ function IdentityCard({ user }) {
 function MembershipCard({ user }) {
   const kind = membershipKind(user);
   const problem = polarProblem(user);
-  const patron = user.proSource === "patreon";
   const facts = membershipFacts(user);
   return (
     <div className={cardClass}>
@@ -635,29 +604,10 @@ function MembershipCard({ user }) {
           )}
           <div className="mt-5 flex flex-wrap gap-2">
             {kind === "free" && !problem && <Link href="/pricing" className={primaryBtn}>Become a member</Link>}
-            {kind === "adfree" &&
-              (patron ? (
-                <a href={PATREON_MANAGE_URL} target="_blank" rel="noopener noreferrer" className={primaryBtn}>Upgrade for PRO models</a>
-              ) : (
-                <Link href="/pricing" className={primaryBtn}>Upgrade for PRO models</Link>
-              ))}
+            {kind === "adfree" && <Link href="/pricing" className={primaryBtn}>Upgrade for PRO models</Link>}
             {user.polar && <ManageBillingButton className={secondaryBtn} />}
-            {patron && (
-              <a href={PATREON_MANAGE_URL} target="_blank" rel="noopener noreferrer" className={`${secondaryBtn} gap-2`}>
-                <SiPatreon aria-hidden="true" className="h-3 w-3" />
-                Patreon membership
-              </a>
-            )}
             {user.plan && <Link href="/contact" className={secondaryBtn}>Request a model &rarr;</Link>}
           </div>
-          {/* For patrons who have not connected yet; connected ones can refresh from the PRO download pop-up */}
-          {kind === "free" && !user.polar && !user.patreonLinked && (
-            <p className="mt-3 text-xs">
-              <a href={patreonStartUrl("/account")} className={linkClass}>
-                Already a patron? Connect Patreon &rarr;
-              </a>
-            </p>
-          )}
         </>
       )}
     </div>
@@ -810,7 +760,7 @@ function PasswordCard({ user, setUser }) {
           )}
         </Row>
       ) : (
-        <Row label="Password" hint="You sign in with Google or Patreon.">
+        <Row label="Password" hint="You have not set a password yet.">
           <form onSubmit={link.submit} className="space-y-3">
             {link.error && <Message>{link.error}</Message>}
             {linkSent ? (

@@ -12,8 +12,6 @@ export function useAssetAccess(asset) {
   const isBlocked = isAuthenticated && membershipKind(user) === "blocked";
   // Paying for an ad-free-only tier (Early Access): no ads, but PRO models need a higher tier
   const isAdFreeOnly = isAuthenticated && membershipKind(user) === "adfree";
-  // Bought through Patreon: the upgrade happens there. Everyone else picks a plan on our Pricing page.
-  const upgradesOnPatreon = isAdFreeOnly && user.proSource === "patreon";
   const paymentProblem = isAuthenticated && polarProblem(user);
   // Signed-out visitor who used up the free download(s): the modal asks for a sign-in, no PRO pitch
   const freeLimit = !isAuthenticated && asset?.access_type !== "paid";
@@ -27,7 +25,6 @@ export function useAssetAccess(asset) {
     isPatron,
     isBlocked,
     isAdFreeOnly,
-    upgradesOnPatreon,
     paymentProblem,
     freeLimit,
   };

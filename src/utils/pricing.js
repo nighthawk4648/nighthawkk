@@ -1,8 +1,13 @@
-// Same tiers as Patreon. Prices are whole US dollars per month; yearly bills 10 months for 12.
+// Prices are whole US dollars per month; yearly bills 10 months for 12.
 const YEARLY_MONTHS_PAID = 10;
 
 export const yearlyPrice = (monthly) => monthly * YEARLY_MONTHS_PAID;
 export const yearlyFullPrice = (monthly) => monthly * 12; // what 12 monthly payments would cost
+
+// The 50% off sale. The server says when it is on (hooks/useOffer.js); the discount itself is set up in Polar:
+// monthly plans for this many months, yearly plans for the first year.
+export const OFFER_MONTHS = 3;
+export const halfPrice = (price) => (price % 2 ? (price / 2).toFixed(2) : String(price / 2)); // 5 -> "2.50", 30 -> "15"
 
 // `id` is the plan name the server knows. `popular` gives the plan the "Most popular" highlight.
 // Each plan includes the one before it, so its list starts with that.

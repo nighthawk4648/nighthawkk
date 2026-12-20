@@ -8,7 +8,7 @@ const AuthContext = createContext(null);
 
 const here = () => (typeof window === "undefined" ? "/" : window.location.pathname + window.location.search);
 
-// Who is signed in (email or Patreon, both give the same account), whether they are PRO,
+// Who is signed in (email or Google, both give the same account), whether they are PRO,
 // and the sign-in popup that any page can open.
 export function AuthProvider({ children }) {
   const [user, setUserState] = useState(null);
@@ -41,7 +41,7 @@ export function AuthProvider({ children }) {
     rememberAuth(null);
   }, []);
 
-  // `next` is where Patreon sends the visitor back to; by default the page they are on
+  // `next` is where Google sends the visitor back to; by default the page they are on
   const openAuth = useCallback((mode = "login", next) => setAuthModal({ open: true, mode, next: next ?? here() }), []);
   const closeAuth = useCallback(() => setAuthModal((m) => ({ ...m, open: false })), []);
   const setAuthMode = useCallback((mode) => setAuthModal((m) => ({ ...m, mode })), []);

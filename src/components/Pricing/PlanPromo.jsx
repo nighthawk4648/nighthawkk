@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { FiCheck } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext";
+import { useOffer } from "@/hooks/useOffer";
 import { startCheckout } from "@/utils/authApi";
 import { isAdFree, polarProblem } from "@/utils/membership";
-import { PLANS } from "@/utils/pricing";
+import { OFFER_MONTHS, PLANS, halfPrice } from "@/utils/pricing";
 import ManageBillingButton from "./ManageBillingButton";
 
 // Download-page plan box next to the top ad. Same plans and checkout as the Pricing page; hidden for members, like ads.
@@ -18,6 +19,7 @@ export default function PlanPromo() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const plan = PLANS.find((p) => p.id === planId);
+  const offer = useOffer() && !polarProblem(user);
 
   if (isAdFree(user)) return null;
 
@@ -36,7 +38,9 @@ export default function PlanPromo() {
       aria-label="Sketch shaper plans"
       className="ad-slot flex flex-col rounded-tile border border-hairline bg-black/20 p-5 backdrop-blur-md text-fg"
     >
-      <h2 className="text-base font-semibold text-center">Sketch shaper plans</h2>
+      <h2 className="text-base font-semibold text-center">
+        {offer ? <>New year offer: <span className="text-pro">50% off</span></> : "Sketch shaper plans"}
+      </h2>
       <div className="mt-4 grid grid-cols-3 gap-1 rounded-full border border-line bg-surface p-1">
         {PLANS.map((p) => (
           <button
@@ -48,11 +52,13 @@ export default function PlanPromo() {
               p.id === planId ? "bg-action text-canvas" : "text-fg-secondary hover:text-fg"
             }`}
           >
-            {`$${p.monthly}`}
+            {`$${offer ? halfPrice(p.monthly) : p.monthly}`}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-center text-xs text-fg-secondary">{plan.name} &middot; per month</p>
+      <p className="mt-3 text-center text-xs text-fg-secondary">
+        {plan.name} &middot; {offer ? `first ${OFFER_MONTHS} months, then $${plan.monthly} / month` : "per month"}
+      </p>
       {/* Every list sits in the same cell, only the chosen one visible: the box keeps the tallest height at any width */}
       <div className="mt-4 grid">
         {PLANS.map((p) => (

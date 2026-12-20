@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ErrorFallback } from "@/components/Shared/ErrorFallback/ErrorFallback";
+import SaleBar from "@/components/Shared/SaleBar";
 import Providers from "@/components/Providers";
 import { AUTH_NOTE_SCRIPT } from "@/utils/authNote";
 import localFont from "next/font/local";
@@ -72,13 +73,14 @@ export default async function RootLayout({ children }) {
   const texturesPromise = loadTextures();
 
   // Parallel fetch data required by Navbar and Footer
-  const [categories, featuredAsset, footerPages, socials, settings, textures] = await Promise.all([
+  const [categories, featuredAsset, footerPages, socials, settings, textures, offer] = await Promise.all([
     categoriesPromise,
     featuredAssetPromise,
     footerPagesPromise,
     socialsPromise,
     settingsPromise,
     texturesPromise,
+    getOptional("polar/offer"),
   ]);
 
   // The Navbar is a client component: send only the fields its featured card reads
@@ -133,7 +135,8 @@ export default async function RootLayout({ children }) {
       </head>
       <body className={geistSans.className}>
         <JsonLd data={generateWebsiteAndOrgSchema(socialUrls, { description })} />
-        <Providers>
+        <Providers offer={offer}>
+          <SaleBar />
           <Navbar
             categories={withTextureCounts(categories?.data || [], textures)}
             featuredAsset={featuredCard || null}

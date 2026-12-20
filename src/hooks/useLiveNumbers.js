@@ -2,19 +2,19 @@ import useSWR, { mutate } from "swr";
 import { siteNumbers } from "@/utils/siteNumbers";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
-const url = (path) => (API_BASE_URL ? `${API_BASE_URL}/${path}` : null);
+export const url = (path) => (API_BASE_URL ? `${API_BASE_URL}/${path}` : null);
 const COUNT_URL = url("extension-downloads/MyExtension");
 const STATS_URL = url("site-stats");
 
 // An error answer throws, so the saved numbers stay on screen
-const fetcher = async (address) => {
+export const fetcher = async (address) => {
   const res = await fetch(address);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 };
 
 // Asked once per page visit; after that the numbers stay still until a refresh
-const once = { revalidateOnFocus: false, revalidateOnReconnect: false, shouldRetryOnError: false };
+export const once = { revalidateOnFocus: false, revalidateOnReconnect: false, shouldRetryOnError: false };
 
 // The homepage numbers, fresh from the server. `extension` and `stats` are the page's saved answers, shown until then
 export function useLiveNumbers({ extension, stats }) {

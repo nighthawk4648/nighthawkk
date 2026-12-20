@@ -5,11 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { SiPatreon } from "react-icons/si";
+import { useOffer } from "@/hooks/useOffer";
 import {
-  patreonStartUrl,
-  PATREON_JOIN_URL,
-  PATREON_MANAGE_URL,
 } from "@/utils/authApi";
 import { hasLivePolar, membershipKind, planBadge, polarProblem, polarText, proUntilText } from "@/utils/membership";
 import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
@@ -31,6 +28,7 @@ const SearchModal = dynamic(() => import("./SearchModal"), {
 export default function Navbar({ categories = [], featuredAsset = null }) {
   const { user: siteUser, loading: siteLoading, signOut, openAuth } = useAuth();
   const pathname = usePathname();
+  const newYear = useOffer();
   const kind = membershipKind(siteUser);
   const badge = planBadge(siteUser);
 
@@ -194,6 +192,13 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
             aria-hidden="true"
             className="absolute inset-0 -z-10 rounded-full border border-hairline bg-black/20 shadow-float backdrop-blur-md"
           />
+          {/* New year sale: a string of small lights under the bar, homepage only */}
+          {newYear && pathname === "/" && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-6 top-full -z-10 h-12 bg-[url(/assets/promo/lights.svg)] bg-[length:504px_48px] [background-repeat:round_no-repeat]"
+            />
+          )}
           {/* Left: Hamburger (Mobile) + Wordmark & Desktop Navigation */}
           <div className="flex items-center gap-2.5 sm:gap-4 md:gap-8 min-w-0">
             {/* Mobile Drawer Hamburger Button */}
@@ -201,7 +206,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
-              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-fg-secondary hover:text-fg hover:bg-surface-raised transition-colors shrink-0 cursor-pointer"
+              className="min-[1100px]:hidden w-9 h-9 rounded-full flex items-center justify-center text-fg-secondary hover:text-fg hover:bg-surface-raised transition-colors shrink-0 cursor-pointer"
             >
               <svg
                 className="w-5 h-5"
@@ -239,7 +244,8 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
             </Link>
 
             {/* Desktop Nav Items */}
-            <nav className="hidden md:flex items-center gap-1 text-sm font-medium text-fg-secondary">
+            {/* Below 1100px the links and buttons no longer fit in one row, so the menu button takes over */}
+            <nav className="hidden min-[1100px]:flex items-center gap-1 text-sm font-medium text-fg-secondary">
               <div className="relative" ref={browseRef}>
                 <button
                   type="button"
@@ -409,7 +415,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
             {/* Extension Pill (Action green tint, bolt icon, links to /extension) - desktop only */}
             <Link
               href="/extension"
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-action-tintBg text-action-tintFg border border-action-tintLine hover:bg-action/20 transition-all font-mono"
+              className="hidden min-[1100px]:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-action-tintBg text-action-tintFg border border-action-tintLine hover:bg-action/20 transition-all font-mono"
             >
               <svg
                 className="w-3.5 h-3.5 text-action fill-current"
@@ -502,39 +508,15 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               {polarText(siteUser.polar)}
                             </div>
                           )}
-                          {siteUser.proSource === "patreon" && (
-                            <a
-                              href={PATREON_MANAGE_URL}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-2 px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
+                          {kind === "adfree" && (
+                            <Link
+                              href="/pricing"
+                              onClick={() => setIsUserMenuOpen(false)}
+                              className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                             >
-                              <SiPatreon aria-hidden="true" className="w-3 h-3" />
-                              {/* with a Polar plan too, the tier name may be the Polar one */}
-                              {siteUser.membershipTier && !hasLivePolar(siteUser)
-                                ? `Patreon: ${siteUser.membershipTier}`
-                                : "Patreon membership"}
-                            </a>
+                              Upgrade for PRO models
+                            </Link>
                           )}
-                          {kind === "adfree" &&
-                            (siteUser.proSource === "patreon" ? (
-                              <a
-                                href={PATREON_MANAGE_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
-                              >
-                                Upgrade for PRO models
-                              </a>
-                            ) : (
-                              <Link
-                                href="/pricing"
-                                onClick={() => setIsUserMenuOpen(false)}
-                                className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
-                              >
-                                Upgrade for PRO models
-                              </Link>
-                            ))}
                           {siteUser.polar && (
                             <ManageBillingButton className="block w-full text-left px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors cursor-pointer" />
                           )}
@@ -546,15 +528,6 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                             >
                               Become a member
                             </Link>
-                          )}
-                          {/* For patrons who have not connected yet; connected ones can refresh from the PRO download pop-up */}
-                          {kind === "free" && !siteUser.polar && !siteUser.patreonLinked && (
-                            <a
-                              href={patreonStartUrl(pathname)}
-                              className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
-                            >
-                              Already a patron? Connect Patreon &rarr;
-                            </a>
                           )}
                         </>
                       )}
@@ -586,14 +559,16 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   >
                     Sign in
                   </Link>
-                  <a
-                    href={PATREON_JOIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-member text-white hover:bg-member-hover transition-colors"
+                  <Link
+                    href="/signup"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openAuth("signup");
+                    }}
+                    className="hidden sm:inline-flex whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-action text-canvas hover:bg-action-hover active:bg-action-pressed transition-colors"
                   >
-                    Become a member
-                  </a>
+                    Sign up for free
+                  </Link>
                 </div>
               )}
             </div>
@@ -602,7 +577,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
 
         {/* Mobile Slide-down Drawer */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-2 !bg-surface/95 backdrop-blur-2xl rounded-panel p-5 border border-line shadow-float text-fg space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+          <div className="min-[1100px]:hidden mt-2 !bg-surface/95 backdrop-blur-2xl rounded-panel p-5 border border-line shadow-float text-fg space-y-4 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
             {/* Mobile Search Button */}
             <button
               type="button"
@@ -686,15 +661,17 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   >
                     Sign in
                   </Link>
-                  <a
-                    href={PATREON_JOIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-2 rounded-control hover:bg-surface-raised flex items-center gap-2"
+                  <Link
+                    href="/signup"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsMobileMenuOpen(false);
+                      openAuth("signup");
+                    }}
+                    className="p-2 rounded-control hover:bg-surface-raised"
                   >
-                    Become a member
-                  </a>
+                    Sign up for free
+                  </Link>
                 </>
               )}
             </div>

@@ -19,7 +19,7 @@ export default function BlogGutterAd({
   const { user, loading } = useAuth();
   const isPatron = isAdFree(user);
 
-  // Ad-free experience for Patreon supporters
+  // Ad-free experience for paying members
   if (!loading && isPatron) {
     return null;
   }

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { FiCheck } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext";
 import { useHydrated } from "@/hooks/useHydrated";
+import { useOffer } from "@/hooks/useOffer";
 import { authRequest, startCheckout } from "@/utils/authApi";
 import { hasLivePolar, isAdFree, polarProblem } from "@/utils/membership";
-import { PLANS, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
+import { OFFER_MONTHS, PLANS, halfPrice, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
 import ManageBillingButton from "./ManageBillingButton";
 
 const planButton = (popular) =>
@@ -27,6 +28,7 @@ export default function PricingClient() {
   const period = yearly ? "yearly" : "monthly";
   const live = hasLivePolar(user);
   const problem = polarProblem(user); // a failed payment is fixed in billing, never by paying a second time
+  const offer = useOffer() && !live && !problem; // only for someone who can subscribe here
   const toggle = (active) =>
     `px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
       active ? "bg-action text-canvas" : "text-fg-secondary hover:text-fg"
@@ -82,6 +84,7 @@ export default function PricingClient() {
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em] font-sans text-center">
           Unlock Sketch shaper with these plans.
         </h1>
+        {offer && <p className="mt-4 text-center text-base font-semibold text-pro">New year offer: 50% off every plan.</p>}
 
         {paid && (
           <div role="status" className="mx-auto mt-6 max-w-xl rounded-tile border border-action bg-black/20 px-4 py-3 text-center text-sm">
@@ -112,7 +115,7 @@ export default function PricingClient() {
         {user && isAdFree(user) && !live && !paid && (
           <p className="mx-auto mt-6 max-w-xl text-center text-sm text-fg-secondary">
             You already have access through{" "}
-            {user.proSource === "manual" ? "a membership set by us" : user.proSource === "patreon" ? "Patreon" : "your membership"}. Subscribing
+            {user.proSource === "manual" ? "a membership set by us" : "your membership"}. Subscribing
             here as well would charge you twice.
           </p>
         )}
@@ -130,6 +133,8 @@ export default function PricingClient() {
           {PLANS.map((plan) => {
             const popular = plan.popular;
             const samePlan = live && user.polar.plan === plan.id;
+            const price = yearly ? yearlyPrice(plan.monthly) : plan.monthly;
+            const oldPrice = offer ? price : yearly && yearlyFullPrice(plan.monthly);
             const current = samePlan && user.polar.period === period;
             return (
               <div
@@ -147,16 +152,21 @@ export default function PricingClient() {
                 )}
                 <h2 className="text-lg font-semibold">{plan.name}</h2>
                 <div className="mt-4 flex items-baseline gap-2">
-                  {yearly && (
-                    <s className="text-sm text-fg-secondary" aria-label={`Regular price $${yearlyFullPrice(plan.monthly)}`}>
-                      ${yearlyFullPrice(plan.monthly)}
+                  {oldPrice && (
+                    <s className="text-sm text-fg-secondary" aria-label={`Regular price $${oldPrice}`}>
+                      ${oldPrice}
                     </s>
                   )}
                   <span className="text-4xl font-semibold tracking-tight">
-                    ${yearly ? yearlyPrice(plan.monthly) : plan.monthly}
+                    ${offer ? halfPrice(price) : price}
                   </span>
                   <span className="text-sm text-fg-secondary">/ {yearly ? "year" : "month"}</span>
                 </div>
+                {offer && (
+                  <p className="mt-2 text-sm text-pro">
+                    50% off your first {yearly ? "year" : `${OFFER_MONTHS} months`}, then ${price} / {yearly ? "year" : "month"}
+                  </p>
+                )}
                 <ul className="mt-5 flex-1 space-y-2 text-sm">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2">

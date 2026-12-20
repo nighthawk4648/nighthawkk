@@ -2,6 +2,10 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
+import { useOffer } from "@/hooks/useOffer";
+import { isAdFree, polarProblem } from "@/utils/membership";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 
 export default function HeroSection({
@@ -10,6 +14,9 @@ export default function HeroSection({
   onOpenSearch,
 }) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const { user } = useAuth();
+  const newYear = useOffer();
+  const offer = newYear && !isAdFree(user) && !polarProblem(user); // members see the normal slides
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
@@ -65,7 +72,19 @@ export default function HeroSection({
     <section className="relative min-h-0 lg:min-h-[calc(100vh-5.5rem)] flex flex-col justify-center pt-4 sm:pt-6 pb-12 sm:pb-16 lg:pb-20 px-4 md:px-[0.5in] w-full overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.618fr] gap-8 sm:gap-10 lg:gap-16 items-center relative z-10 w-full my-auto">
         {/* Left Minor Column (Text & Search) */}
-        <div className="flex flex-col items-start w-full max-w-2xl">
+        <div className="relative flex flex-col items-start w-full max-w-2xl">
+          {newYear && (
+            <>
+              {/* Above and below the column, so they never touch the text; the upper ones need a tall screen to clear the lights.
+                  They move, so they are hidden for people who turned animations off */}
+              <Image src="/assets/promo/fireworks.svg" alt="" width={250} height={150} unoptimized className="absolute bottom-full right-0 hidden [@media(min-width:1024px)_and_(min-height:800px)]:block motion-reduce:!hidden" />
+              <Image src="/assets/promo/fireworks-late.svg" alt="" width={250} height={150} unoptimized className="absolute left-0 top-full mt-4 hidden -scale-x-100 lg:block motion-reduce:!hidden" />
+              <div className="mb-2 mt-6 flex w-full items-center justify-between sm:mb-3 lg:mt-0">
+                <p className="text-base font-semibold text-pro sm:text-xl">Happy New Year 2027</p>
+                <Image src="/assets/promo/fireworks.svg" alt="" width={100} height={60} unoptimized className="lg:hidden motion-reduce:!hidden" />
+              </div>
+            </>
+          )}
           {/* Main H1 Headline */}
           <h1 className="text-[2rem] sm:text-5xl lg:text-[3.5rem] xl:text-[3.85rem] font-semibold tracking-tight-title leading-[1.08] sm:leading-[1.03] text-fg mb-4 sm:mb-5 font-sans">
             3D models for SketchUp,{" "}
@@ -171,8 +190,33 @@ export default function HeroSection({
         </div>
 
         {/* Right Major Column: Viewport Frame (Real Slider OR Designed Typographic CAD Empty State) */}
-        <div className="relative w-full">
-          {hasRealSlides && currentSlideImage ? (
+        <div className="relative w-full min-w-0">
+          {offer ? (
+            <Link
+              href="/pricing"
+              className="group relative flex aspect-[16/10] min-h-[220px] w-full flex-col overflow-hidden rounded-panel border border-line bg-surface sm:aspect-[16/9] sm:min-h-[440px] lg:aspect-[16/10] lg:min-h-[490px]"
+            >
+              <span className="relative min-h-0 flex-1">
+                <Image
+                  src="/assets/promo/new-year.webp"
+                  alt="A living room made with Sketch shaper PRO models"
+                  fill
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover"
+                />
+              </span>
+              <span className="flex items-center justify-between gap-4 px-4 py-3 sm:px-7 sm:py-5">
+                <span className="text-lg font-semibold tracking-tight sm:text-[1.65rem]">
+                  <span className="text-pro">50% off</span> every plan
+                </span>
+                <span className="whitespace-nowrap rounded-full bg-action px-4 py-2 text-sm font-semibold text-canvas transition-colors group-hover:bg-action-hover">
+                  See the plans
+                </span>
+              </span>
+            </Link>
+          ) : hasRealSlides && currentSlideImage ? (
             <div
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}

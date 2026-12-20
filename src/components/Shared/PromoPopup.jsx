@@ -5,13 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import { useOffer } from "@/hooks/useOffer";
 import { WALL_FREE_PATHS } from "@/utils/adBlock";
+import { isAdFree, polarProblem } from "@/utils/membership";
+import { OFFER_MONTHS, PLANS, halfPrice, yearlyPrice } from "@/utils/pricing";
 
-// Temporary announcement (extension 1.8). A new announcement gets a new key, so everyone sees it once again.
-// shortcut: hard-coded image and link; move to the admin panel if announcements become regular.
-const KEY = "ss_promo_extension_1_8";
+// The new year sale, shown once to each person while the server says the sale is on.
+// The next promotion gets a new key, so everyone sees it once again.
+const KEY = "ss_promo_new_year_2027";
+const PRO = PLANS.find((p) => p.id === "pro").monthly;
 const DELAY_MS = 4000;
-const SKIP_PATHS = [...WALL_FREE_PATHS, "/extension", "/account"];
+const SKIP_PATHS = [...WALL_FREE_PATHS, "/account"];
 
 const seen = () => {
   try {
@@ -25,16 +29,17 @@ export default function PromoPopup() {
   const { user, loading, authModal } = useAuth();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const offer = useOffer() && !isAdFree(user) && !polarProblem(user); // members already have a plan
 
   const skipPage = SKIP_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   // Never on top of the sign-in window or the one-time email question
   const otherPopup = authModal.open || (user && user.marketingAsked === false);
 
   useEffect(() => {
-    if (loading || skipPage || otherPopup || seen()) return;
+    if (!offer || loading || skipPage || otherPopup || seen()) return;
     const timer = setTimeout(() => setOpen(true), DELAY_MS);
     return () => clearTimeout(timer);
-  }, [loading, skipPage, otherPopup]);
+  }, [offer, loading, skipPage, otherPopup]);
 
   const close = () => {
     try {
@@ -52,27 +57,36 @@ export default function PromoPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  if (!open || skipPage || otherPopup) return null;
+  if (!open || !offer || skipPage || otherPopup) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 p-4 backdrop-blur-md" onClick={close}>
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Sketch shaper Extension 1.8"
-        className="relative w-full max-w-[480px]"
+        aria-labelledby="promo-title"
+        className="relative w-full max-w-[480px] overflow-hidden rounded-panel border border-line bg-surface text-center text-fg shadow-float"
         onClick={(e) => e.stopPropagation()}
       >
-        <Link href="/extension" onClick={close} className="block overflow-hidden rounded-panel border border-line shadow-float">
-          <Image
-            src="/assets/promo/extension-1.8.webp"
-            alt="New: Sketch shaper Extension 1.8. Sign in and download in one click, PRO models right inside SketchUp, automatic updates. Download now."
-            width={1080}
-            height={1080}
-            sizes="(max-width: 520px) 92vw, 480px"
-            priority
-          />
-        </Link>
+        <Image src="/assets/promo/new-year.webp" alt="" width={960} height={580} sizes="(max-width: 520px) 92vw, 480px" priority />
+        <div className="p-6 sm:p-7">
+          <p className="text-sm text-fg-secondary">New year offer</p>
+          <h2 id="promo-title" className="mt-1.5 whitespace-nowrap text-[clamp(1.6rem,8.6vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em]">
+            <span className="text-pro">50% off</span> every plan
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
+            Get every PRO model for <s>${PRO}</s> <b className="text-fg">${halfPrice(PRO)} a month</b> for your first{" "}
+            {OFFER_MONTHS} months, or <s>${yearlyPrice(PRO)}</s> <b className="text-fg">${halfPrice(yearlyPrice(PRO))}</b> for your
+            first year.
+          </p>
+          <Link
+            href="/pricing"
+            onClick={close}
+            className="mt-5 block rounded-full bg-action px-4 py-3 text-[15px] font-semibold text-canvas transition-colors hover:bg-action-hover"
+          >
+            See the plans
+          </Link>
+        </div>
         <button
           type="button"
           onClick={close}
