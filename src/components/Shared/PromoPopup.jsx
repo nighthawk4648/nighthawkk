@@ -8,7 +8,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useOffer } from "@/hooks/useOffer";
 import { WALL_FREE_PATHS } from "@/utils/adBlock";
 import { isAdFree, polarProblem } from "@/utils/membership";
-import { OFFER_MONTHS, PLANS, halfPrice, yearlyPrice } from "@/utils/pricing";
+import { PLANS, halfPrice, yearlyPrice } from "@/utils/pricing";
 
 // The new year sale, shown once to each person while the server says the sale is on.
 // The next promotion gets a new key, so everyone sees it once again.
@@ -75,9 +75,8 @@ export default function PromoPopup() {
             <span className="text-pro">50% off</span> every plan
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-fg-secondary">
-            Get every PRO model for <s>${PRO}</s> <b className="text-fg">${halfPrice(PRO)} a month</b> for your first{" "}
-            {OFFER_MONTHS} months, or <s>${yearlyPrice(PRO)}</s> <b className="text-fg">${halfPrice(yearlyPrice(PRO))}</b> for your
-            first year.
+            Get every PRO model for <s>${PRO}</s> <b className="text-fg">${halfPrice(PRO)}</b> for your first month, or{" "}
+            <s>${yearlyPrice(PRO)}</s> <b className="text-fg">${halfPrice(yearlyPrice(PRO))}</b> for your first year.
           </p>
           <Link
             href="/pricing"

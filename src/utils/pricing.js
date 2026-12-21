@@ -5,8 +5,7 @@ export const yearlyPrice = (monthly) => monthly * YEARLY_MONTHS_PAID;
 export const yearlyFullPrice = (monthly) => monthly * 12; // what 12 monthly payments would cost
 
 // The 50% off sale. The server says when it is on (hooks/useOffer.js); the discount itself is set up in Polar:
-// monthly plans for this many months, yearly plans for the first year.
-export const OFFER_MONTHS = 3;
+// first payment only, so the first month or the first year.
 export const halfPrice = (price) => (price % 2 ? (price / 2).toFixed(2) : String(price / 2)); // 5 -> "2.50", 30 -> "15"
 
 // `id` is the plan name the server knows. `popular` gives the plan the "Most popular" highlight.

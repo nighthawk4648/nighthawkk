@@ -8,7 +8,7 @@ import { useHydrated } from "@/hooks/useHydrated";
 import { useOffer } from "@/hooks/useOffer";
 import { authRequest, startCheckout } from "@/utils/authApi";
 import { hasLivePolar, isAdFree, polarProblem } from "@/utils/membership";
-import { OFFER_MONTHS, PLANS, halfPrice, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
+import { PLANS, halfPrice, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
 import ManageBillingButton from "./ManageBillingButton";
 
 const planButton = (popular) =>
@@ -162,11 +162,6 @@ export default function PricingClient() {
                   </span>
                   <span className="text-sm text-fg-secondary">/ {yearly ? "year" : "month"}</span>
                 </div>
-                {offer && (
-                  <p className="mt-2 text-sm text-pro">
-                    50% off your first {yearly ? "year" : `${OFFER_MONTHS} months`}, then ${price} / {yearly ? "year" : "month"}
-                  </p>
-                )}
                 <ul className="mt-5 flex-1 space-y-2 text-sm">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2">

@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useOffer } from "@/hooks/useOffer";
 import { startCheckout } from "@/utils/authApi";
 import { isAdFree, polarProblem } from "@/utils/membership";
-import { OFFER_MONTHS, PLANS, halfPrice } from "@/utils/pricing";
+import { PLANS, halfPrice } from "@/utils/pricing";
 import ManageBillingButton from "./ManageBillingButton";
 
 // Download-page plan box next to the top ad. Same plans and checkout as the Pricing page; hidden for members, like ads.
@@ -57,7 +57,7 @@ export default function PlanPromo() {
         ))}
       </div>
       <p className="mt-3 text-center text-xs text-fg-secondary">
-        {plan.name} &middot; {offer ? `first ${OFFER_MONTHS} months, then $${plan.monthly} / month` : "per month"}
+        {plan.name} &middot; {offer ? `first month, then $${plan.monthly} / month` : "per month"}
       </p>
       {/* Every list sits in the same cell, only the chosen one visible: the box keeps the tallest height at any width */}
       <div className="mt-4 grid">

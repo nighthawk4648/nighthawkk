@@ -2,10 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { useAuth } from "@/contexts/AuthContext";
 import { useOffer } from "@/hooks/useOffer";
-import { isAdFree, polarProblem } from "@/utils/membership";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 
 export default function HeroSection({
@@ -14,9 +11,7 @@ export default function HeroSection({
   onOpenSearch,
 }) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  const { user } = useAuth();
   const newYear = useOffer();
-  const offer = newYear && !isAdFree(user) && !polarProblem(user); // members see the normal slides
   const touchStartX = useRef(null);
   const touchEndX = useRef(null);
 
@@ -191,32 +186,7 @@ export default function HeroSection({
 
         {/* Right Major Column: Viewport Frame (Real Slider OR Designed Typographic CAD Empty State) */}
         <div className="relative w-full min-w-0">
-          {offer ? (
-            <Link
-              href="/pricing"
-              className="group relative flex aspect-[16/10] min-h-[220px] w-full flex-col overflow-hidden rounded-panel border border-line bg-surface sm:aspect-[16/9] sm:min-h-[440px] lg:aspect-[16/10] lg:min-h-[490px]"
-            >
-              <span className="relative min-h-0 flex-1">
-                <Image
-                  src="/assets/promo/new-year.webp"
-                  alt="A living room made with Sketch shaper PRO models"
-                  fill
-                  priority
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
-              </span>
-              <span className="flex items-center justify-between gap-4 px-4 py-3 sm:px-7 sm:py-5">
-                <span className="text-lg font-semibold tracking-tight sm:text-[1.65rem]">
-                  <span className="text-pro">50% off</span> every plan
-                </span>
-                <span className="whitespace-nowrap rounded-full bg-action px-4 py-2 text-sm font-semibold text-canvas transition-colors group-hover:bg-action-hover">
-                  See the plans
-                </span>
-              </span>
-            </Link>
-          ) : hasRealSlides && currentSlideImage ? (
+          {hasRealSlides && currentSlideImage ? (
             <div
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
