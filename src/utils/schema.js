@@ -5,7 +5,7 @@ import { EXTENSION_VERSION } from "./constants.js";
 import { PLANS, yearlyPrice } from "./pricing.js";
 
 const SITE_URL = "https://www.sketchshaper.com";
-const DEFAULT_LOGO = `${SITE_URL}/assets/navbar/navbar_logo.png`;
+const DEFAULT_LOGO = `${SITE_URL}/assets/brand/logo.png`;
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -173,7 +173,7 @@ export function generateAssetSchema(asset, { category, subCategory, pathname }) 
     "@type": ["Product", "3DModel"],
     name: title,
     description,
-    image: images.length > 0 ? images : [`${SITE_URL}/assets/seo/social-card-v2.jpg`],
+    image: images.length > 0 ? images : [`${SITE_URL}/assets/seo/social-card-v3.jpg`],
     category: `${catName} > ${subName}`,
     brand: {
       "@type": "Brand",
@@ -334,9 +334,9 @@ export function generateTextureSchema({ name, description, pathname, image, auth
  */
 // Google's merchant listings require an image per product
 const PLAN_IMAGES = {
-  early_access: `${SITE_URL}/assets/seo/plan-early-access.webp`,
-  pro: `${SITE_URL}/assets/seo/social-card-v2.jpg`,
-  sponsor: `${SITE_URL}/assets/seo/plan-sponsor.webp`,
+  early_access: `${SITE_URL}/assets/seo/plan-early-access-v2.webp`,
+  pro: `${SITE_URL}/assets/seo/social-card-v3.jpg`,
+  sponsor: `${SITE_URL}/assets/seo/plan-studio.webp`,
 };
 
 export function generatePlanSchemas(plans = []) {

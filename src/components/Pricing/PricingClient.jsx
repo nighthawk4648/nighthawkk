@@ -89,7 +89,15 @@ export default function PricingClient() {
         {paid && (
           <div role="status" className="mx-auto mt-6 max-w-xl rounded-tile border border-action bg-black/20 px-4 py-3 text-center text-sm">
             {live ? (
-              "You're all set. Your membership is active."
+              <>
+                You&apos;re all set. Your membership is active.
+                {user.team?.role === "owner" && (
+                  <>
+                    {" "}
+                    <Link href="/account#team" className="text-action hover:underline">Add your team</Link>
+                  </>
+                )}
+              </>
             ) : slow ? (
               <>
                 This is taking longer than usual. Your payment is safe and your membership will appear shortly. You

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { accountStatus, dayText, hasLivePolar, isAdFree, membershipKind, planBadge, polarProblem, polarText, proUntilText, membershipFacts } from "./membership.js";
+import { PLANS } from "./pricing.js";
+import { accountStatus, accountTab, accountTabs, includedList, teamName, dayText, hasLivePolar, isAdFree, membershipKind, planBadge, polarProblem, polarText, proUntilText, membershipFacts } from "./membership.js";
 
 test("tells blocked, manual, patron and free visitors apart", () => {
   assert.equal(membershipKind(null), "free");
@@ -50,8 +51,8 @@ test("the plan line names the plan, its period and the date", () => {
 });
 
 test("the badge shows the highest plan from any source; older servers fall back to PRO / ad-free", () => {
-  assert.equal(planBadge({ isPro: true, adFree: true, proSource: "polar", plan: "sponsor" }), "SPONSOR");
-  assert.equal(planBadge({ isPro: true, adFree: true, proSource: "manual", plan: "sponsor" }), "SPONSOR");
+  assert.equal(planBadge({ isPro: true, adFree: true, proSource: "polar", plan: "sponsor" }), "PRO");
+  assert.equal(planBadge({ isPro: true, adFree: true, proSource: "manual", plan: "sponsor" }), "PRO");
   assert.equal(planBadge({ isPro: true, adFree: true, proSource: "manual", plan: "pro" }), "PRO");
   assert.equal(planBadge({ isPro: false, adFree: true, proSource: "polar", plan: "early_access" }), "AD-FREE");
   assert.equal(planBadge({ isPro: false, adFree: false, proSource: null, plan: null }), null);
@@ -104,4 +105,37 @@ test("the account facts depend on where the plan comes from", () => {
   ]);
   assert.deepEqual(membershipFacts({ isPro: false, proSource: null, plan: null }), []);
   assert.deepEqual(membershipFacts(null), []);
+});
+
+test("a teammate is their own kind, and sees who gave them PRO", () => {
+  const mate = { isPro: true, proSource: "team", plan: "sponsor", team: { role: "member", ownerName: "Rafi Ahmed" } };
+  assert.equal(membershipKind(mate), "team");
+  assert.deepEqual(membershipFacts(mate), [{ label: "Given by", value: "Rafi Ahmed's team" }]);
+  const unnamed = { ...mate, team: { role: "member", ownerName: null } };
+  assert.equal(teamName(unnamed), "your Studio team");
+  assert.deepEqual(membershipFacts(unnamed), [{ label: "Given by", value: "Your Studio team" }]);
+  // Their own live plan is still what the facts describe
+  const own = { ...mate, polar: { status: "active", period: "monthly", renewsAt: null } };
+  assert.equal(membershipFacts(own)[0].label, "Billing");
+});
+
+test("the included list follows the plan, and teammates do not get the owner's five places", () => {
+  const features = (id) => PLANS.find((p) => p.id === id).features;
+  assert.deepEqual(includedList({ plan: "early_access" }), features("early_access"));
+  assert.deepEqual(includedList({ plan: "pro" }), features("pro"));
+  assert.deepEqual(includedList({ plan: "sponsor", team: { role: "owner" } }), features("sponsor"));
+  assert.equal(includedList({ plan: "sponsor", team: { role: "member" } })[0], "Full access to all PRO models");
+  assert.ok(!includedList({ plan: "sponsor", team: { role: "member" } }).join().includes("5 people"));
+  assert.equal(includedList({ plan: null })[0], "Free models and textures");
+  assert.deepEqual(includedList({ plan: "pro", proSource: "blocked" }), []);
+});
+
+test("only a Studio owner has the Team section; unknown ones open the Overview", () => {
+  const owner = { team: { role: "owner" } };
+  assert.deepEqual(accountTabs(owner), ["overview", "team", "profile", "security"]);
+  assert.equal(accountTab("team", owner), "team");
+  for (const user of [{}, { team: null }, { team: { role: "member" } }]) assert.equal(accountTab("team", user), "overview");
+  assert.equal(accountTab("security", {}), "security");
+  assert.equal(accountTab("", {}), "overview");
+  assert.equal(accountTab("nonsense", owner), "overview");
 });

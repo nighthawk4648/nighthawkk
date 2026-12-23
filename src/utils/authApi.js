@@ -25,6 +25,9 @@ async function apiRequest(path, { method = "POST", body } = {}) {
 // Talks to the backend's /auth routes
 export const authRequest = (path, options) => apiRequest(`/auth${path}`, options);
 
+// The Studio owner's team (/team routes)
+export const teamRequest = (path, options) => apiRequest(`/team${path}`, options);
+
 // Polar: the address of the payment page for a plan, and of the billing page for someone who bought one
 export const startCheckout = (plan, period) => apiRequest("/polar/checkout", { body: { plan, period } });
 export const openBilling = () => apiRequest("/polar/portal", { body: {} });

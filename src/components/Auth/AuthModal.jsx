@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { useAuth } from "@/contexts/AuthContext";
 import { safeReturnPath } from "@/utils/safeReturnPath";
 import { SignInPanel, SignUpPanel } from "./AuthForms";
@@ -48,6 +49,7 @@ export default function AuthModal() {
         >
           ✕
         </button>
+        <Image src="/assets/brand/logo.svg" alt="" width={36} height={36} className="mb-4" />
         {mode === "signup" ? (
           <SignUpPanel modal next={next} onSwitch={setAuthMode} />
         ) : (

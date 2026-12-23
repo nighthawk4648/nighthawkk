@@ -6,6 +6,7 @@ import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ErrorFallback } from "@/components/Shared/ErrorFallback/ErrorFallback";
 import SaleBar from "@/components/Shared/SaleBar";
+import SiteFrame from "@/components/Shared/SiteFrame";
 import Providers from "@/components/Providers";
 import { AUTH_NOTE_SCRIPT } from "@/utils/authNote";
 import localFont from "next/font/local";
@@ -37,7 +38,7 @@ export async function generateMetadata() {
   const description =
     cleanText(applicationSettings?.data?.site_description, 160) ||
     "Free and pro 3D models, textures, and plugins for SketchUp.";
-  const defaultImage = "/assets/seo/social-card-v2.jpg";
+  const defaultImage = "/assets/seo/social-card-v3.jpg";
 
   return {
     metadataBase: new URL("https://www.sketchshaper.com"),
@@ -136,19 +137,23 @@ export default async function RootLayout({ children }) {
       <body className={geistSans.className}>
         <JsonLd data={generateWebsiteAndOrgSchema(socialUrls, { description })} />
         <Providers offer={offer}>
-          <SaleBar />
-          <Navbar
-            categories={withTextureCounts(categories?.data || [], textures)}
-            featuredAsset={featuredCard || null}
-          />
+          <SiteFrame>
+            <SaleBar />
+            <Navbar
+              categories={withTextureCounts(categories?.data || [], textures)}
+              featuredAsset={featuredCard || null}
+            />
+          </SiteFrame>
 
           {children}
 
-          <Footer
-            categories={categories?.data || []}
-            footerPages={footerPages?.data || []}
-            socials={socials?.data || []}
-          />
+          <SiteFrame>
+            <Footer
+              categories={categories?.data || []}
+              footerPages={footerPages?.data || []}
+              socials={socials?.data || []}
+            />
+          </SiteFrame>
         </Providers>
         <GoogleAnalytics gaId="G-JCLNX11Z2V" />
       </body>

@@ -1,17 +1,19 @@
-import { planName } from "./pricing.js";
+import { PLANS, planName } from "./pricing.js";
 
 // No ads for every paying member: PRO, or an ad-free-only tier such as Early Access.
 // An older server sends no adFree yet; then PRO decides, as before.
 export const isAdFree = (user) => Boolean(user && (user.adFree ?? user.isPro));
 
 // What kind of access a signed-in visitor has, from the fields /api/auth/me returns: "blocked" (an admin paused PRO),
-// "manual" (PRO set by hand), "polar" (PRO bought on our Pricing page), "member" (PRO from anywhere else),
+// "manual" (PRO set by hand), "polar" (PRO bought on our Pricing page), "team" (PRO from someone's Studio team),
+// "member" (PRO from anywhere else),
 // "adfree" (paying tier without PRO models) or "free"
 export function membershipKind(user) {
   if (!user) return "free";
   if (user.proSource === "blocked") return "blocked";
   if (user.isPro && user.proSource === "manual") return "manual";
   if (user.isPro && user.proSource === "polar") return "polar";
+  if (user.isPro && user.proSource === "team") return "team";
   if (user.isPro) return "member";
   if (isAdFree(user)) return "adfree";
   return "free";
@@ -19,7 +21,7 @@ export function membershipKind(user) {
 
 // The badge next to the name: the highest plan from any source (Polar or set by hand).
 // An older server sends no plan; then PRO / ad-free decide, as before.
-const BADGES = { sponsor: "SPONSOR", pro: "PRO", early_access: "AD-FREE" };
+const BADGES = { sponsor: "PRO", pro: "PRO", early_access: "AD-FREE" };
 export function planBadge(user) {
   if (!user || user.proSource === "blocked") return null;
   if (user.plan !== undefined) return BADGES[user.plan] || null;
@@ -62,6 +64,9 @@ export function accountStatus(user) {
   return null;
 }
 
+// "Rafi Ahmed's team" for a teammate; the owner may have no name
+export const teamName = (user) => (user?.team?.ownerName ? `${user.team.ownerName}'s team` : "your Studio team");
+
 // The label / value pairs under the plan name on the account page
 export function membershipFacts(user) {
   if (!user) return [];
@@ -72,8 +77,27 @@ export function membershipFacts(user) {
     const day = dayText(polar.renewsAt);
     return [billing, day && { label: polar.cancelsAtPeriodEnd ? "Access until" : "Renews on", value: day }, card].filter(Boolean);
   }
+  if (user.proSource === "team") {
+    const name = teamName(user);
+    return [{ label: "Given by", value: name[0].toUpperCase() + name.slice(1) }];
+  }
   if (user.proSource === "manual") {
     return [{ label: "Access until", value: dayText(user.proUntil) || "No end date" }, { label: "Granted by", value: "Sketch shaper team" }];
   }
   return polarProblem(user) ? [billing, card].filter(Boolean) : [];
 }
+
+const FREE_LIST = ["Free models and textures", "The SketchUp extension", "Image search"];
+const TEAMMATE_LIST = ["Full access to all PRO models", "PRO models in the SketchUp extension", "Unlimited image search", "Ad-free browsing"];
+
+// "What you have" on the account page; empty while PRO is paused
+export function includedList(user) {
+  if (!user || membershipKind(user) === "blocked") return [];
+  // A teammate has Studio's PRO but not its five places
+  if (user.team?.role === "member" && user.plan === "sponsor") return TEAMMATE_LIST;
+  return PLANS.find((p) => p.id === user.plan)?.features || FREE_LIST;
+}
+
+// The account page sections; #hash picks one, anything else (or one this user lacks) is the Overview
+export const accountTabs = (user) => ["overview", ...(user?.team?.role === "owner" ? ["team"] : []), "profile", "security"];
+export const accountTab = (hash, user) => (accountTabs(user).includes(hash) ? hash : "overview");

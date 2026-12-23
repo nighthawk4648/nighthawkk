@@ -55,7 +55,7 @@ test("generateWebsiteAndOrgSchema includes WebSite and Organization logo (no Sea
 
   assert.ok(org);
   assert.equal(org.name, "Sketch shaper");
-  assert.ok(org.logo.url.includes("navbar_logo.png"));
+  assert.ok(org.logo.url.includes("assets/brand/logo.png"));
   assert.ok(org.sameAs.includes("https://twitter.com/sketchshaper"));
   assert.equal(org.description, "A SketchUp model library.");
   assert.equal(org.contactPoint.contactType, "customer support");

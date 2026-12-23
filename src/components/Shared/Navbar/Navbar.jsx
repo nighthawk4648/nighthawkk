@@ -3,12 +3,13 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useOffer } from "@/hooks/useOffer";
 import {
 } from "@/utils/authApi";
 import { hasLivePolar, membershipKind, planBadge, polarProblem, polarText, proUntilText } from "@/utils/membership";
+import { authPath, returnHere } from "@/utils/safeReturnPath";
 import ManageBillingButton from "@/components/Pricing/ManageBillingButton";
 import { formatAssetSize } from "@/utils/formatAssetSize";
 import dynamic from "next/dynamic";
@@ -26,8 +27,9 @@ const SearchModal = dynamic(() => import("./SearchModal"), {
 });
 
 export default function Navbar({ categories = [], featuredAsset = null }) {
-  const { user: siteUser, loading: siteLoading, signOut, openAuth } = useAuth();
+  const { user: siteUser, loading: siteLoading, signOut } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
   const newYear = useOffer();
   const kind = membershipKind(siteUser);
   const badge = planBadge(siteUser);
@@ -39,6 +41,14 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [isNavHidden, setIsNavHidden] = useState(false);
+
+  // The link itself has only the path; the ?query (a SketchUp connect code, a page number) is known on click
+  const openAuthPage = (e, mode) => {
+    setIsMobileMenuOpen(false);
+    if (!window.location.search || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    router.push(authPath(mode, returnHere(pathname, window.location.search)));
+  };
 
   const browseRef = useRef(null);
   const userMenuRef = useRef(null);
@@ -493,6 +503,11 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                               Payment problem &middot; please update your card in Manage billing
                             </div>
                           )}
+                          {kind === "team" && (
+                            <div className="px-3 py-1.5 text-xs text-fg">
+                              Studio team
+                            </div>
+                          )}
                           {kind === "manual" && (
                             <div className="px-3 py-1.5 text-xs text-fg">
                               PRO &middot; {proUntilText(siteUser)}
@@ -524,7 +539,7 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                             <Link
                               href="/pricing"
                               onClick={() => setIsUserMenuOpen(false)}
-                              className="block px-3 py-1.5 text-xs rounded-control hover:bg-surface-raised hover:text-action transition-colors"
+                              className="block px-3 py-1.5 text-xs font-bold rounded-control hover:bg-surface-raised hover:text-action transition-colors"
                             >
                               Become a member
                             </Link>
@@ -550,21 +565,15 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
                   className={`flex items-center gap-2 ${siteLoading ? "auth-pending" : ""}`}
                 >
                   <Link
-                    href="/login"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openAuth("login");
-                    }}
+                    href={authPath("login", returnHere(pathname))}
+                    onClick={(e) => openAuthPage(e, "login")}
                     className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-semibold bg-action text-canvas hover:bg-action-hover active:bg-action-pressed transition-colors"
                   >
                     Sign in
                   </Link>
                   <Link
-                    href="/signup"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openAuth("signup");
-                    }}
+                    href={authPath("signup", returnHere(pathname))}
+                    onClick={(e) => openAuthPage(e, "signup")}
                     className="hidden sm:inline-flex whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-action text-canvas hover:bg-action-hover active:bg-action-pressed transition-colors"
                   >
                     Sign up for free
@@ -651,23 +660,15 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
               {!siteUser && (
                 <>
                   <Link
-                    href="/login"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsMobileMenuOpen(false);
-                      openAuth("login");
-                    }}
+                    href={authPath("login", returnHere(pathname))}
+                    onClick={(e) => openAuthPage(e, "login")}
                     className="p-2 rounded-control hover:bg-surface-raised"
                   >
                     Sign in
                   </Link>
                   <Link
-                    href="/signup"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsMobileMenuOpen(false);
-                      openAuth("signup");
-                    }}
+                    href={authPath("signup", returnHere(pathname))}
+                    onClick={(e) => openAuthPage(e, "signup")}
                     className="p-2 rounded-control hover:bg-surface-raised"
                   >
                     Sign up for free

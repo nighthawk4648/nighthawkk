@@ -49,7 +49,7 @@ test("buildCanonicalUrl allows only a valid page number", () => {
 });
 
 test("getOgImageUrl falls back for missing or invalid values", () => {
-  const fallback = "https://www.sketchshaper.com/assets/seo/social-card-v2.jpg";
+  const fallback = "https://www.sketchshaper.com/assets/seo/social-card-v3.jpg";
   assert.equal(getOgImageUrl(""), fallback);
   assert.equal(getOgImageUrl("http://[invalid"), fallback);
 });
@@ -82,7 +82,7 @@ test("buildPageMetadata applies title branding, canonicals, and robots rules", (
   );
   assert.equal(
     metadata.openGraph.images[0].url,
-    "https://www.sketchshaper.com/assets/seo/social-card-v2.jpg",
+    "https://www.sketchshaper.com/assets/seo/social-card-v3.jpg",
   );
 });
 

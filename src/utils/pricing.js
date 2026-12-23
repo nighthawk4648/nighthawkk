@@ -31,13 +31,13 @@ export const PLANS = [
   },
   {
     id: "sponsor",
-    name: "Sponsor",
+    name: "Studio",
     monthly: 30,
     features: [
       "All Sketch shaper PRO benefits",
+      "5 people on one plan, you included",
       "Unlimited image search",
       "Priority support from our team",
-      "Sponsor badge on your account",
     ],
   },
 ];

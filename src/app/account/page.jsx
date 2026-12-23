@@ -1,4 +1,4 @@
-import { AccountPage } from "@/components/Auth/AuthForms";
+import AccountPage from "@/components/Account/AccountPage";
 import { buildPageMetadata } from "@/utils/seo";
 
 export const metadata = buildPageMetadata({
