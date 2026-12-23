@@ -185,10 +185,12 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
   return (
     <>
       {/* Sticky Floating Header Nav (Full-bleed fluid with 0.5in side margin) */}
+      {/* Hides by sliding only: any opacity below 1 here switches off the glass inside. 5.5rem also takes its shadow and
+          the sale lights off the screen. */}
       <header
         ref={headerRef}
         className={`site-header sticky top-4 z-40 px-4 md:px-[0.5in] w-full transition-all duration-[350ms] ease-out motion-reduce:transition-none mb-4 sm:mb-6 ${
-          isNavHidden ? "-translate-y-[calc(100%+1rem)] opacity-0 pointer-events-none" : ""
+          isNavHidden ? "-translate-y-[calc(100%+5.5rem)] pointer-events-none" : ""
         }`}
         // Tabbing into a hidden navbar brings it back
         onFocus={() => {
