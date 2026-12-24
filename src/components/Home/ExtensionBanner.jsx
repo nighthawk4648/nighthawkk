@@ -150,7 +150,7 @@ export default function ExtensionBanner() {
             <div className="aspect-video w-full rounded-tile overflow-hidden bg-canvas">
               <iframe
                 className="w-full h-full"
-                src="https://www.youtube.com/embed/vo-nsPWgrkg?autoplay=1"
+                src="https://www.youtube.com/embed/V8q50C8awYo?autoplay=1"
                 title="Sketch shaper Extension Demo"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

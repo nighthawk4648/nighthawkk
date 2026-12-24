@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { categoryPath } from "@/utils/paths";
+import { stripHtml } from "@/utils/sanitizeHtml";
 
 export default function Features({ categories = [] }) {
   // Sort categories by id to match original production order
@@ -78,7 +79,7 @@ export default function Features({ categories = [] }) {
                     {category.name}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-fg-secondary mt-0.5 sm:mt-1.5 leading-snug line-clamp-1 sm:line-clamp-2">
-                    {category.short_description ||
+                    {stripHtml(category.short_description, Infinity) ||
                       "Browse curated models and materials for SketchUp."}
                   </p>
                 </div>

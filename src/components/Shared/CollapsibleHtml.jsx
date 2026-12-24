@@ -22,7 +22,7 @@ export default function CollapsibleHtml({ html, className = "" }) {
       <div className="relative">
         <div
           ref={ref}
-          className={`text-sm text-fg-secondary leading-relaxed font-sans prose prose-invert max-w-none [&_p]:mb-2.5 [&_a]:text-action hover:[&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 ${className} ${
+          className={`text-sm text-fg-secondary leading-relaxed font-sans prose prose-invert max-w-none [&_p]:mb-2.5 [&_a]:text-action hover:[&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_:is(h1,h2,h3,h4)]:mt-5 [&_:is(h1,h2,h3,h4)]:mb-2 [&_:is(h1,h2,h3,h4)]:font-semibold [&_:is(h1,h2,h3,h4)]:text-fg [&_:is(h1,h2)]:text-lg [&_h3]:text-base ${className} ${
             folded
               ? "max-h-[140px] overflow-hidden sm:max-h-none sm:overflow-visible"
               : "max-h-none"

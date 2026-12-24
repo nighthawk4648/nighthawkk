@@ -200,7 +200,7 @@ const ExtensionPage = ({ downloads, stats }) => {
           <div className="aspect-video w-full bg-canvas relative">
             <iframe
               className="w-full h-full"
-              src="https://www.youtube.com/embed/vo-nsPWgrkg"
+              src="https://www.youtube.com/embed/V8q50C8awYo"
               title="Sketch shaper Extension Demo"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
