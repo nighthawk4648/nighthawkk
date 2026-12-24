@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import AccessBadge from "@/components/Shared/AccessBadge";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { getOriginalImageUrl, optimizedImageUrl } from "@/utils/imageUrl";
+import { buildAssetPath } from "@/utils/buildAssetPath";
+import { galleryAlt } from "@/utils/galleryAlt";
+import { cleanText } from "@/utils/seo";
 import { useState, useEffect, useCallback } from "react";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
@@ -43,6 +48,8 @@ export const Gallery = ({ initialData = null }) => {
 
   const selectedImage =
     selectedImageIndex !== null ? images[selectedImageIndex] : null;
+  const selectedMaker = selectedImage?.made_by?.trim();
+  const models = selectedImage?.assets?.filter((a) => a?.id) || [];
 
   const closeModal = () => setSelectedImageIndex(null);
 
@@ -160,6 +167,7 @@ export const Gallery = ({ initialData = null }) => {
           const optimizedUrl = getOriginalImageUrl(rawImagePath);
           const spanClass = getBentoSpan(index);
           const isFeatured = (index % 12 === 0) || (index % 12 === 9);
+          const madeBy = image.made_by?.trim();
 
           return (
             <div
@@ -171,7 +179,7 @@ export const Gallery = ({ initialData = null }) => {
               {rawImagePath && (
                 <Image
                   src={optimizedUrl}
-                  alt={image.title || `Gallery render ${image.id}`}
+                  alt={galleryAlt(image)}
                   fill
                   sizes={
                     isFeatured
@@ -206,12 +214,17 @@ export const Gallery = ({ initialData = null }) => {
               </div>
 
               {/* Optional Title if present */}
-              {image.title && (
+              {(image.title || madeBy) && (
                 <div className="relative z-10 p-3.5 sm:p-4">
                   <div className="p-2.5 sm:p-3 rounded-tile border border-hairline bg-black/60 backdrop-blur-md">
-                    <h3 className="text-xs sm:text-sm font-semibold text-white font-sans line-clamp-1">
-                      {image.title}
-                    </h3>
+                    {image.title && (
+                      <h3 className="text-xs sm:text-sm font-semibold text-white font-sans line-clamp-1">
+                        {image.title}
+                      </h3>
+                    )}
+                    {madeBy && (
+                      <p className="text-xs text-fg-secondary truncate">By {madeBy}</p>
+                    )}
                   </div>
                 </div>
               )}
@@ -282,6 +295,7 @@ export const Gallery = ({ initialData = null }) => {
                   {selectedImage.title || "Render Preview"}
                 </h4>
                 <div className="text-xs font-mono text-fg-secondary">
+                  {selectedMaker && `By ${selectedMaker} · `}
                   {selectedImageIndex + 1} of {images.length}
                 </div>
               </div>
@@ -347,8 +361,9 @@ export const Gallery = ({ initialData = null }) => {
                   // eslint-disable-next-line @next/next/no-img-element -- modalUrl is already an optimizer URL (1200px); a plain img keeps each render's own aspect ratio
                   <img
                     src={modalUrl}
-                    alt={selectedImage.title || "Full resolution render preview"}
-                    className="max-h-[78vh] max-w-[92vw] sm:max-w-[85vw] object-contain rounded-tile border border-hairline-strong"
+                    alt={galleryAlt(selectedImage)}
+                    // 17rem = the bars, margins and padding around the picture when the models row shows
+                    className={`${models.length ? "max-h-[calc(100dvh-17rem)]" : "max-h-[78vh]"} max-w-[92vw] sm:max-w-[85vw] object-contain rounded-tile border border-hairline-strong`}
                   />
                 );
               })()}
@@ -379,20 +394,64 @@ export const Gallery = ({ initialData = null }) => {
             )}
           </div>
 
-          {/* Bottom Caption / Action Pill */}
-          <div
-            className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-fg-secondary"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span className="uppercase">Sketch shaper CAD render archive</span>
-            <button
-              type="button"
-              onClick={closeModal}
-              className="text-action hover:underline cursor-pointer"
+          {/* Bottom Bar: linked models, else the caption pill */}
+          {models.length > 0 ? (
+            <div
+              className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              Press ESC to exit
-            </button>
-          </div>
+              <h5 className="text-xs font-mono uppercase text-fg-secondary">
+                Models in this picture
+              </h5>
+              {/* key: each picture's row starts at the left; p-1 keeps the focus outline from being clipped */}
+              <ul key={selectedImage.id} className="flex gap-2 overflow-x-auto p-1">
+                {models.map((item) => {
+                  const name = cleanText(item.name, 60) || "Untitled asset";
+
+                  return (
+                    <li key={item.id} className="flex-shrink-0">
+                      <Link
+                        href={buildAssetPath(item)}
+                        className="flex items-center gap-2 p-1.5 rounded-tile border border-hairline bg-canvas/60 transition-colors hover:border-action/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
+                      >
+                        <span className="relative block w-12 h-12 flex-shrink-0">
+                          {item.cover && (
+                            <Image
+                              src={getOriginalImageUrl(item.cover)}
+                              alt={item.cover_alt?.trim() || name}
+                              fill
+                              sizes="48px"
+                              className="object-contain"
+                            />
+                          )}
+                        </span>
+                        <span className="flex flex-col items-start gap-1">
+                          <span className="max-w-[160px] truncate text-xs font-medium text-fg">
+                            {name}
+                          </span>
+                          <AccessBadge accessType={item.access_type} />
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : (
+            <div
+              className="w-full max-w-3xl mx-auto px-4 py-2.5 rounded-tile border border-hairline bg-black/60 backdrop-blur-xl flex items-center justify-between text-xs font-mono text-fg-secondary"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="uppercase">Sketch shaper CAD render archive</span>
+              <button
+                type="button"
+                onClick={closeModal}
+                className="text-action hover:underline cursor-pointer"
+              >
+                Press ESC to exit
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

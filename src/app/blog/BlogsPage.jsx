@@ -69,7 +69,7 @@ const BlogsPage = ({ initialData = null }) => {
     const q = searchQuery.toLowerCase().trim();
     return (blogs || []).filter((blog) => {
       const title = (blog?.title || "").toLowerCase();
-      const desc = (blog?.short_description || "").toLowerCase();
+      const desc = stripHtml(blog?.short_description, Infinity).toLowerCase();
       const author = (blog?.name || "").toLowerCase();
       return title.includes(q) || desc.includes(q) || author.includes(q);
     });

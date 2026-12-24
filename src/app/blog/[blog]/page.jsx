@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import { buildPageMetadata, cleanText } from "@/utils/seo";
 import { JsonLd, generateBreadcrumbSchema, ORG_REF } from "@/utils/schema";
 import { notFoundMeta } from "@/utils/validateSlug";
-import { FiArrowLeft, FiCalendar, FiClock, FiUser } from "react-icons/fi";
+import { FiArrowLeft, FiArrowUpRight, FiCalendar, FiClock, FiUser } from "react-icons/fi";
 import BlogLeftRail from "@/components/Blog/BlogLeftRail";
 import BlogRightRailAd from "@/components/Blog/BlogRightRailAd";
 import BlogMobileToc from "@/components/Blog/BlogMobileToc";
@@ -19,6 +19,7 @@ import BlogSimilarArticles from "@/components/Blog/BlogSimilarArticles";
 import LinkedAssetsSection from "@/components/Shared/LinkedAssets/LinkedAssetsSection";
 import { getBlogRecommendations } from "@/utils/blogRecommendations";
 import { blogPath } from "@/utils/paths";
+import { sourceLink } from "@/utils/sourceLink";
 
 function extractHeadingsAndInjectIds(sections) {
   const toc = [];
@@ -139,6 +140,7 @@ const BlogDetailPage = async ({ params }) => {
   }
 
   const post = blog.data;
+  const source = sourceLink(post.back_link);
 
   // Determine Next Article (Option B) and Similar Articles via tested pure calculation
   const { nextArticle, similarArticles } = getBlogRecommendations(
@@ -310,6 +312,9 @@ const BlogDetailPage = async ({ params }) => {
                 processedSections.map((section) => {
                   const hasHtml = /<[a-z][\s\S]*>/i.test(section.html);
                   const isLead = section.key === "short_description";
+                  const textStyle = isLead
+                    ? "text-lg md:text-xl text-fg-secondary mb-8 italic font-normal"
+                    : "text-base md:text-lg text-fg/90 mb-5 last:mb-0";
                   const showAdAfter =
                     section.key === "short_description" || section.key === "paragraph_two";
 
@@ -317,17 +322,13 @@ const BlogDetailPage = async ({ params }) => {
                     <React.Fragment key={section.key}>
                       {!hasHtml ? (
                         <div
-                          className={`blog-plain-text leading-relaxed ${
-                            isLead
-                              ? "text-lg md:text-xl text-fg-secondary mb-8 italic font-normal"
-                              : "text-base md:text-lg text-fg/90 mb-5 last:mb-0"
-                          }`}
+                          className={`blog-plain-text leading-relaxed ${textStyle}`}
                         >
                           {section.html}
                         </div>
                       ) : (
                         <div
-                          className="blog-content text-fg/90 text-base md:text-lg leading-relaxed mb-5 last:mb-0"
+                          className={`blog-content leading-relaxed ${textStyle}`}
                           dangerouslySetInnerHTML={{
                             __html: sanitizeHtml(section.html),
                           }}
@@ -344,6 +345,21 @@ const BlogDetailPage = async ({ params }) => {
               ) : (
                 <p className="text-fg-secondary italic py-8 text-center font-mono text-xs">
                   No content available for this post.
+                </p>
+              )}
+
+              {source && (
+                <p className="mt-5 text-base text-fg-secondary">
+                  Source:{" "}
+                  <a
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1 text-action underline underline-offset-4 hover:text-action-hover"
+                  >
+                    {source.host}
+                    <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
                 </p>
               )}
 

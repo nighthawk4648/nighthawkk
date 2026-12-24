@@ -15,6 +15,7 @@ test("list and special paths get only the resource tag", () => {
   assert.deepEqual(tagsFor("categories/nav"), ["categories", "nav"]);
   assert.deepEqual(tagsFor("general/application-settings"), ["general"]);
   assert.deepEqual(tagsFor("sliders"), ["sliders"]);
+  assert.deepEqual(tagsFor("gallery/pages?page=1&limit=12&order=desc"), ["gallery"]);
 });
 
 test("rarely-changing data is cached longer", () => {
