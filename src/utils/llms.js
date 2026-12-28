@@ -81,7 +81,7 @@ export function buildLlmsTxt({
     "- Furnishing interior scenes with beds, sofas, chairs, tables, storage, lights, electronics and decoration",
     "- Finding free wood, brick, concrete, tile, stone, marble, fabric and metal textures",
     `- Adding models and textures without leaving SketchUp, with the [extension](${site}/extension)`,
-    "- Finding similar models and textures from a photo, with the image search in the site's search box (needs a free account)",
+    "- Finding similar models and textures from a photo, with the search by photo page (needs a free account)",
     "",
   );
 

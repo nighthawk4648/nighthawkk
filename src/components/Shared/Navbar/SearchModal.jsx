@@ -9,18 +9,13 @@ import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { useAuth } from "@/contexts/AuthContext";
 import { sawWall } from "@/utils/adBlock";
 import { isAdFree } from "@/utils/membership";
-import { isAcceptedPhoto, SIGN_IN_TO_SEARCH } from "@/utils/photoSearch";
-import PhotoSearch from "./PhotoSearch";
+import { hasFiles, pastedImage } from "@/utils/photoSearch";
+import { usePhotoPicker } from "@/hooks/usePhotoPicker";
 
 // Module-scope LRU cache: survives unmounts, capped at 40 entries
 const SEARCH_CACHE_MAX = 40;
 const searchCache = new Map();
 const getCacheKey = (q) => (q || "").trim().toLowerCase();
-
-const REFUSED = {
-  type: "This file type isn't supported. Choose a JPEG, PNG or WebP photo.",
-  size: "This photo is too large. Choose one under 25 MB.",
-};
 
 const kbdClass = "px-1.5 py-0.5 rounded-tag text-[11px] font-mono text-fg-secondary bg-tint-2 border border-hairline";
 
@@ -35,23 +30,20 @@ const CameraIcon = ({ className }) => (
   </svg>
 );
 
-const hasFiles = (e) => e.dataTransfer.types.includes("Files");
-
 export default function SearchModal({
   initialQuery = "",
   onClose,
 }) {
   const router = useRouter();
-  const { user, loading: authLoading, openAuth } = useAuth();
+  const { user } = useAuth();
   const [query, setQuery] = useState(initialQuery);
   const [answer, setAnswer] = useState({ key: "", data: null }); // the server's last reply
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
-  // The photo to search ({ file }) or why one was refused ({ message }); null means text search
-  const [photo, setPhoto] = useState(null);
   const [dragging, setDragging] = useState(false);
   const dragDepth = useRef(0);
   const fileInputRef = useRef(null);
+  const { choosePhoto: searchPhoto } = usePhotoPicker();
 
   // Focus the input on open
   useEffect(() => {
@@ -59,16 +51,16 @@ export default function SearchModal({
     return () => clearTimeout(t);
   }, []);
 
+  // A photo is searched on its own page, so the popup closes
   const choosePhoto = useCallback((file) => {
-    const check = isAcceptedPhoto(file);
-    const shown = !authLoading && !user ? { message: SIGN_IN_TO_SEARCH, signIn: true } : check.ok ? { file } : { message: REFUSED[check.reason] };
-    setPhoto((prev) => ({ ...shown, n: (prev?.n ?? 0) + 1 }));
-  }, [authLoading, user]);
+    onClose();
+    searchPhoto(file);
+  }, [onClose, searchPhoto]);
 
   // A pasted image searches; anything else pastes into the input as usual
   useEffect(() => {
     const handlePaste = (e) => {
-      const file = Array.from(e.clipboardData?.files || []).find((f) => f.type.startsWith("image/"));
+      const file = pastedImage(e);
       if (!file) return;
       e.preventDefault();
       choosePhoto(file);
@@ -246,9 +238,7 @@ export default function SearchModal({
       <div aria-hidden="true" className="absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full bg-surface rounded-panel border border-hairline-strong p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg ${
-          photo ? "max-w-4xl max-sm:fixed max-sm:inset-0 max-sm:max-w-none max-sm:rounded-none max-sm:overflow-y-auto" : "max-w-2xl"
-        }`}
+        className="relative w-full max-w-2xl bg-surface rounded-panel border border-hairline-strong p-5 shadow-float animate-in zoom-in-95 duration-150 text-fg"
       >
         <input
           ref={fileInputRef}
@@ -263,28 +253,10 @@ export default function SearchModal({
           }}
         />
         {dragging && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-panel max-sm:rounded-none border-2 border-dashed border-action bg-surface/90 text-action font-medium pointer-events-none">
+          <div className="absolute inset-0 z-10 flex items-center justify-center rounded-panel border-2 border-dashed border-action bg-surface/90 text-action font-medium pointer-events-none">
             Drop to search
           </div>
         )}
-        {photo ? (
-          // A new photo gets a fresh PhotoSearch, so nothing of the last one shows while it loads
-          <PhotoSearch
-            key={photo.n}
-            file={photo.file}
-            message={photo.message}
-            signIn={photo.signIn}
-            onBack={() => setPhoto(null)}
-            onClose={onClose}
-            onPick={() => fileInputRef.current?.click()}
-            onSelect={handleSelect}
-            onSignIn={() => {
-              onClose();
-              openAuth("login");
-            }}
-          />
-        ) : (
-          <>
         {/* Search Input Form (Form submit handles Enter key natively on desktop & mobile) */}
         <form
           onSubmit={(e) => {
@@ -554,8 +526,6 @@ export default function SearchModal({
             <kbd className={kbdClass}>Enter</kbd> to open · <kbd className={kbdClass}>↑</kbd> <kbd className={kbdClass}>↓</kbd> to move
           </span>
         </div>
-          </>
-        )}
       </div>
     </div>
   );

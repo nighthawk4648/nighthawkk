@@ -14,6 +14,14 @@ export function topBannerSize(boxWidth, isPhone) {
   return WIDE_SIZES.find((size) => size.width <= boxWidth) ?? null;
 }
 
+// The tall bar above the catalog, 250px high for the common 970x250 ad: it fills the height its box reserves (less 8px padding),
+// 16px in from the sides so the round corners never cut it.
+// Where the box is low (tablets) it is a normal top banner. 1200px is AdSense's limit.
+export function tallBannerSize(boxWidth, isPhone, boxHeight) {
+  if (isPhone || boxHeight < 250) return topBannerSize(boxWidth, isPhone);
+  return { width: Math.min(boxWidth - 32, 1200), height: boxHeight - 8 };
+}
+
 // The square beside the catalog. 200px when a scrollbar narrows the column, or the ad would be cut off
 export function sideAdSize(boxWidth) {
   const side = boxWidth >= 250 ? 250 : 200;

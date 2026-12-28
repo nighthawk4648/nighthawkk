@@ -47,7 +47,7 @@ export default function AdUnit({
   className = "",
   adTest = false,
   bare = false,
-  sizeFor = null, // (boxWidth, isPhone) => { width, height } | null: exact ad size, so the box never grows after load
+  sizeFor = null, // (boxWidth, isPhone, boxHeight) => { width, height } | null: exact ad size, so the box never grows after load
 }) {
   const containerRef = useRef(null);
   const adRef = useRef(null);
@@ -82,7 +82,7 @@ export default function AdUnit({
 
     const show = () => {
       if (pushedRef.current) return; // the pushed ad keeps its size
-      setFixedSize(sizeFor ? sizeFor(el.clientWidth, window.matchMedia(PHONE_QUERY).matches) : null);
+      setFixedSize(sizeFor ? sizeFor(el.clientWidth, window.matchMedia(PHONE_QUERY).matches, el.clientHeight) : null);
       setIsVisible(true);
     };
 

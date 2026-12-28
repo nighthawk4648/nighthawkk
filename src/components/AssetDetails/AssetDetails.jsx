@@ -200,9 +200,6 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
           </div>
         </div>
 
-        {/* MID-CONTENT HORIZONTAL AD BANNER */}
-        <ResponsiveBannerAd className="mt-8" />
-
         <RelatedAssets
           assets={relatedAssets}
           categoryName={categoryName}
@@ -211,6 +208,11 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
           subCategorySlug={subCategorySlug}
           subCategoryHref={subCategoryHref}
         />
+
+        {/* Bottom ad banner, not on phones */}
+        <div className="hidden sm:block">
+          <ResponsiveBannerAd />
+        </div>
 
       </div>
 

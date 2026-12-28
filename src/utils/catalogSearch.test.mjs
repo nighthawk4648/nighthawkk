@@ -53,27 +53,9 @@ test("toCatalogCard shapes a Poly Haven item like toCatalogItem", () => {
   assert.deepEqual(Object.keys(card), Object.keys(viaCatalogItem));
 });
 
-test("toPhotoMatch shapes own items and textures, with null for what is missing", () => {
-  assert.deepEqual(toPhotoMatch({ ...own, match: "close" }), {
-    id: 7,
-    name: "Oak Dining Chair",
-    href: "/furniture/chairs/oak-dining-chair-7",
-    cover: "c.jpg",
-    thumbnail: null,
-    subCategoryName: "Chairs",
-    source: null,
-    match: "close",
-  });
-  assert.deepEqual(toPhotoMatch({ ...poly, match: "related" }), {
-    id: "ph-oak_veneer_01",
-    name: "Oak Veneer 01",
-    href: "/textures/wood-floors/oak-veneer-01-texture",
-    cover: null,
-    thumbnail: "https://cdn.polyhaven.com/t.png",
-    subCategoryName: "Wood Floors",
-    source: "Poly Haven",
-    match: "related",
-  });
+test("toPhotoMatch is the catalog card plus the match", () => {
+  assert.deepEqual(toPhotoMatch({ ...own, match: "close" }), { ...toCatalogCard(own), match: "close" });
+  assert.deepEqual(toPhotoMatch({ ...poly, match: "related" }), { ...toCatalogCard(poly), match: "related" });
 });
 
 // Fake backend: answers the queued bodies in order and records every call

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import AdUnit from "@/components/Shared/GoogleAdsense/AdUnit";
 import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
 import CollapsibleHtml from "@/components/Shared/CollapsibleHtml";
-import { sideAdSize } from "@/utils/adSize";
+import { sideAdSize, tallBannerSize } from "@/utils/adSize";
 import { hasActiveFilters, catalogHref } from "@/utils/catalogPagination";
 import { countCategoryAssets } from "@/utils/catalogCounts";
 import AccessSwitch from "./AccessSwitch";
@@ -150,9 +150,9 @@ export default function CatalogLayout({
           </aside>
 
           <main className="flex-1 min-w-0 space-y-4 w-full">
-            {/* Header Row: Title + Responsive Leaderboard Banner (Option A) */}
-            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 sm:gap-4 pb-1">
-              <div className="shrink-0">
+            {/* Title, then the ad bar; beside each other once both fit. No bar on phones. */}
+            <div className="flex flex-col min-[1800px]:flex-row min-[1800px]:items-center min-[1800px]:justify-between gap-3 sm:gap-4 pb-1">
+              <div>
                 <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-fg font-sans">
                   {currentSubCategory
                     ? currentSubCategory.name
@@ -162,8 +162,13 @@ export default function CatalogLayout({
                 </h1>
               </div>
 
-              <div className="w-full xl:max-w-[760px] 2xl:max-w-[980px]">
-                <ResponsiveBannerAd fixedSize />
+              <div className="hidden sm:block w-full min-[1800px]:max-w-[1110px] min-[1800px]:shrink-0">
+                <AdUnit
+                  slot="2114378043"
+                  sizeFor={tallBannerSize}
+                  minHeight="min-h-[100px] lg:min-h-[260px]"
+                  className="overflow-hidden"
+                />
               </div>
             </div>
 

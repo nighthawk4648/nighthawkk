@@ -26,17 +26,7 @@ export function toCatalogCard(item) {
   };
 }
 
-// A photo-search match as the popup draws it
+// A photo-search match: the catalog's card plus how close it is
 export function toPhotoMatch(item) {
-  const card = toCatalogCard(item);
-  return {
-    id: card.id,
-    name: card.name,
-    href: card.href,
-    cover: card.cover || null,
-    thumbnail: card.thumbnail || null,
-    subCategoryName: card.sub_category_name,
-    source: card.source || null,
-    match: item.match,
-  };
+  return { ...toCatalogCard(item), match: item.match };
 }

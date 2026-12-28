@@ -36,7 +36,7 @@ export const openBilling = () => apiRequest("/polar/portal", { body: {} });
 export const approveExtension = (code) => apiRequest("/extension/approve", { body: { code } });
 
 // Search the catalog by photo (a PNG, JPEG or WebP blob); the backend limits it per visitor
-export async function searchImage(blob, { area = false, signal } = {}) {
+export async function searchImage(blob, { area = false } = {}) {
   try {
     const res = await fetch(`${API_BASE_URL}/search/image${area ? "?area=1" : ""}`, {
       method: "POST",
@@ -44,7 +44,6 @@ export async function searchImage(blob, { area = false, signal } = {}) {
       headers: { "Content-Type": blob.type },
       body: blob,
       cache: "no-store",
-      signal,
     });
     const json = await res.json().catch(() => null);
     const out = { ok: res.ok, status: res.status, message: json?.message };
@@ -53,9 +52,7 @@ export async function searchImage(blob, { area = false, signal } = {}) {
     const data = { result: json.data.result.map(toPhotoMatch) };
     if (typeof notInCatalog === "string" && notInCatalog) data.notInCatalog = notInCatalog;
     return { ...out, data };
-  } catch (err) {
-    // PhotoSearch checks signal.aborted, so an abort is not an answer
-    if (err.name === "AbortError") throw err;
+  } catch {
     return { ok: false, status: 0, message: undefined };
   }
 }
