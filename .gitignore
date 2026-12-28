@@ -57,3 +57,5 @@ Thumbs.db
 # graphify
 graphify-out/
 
+# code workspace
+*.code-workspace

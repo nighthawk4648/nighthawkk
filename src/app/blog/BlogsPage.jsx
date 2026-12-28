@@ -346,8 +346,8 @@ const BlogsPage = ({ initialData = null }) => {
                   </div>
                 </article>
 
-                {/* In-feed ad after every 6 articles */}
-                {(index + 1) % 6 === 0 && index < archiveArticles.length - 1 && (
+                {/* In-feed ad after every 4 articles */}
+                {(index + 1) % 4 === 0 && index < archiveArticles.length - 1 && (
                   <BlogFeedAd key={`blog-feed-ad-${index}`} />
                 )}
               </React.Fragment>

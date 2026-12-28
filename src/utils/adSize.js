@@ -14,12 +14,19 @@ export function topBannerSize(boxWidth, isPhone) {
   return WIDE_SIZES.find((size) => size.width <= boxWidth) ?? null;
 }
 
+// The square beside the catalog. 200px when a scrollbar narrows the column, or the ad would be cut off
+export function sideAdSize(boxWidth) {
+  const side = boxWidth >= 250 ? 250 : 200;
+  return { width: side, height: side };
+}
+
 // Size attributes for the AdSense <ins>. A fixed size is Google's "exact size per screen width" option,
 // which requires leaving out data-ad-format and data-full-width-responsive.
 export function insSizeProps({ format, fullWidthResponsive, fixedSize = null }) {
   if (fixedSize) {
     return {
-      style: { display: "inline-block", width: `${fixedSize.width}px`, height: `${fixedSize.height}px` },
+      // verticalAlign: as text it would sit on a baseline and make its box 7px taller than reserved
+      style: { display: "inline-block", verticalAlign: "top", width: `${fixedSize.width}px`, height: `${fixedSize.height}px` },
     };
   }
   return {

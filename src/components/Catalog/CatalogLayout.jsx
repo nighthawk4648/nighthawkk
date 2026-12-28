@@ -2,8 +2,10 @@
 
 import { useMemo, useOptimistic, startTransition } from "react";
 import { useRouter } from "next/navigation";
+import AdUnit from "@/components/Shared/GoogleAdsense/AdUnit";
 import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBannerAd";
 import CollapsibleHtml from "@/components/Shared/CollapsibleHtml";
+import { sideAdSize } from "@/utils/adSize";
 import { hasActiveFilters, catalogHref } from "@/utils/catalogPagination";
 import { countCategoryAssets } from "@/utils/catalogCounts";
 import AccessSwitch from "./AccessSwitch";
@@ -142,6 +144,8 @@ export default function CatalogLayout({
                 totalCount={totalCatalogAssetsCount}
                 onReset={handleResetFilters}
               />
+
+              <AdUnit slot="5146613914" sizeFor={sideAdSize} minHeight="min-h-[260px]" />
             </div>
           </aside>
 
@@ -252,6 +256,8 @@ export default function CatalogLayout({
               totalCount={displayTotalCount}
               hrefFor={buildUrl}
             />
+
+            <ResponsiveBannerAd fixedSize />
 
             {/* Admin Panel Description (Rendered directly after pagination) */}
             {activeDescription && (

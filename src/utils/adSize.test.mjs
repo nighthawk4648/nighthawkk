@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { insSizeProps, topBannerSize } from "./adSize.js";
+import { insSizeProps, sideAdSize, topBannerSize } from "./adSize.js";
 
 test("a fixed size gives exact pixels and leaves out the responsive attributes", () => {
   const props = insSizeProps({ format: "auto", fullWidthResponsive: true, fixedSize: { width: 300, height: 250 } });
 
-  assert.deepEqual(props.style, { display: "inline-block", width: "300px", height: "250px" });
+  assert.deepEqual(props.style, { display: "inline-block", verticalAlign: "top", width: "300px", height: "250px" });
   assert.ok(!("data-ad-format" in props));
   assert.ok(!("data-full-width-responsive" in props));
 });
@@ -26,4 +26,9 @@ test("top banners get an exact size that fits their box", () => {
   assert.deepEqual(topBannerSize(758, false), { width: 728, height: 90 });
   assert.deepEqual(topBannerSize(646, false), { width: 468, height: 60 });
   assert.equal(topBannerSize(400, false), null);
+});
+
+test("the side square shrinks when its column is narrower than 250px", () => {
+  assert.deepEqual(sideAdSize(250), { width: 250, height: 250 });
+  assert.deepEqual(sideAdSize(237), { width: 200, height: 200 });
 });
