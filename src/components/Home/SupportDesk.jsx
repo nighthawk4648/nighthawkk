@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { FiMessageSquare } from "react-icons/fi";
+import { errorText } from "@/utils/errorText";
 
 const WHATSAPP_NUMBER = "+880 1956274648";
 const phoneFormatted = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
@@ -96,11 +97,10 @@ export default function SupportDesk() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
-      });
+      }).catch(() => null);
 
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.message || "Failed to deliver message.");
+      if (!response?.ok) {
+        throw new Error(errorText(response?.status, await response?.json().catch(() => null)));
       }
 
       setFeedback({

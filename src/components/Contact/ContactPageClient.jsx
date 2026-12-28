@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useHydrated } from "@/hooks/useHydrated";
+import { errorText } from "@/utils/errorText";
 import {
   FiGrid,
   FiHome,
@@ -25,7 +26,7 @@ import {
 const WHATSAPP_NUMBER = "+880 1956274648";
 const phoneFormatted = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
 const WHATSAPP_URL = `https://wa.me/${phoneFormatted}`;
-const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50MB limit
+const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // the server refuses more
 
 const REQUEST_OPTIONS = [
   {
@@ -240,7 +241,7 @@ export default function ContactPageClient() {
     };
   }, []);
 
-  // File Upload State (Max 50MB)
+  // File Upload State (Max 10MB)
   const [file, setFile] = useState(null);
   const [filePreview, setFilePreview] = useState(null);
   const [fileError, setFileError] = useState(null);
@@ -255,7 +256,7 @@ export default function ContactPageClient() {
 
     if (selectedFile.size > MAX_FILE_SIZE_BYTES) {
       const sizeMb = (selectedFile.size / (1024 * 1024)).toFixed(1);
-      setFileError(`File is too large (${sizeMb} MB). Maximum allowed size is 50 MB.`);
+      setFileError(`File is too large (${sizeMb} MB). Maximum allowed size is 10 MB.`);
       return;
     }
 
@@ -344,20 +345,10 @@ export default function ContactPageClient() {
         method: "POST",
         credentials: "include",
         body: formData,
-      });
+      }).catch(() => null);
 
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok) {
-        if (response.status === 413) {
-          throw new Error("File is too large. Maximum allowed size is 50 MB.");
-        }
-        if (response.status === 429) {
-          throw new Error(
-            "Too many submissions. Please try again in a few minutes or contact us on WhatsApp.",
-          );
-        }
-        throw new Error(result?.message || "Failed to submit request.");
+      if (!response?.ok) {
+        throw new Error(errorText(response?.status, await response?.json().catch(() => null)));
       }
 
       setFeedback({
@@ -735,7 +726,7 @@ export default function ContactPageClient() {
                 className="w-full resize-none rounded-control border border-hairline bg-surface-raised/50 hover:border-hairline-strong p-3.5 text-xs sm:text-sm text-fg placeholder:text-fg-muted outline-none transition-colors focus:border-action focus:ring-2 focus:ring-action/10"
               />
 
-              {/* Reference Photo Upload (Max 50MB) */}
+              {/* Reference Photo Upload (Max 10MB) */}
               <div>
                 {!file ? (
                   <div

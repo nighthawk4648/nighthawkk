@@ -1,4 +1,5 @@
 import { toPhotoMatch } from "./catalogCard.js";
+import { errorText } from "./errorText.js";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
@@ -16,9 +17,9 @@ async function apiRequest(path, { method = "POST", body } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
     const json = await res.json().catch(() => null);
-    return { ok: res.ok, status: res.status, message: json?.message, data: json?.data };
+    return { ok: res.ok, status: res.status, message: res.ok ? json?.message : errorText(res.status, json), data: json?.data };
   } catch {
-    return { ok: false, status: 0, message: "Could not reach the server. Please try again." };
+    return { ok: false, status: 0, message: errorText(0) };
   }
 }
 
@@ -46,7 +47,7 @@ export async function searchImage(blob, { area = false } = {}) {
       cache: "no-store",
     });
     const json = await res.json().catch(() => null);
-    const out = { ok: res.ok, status: res.status, message: json?.message };
+    const out = { ok: res.ok, status: res.status, message: res.ok ? json?.message : errorText(res.status, json) };
     if (!res.ok || !Array.isArray(json?.data?.result)) return { ...out, ok: false };
     const { notInCatalog } = json.data;
     const data = { result: json.data.result.map(toPhotoMatch) };
