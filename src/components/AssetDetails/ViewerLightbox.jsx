@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
-import { ShaderModes, ZoomControls, AngleLoading } from "./viewerParts";
+import { ZoomControls, AngleLoading } from "./viewerParts";
 
 export default function ViewerLightbox({ assetName, viewer, images }) {
   const {
@@ -12,8 +12,6 @@ export default function ViewerLightbox({ assetName, viewer, images }) {
     isAngleLoading,
     zoomLevel,
     isDragging,
-    shaderMode,
-    shaderFilterStyle,
     switchAngle,
     handlePrevAngle,
     handleNextAngle,
@@ -33,24 +31,15 @@ export default function ViewerLightbox({ assetName, viewer, images }) {
           </span>
         </div>
 
-        {/* Shaders + Close Button */}
-        <div className="flex items-center gap-3">
-          <ShaderModes
-            mode={shaderMode}
-            className="hidden sm:flex items-center gap-1 bg-surface/60 border border-line rounded-full p-1"
-            onSelect={(id) => viewer.setShaderMode(id)}
-          />
-
-          <button
-            type="button"
-            onClick={viewer.closeFullscreen}
-            className="p-2 rounded-control bg-tint-3 hover:bg-tint-4 text-fg transition-all cursor-pointer"
-            aria-label="Close fullscreen"
-            title="Close (Esc)"
-          >
-            <FiX className="w-5 h-5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={viewer.closeFullscreen}
+          className="p-2 rounded-control bg-tint-3 hover:bg-tint-4 text-fg transition-all cursor-pointer"
+          aria-label="Close fullscreen"
+          title="Close (Esc)"
+        >
+          <FiX className="w-5 h-5" />
+        </button>
       </div>
 
       {/* Fullscreen Canvas Body */}
@@ -99,7 +88,6 @@ export default function ViewerLightbox({ assetName, viewer, images }) {
             sizes="100vw"
             onLoad={() => viewer.setIsAngleLoading(false)}
             onError={() => viewer.setIsAngleLoading(false)}
-            style={shaderFilterStyle}
             className={`object-contain p-6 drop-shadow-[0_20px_48px_rgba(0,0,0,0.9)] select-none transition-all duration-300 ${
               isAngleLoading ? "opacity-30 scale-[0.98]" : "opacity-100 scale-100"
             }`}

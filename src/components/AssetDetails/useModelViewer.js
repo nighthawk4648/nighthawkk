@@ -1,8 +1,7 @@
-import { useEffect, useState, useMemo, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { optimizedImageUrl, getOriginalImageUrl } from "@/utils/imageUrl";
 
 export function useModelViewer(images) {
-  const [shaderMode, setShaderMode] = useState("beauty"); // "beauty" | "clay" | "wireframe"
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isAngleLoading, setIsAngleLoading] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
@@ -182,17 +181,6 @@ export function useModelViewer(images) {
     setPanPosition({ x: 0, y: 0 });
   };
 
-  // Shader filter style
-  const shaderFilterStyle = useMemo(() => {
-    if (shaderMode === "clay") {
-      return { filter: "grayscale(100%) contrast(115%) brightness(110%)" };
-    }
-    if (shaderMode === "wireframe") {
-      return { filter: "invert(90%) hue-rotate(180deg) contrast(170%)" };
-    }
-    return { filter: "none" };
-  }, [shaderMode]);
-
   const activeImage = images[activeImageIndex] || images[0];
 
   // Spread onto the canvas: drag to pan when zoomed, swipe to flip angles
@@ -219,9 +207,6 @@ export function useModelViewer(images) {
     zoomLevel,
     isDragging,
     isFullscreen,
-    shaderMode,
-    setShaderMode,
-    shaderFilterStyle,
     switchAngle,
     handlePrevAngle,
     handleNextAngle,

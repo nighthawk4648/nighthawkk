@@ -2,33 +2,6 @@
 
 import { FiZoomIn, FiZoomOut, FiRotateCcw, FiLoader } from "react-icons/fi";
 
-export const SHADER_MODES = [
-  { id: "beauty", label: "Render" },
-  { id: "clay", label: "Viewport" },
-  { id: "wireframe", label: "Wireframe" },
-];
-
-export function ShaderModes({ mode, onSelect, className }) {
-  return (
-    <div className={className}>
-      {SHADER_MODES.map(({ id, label }) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => onSelect(id, label)}
-          className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer ${
-            mode === id
-              ? "bg-fg text-canvas font-semibold"
-              : "text-fg-secondary hover:text-fg hover:bg-surface/60"
-          }`}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function ZoomControls({ zoomLevel, onZoom, onReset, large = false }) {
   return (
     <>

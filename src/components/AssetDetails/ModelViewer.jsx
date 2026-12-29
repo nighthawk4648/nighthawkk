@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FiChevronLeft, FiChevronRight, FiMaximize } from "react-icons/fi";
 import { getOriginalImageUrl } from "@/utils/imageUrl";
 import { cardImageFor } from "@/utils/cardImage";
-import { ShaderModes, ZoomControls, AngleLoading } from "./viewerParts";
+import { ZoomControls, AngleLoading } from "./viewerParts";
 
 export default function ModelViewer({ asset, viewer, images, onToast }) {
   const [cardCopy, setCardCopy] = useState(() => cardImageFor(asset?.id));
@@ -15,8 +15,6 @@ export default function ModelViewer({ asset, viewer, images, onToast }) {
     isAngleLoading,
     zoomLevel,
     isDragging,
-    shaderMode,
-    shaderFilterStyle,
     switchAngle,
     handlePrevAngle,
     handleNextAngle,
@@ -26,19 +24,6 @@ export default function ModelViewer({ asset, viewer, images, onToast }) {
 
   return (
     <div className="bg-surface/50 border border-line rounded-panel overflow-hidden relative">
-
-      {/* Top Floating Controls (Shader modes - hidden on mobile) */}
-      <div className="absolute top-4 inset-x-4 z-20 hidden sm:flex items-center justify-start pointer-events-none">
-        <ShaderModes
-          mode={shaderMode}
-          className="bg-surface-raised/90 backdrop-blur-md border border-line p-1 rounded-full flex items-center gap-1 pointer-events-auto"
-          onSelect={(id, label) => {
-            viewer.setShaderMode(id);
-            onToast(`Mode: ${label}`);
-          }}
-        />
-      </div>
-
       {/* Main Canvas Stage */}
       <div
         className={`aspect-[4/3] sm:aspect-[16/9] bg-gradient-to-b from-surface/20 to-canvas/80 flex items-center justify-center relative overflow-hidden select-none group/canvas ${
@@ -127,7 +112,6 @@ export default function ModelViewer({ asset, viewer, images, onToast }) {
                 setCardCopy(null);
               }}
               onError={() => viewer.setIsAngleLoading(false)}
-              style={shaderFilterStyle}
               className={`object-contain drop-shadow-[0_16px_36px_rgba(0,0,0,0.85)] select-none transition-all duration-300 ${
                 isAngleLoading ? "opacity-30 scale-[0.98]" : "opacity-100 scale-100"
               }`}
