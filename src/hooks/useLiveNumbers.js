@@ -1,5 +1,6 @@
 import useSWR, { mutate } from "swr";
 import { siteNumbers } from "@/utils/siteNumbers";
+import { sendAction } from "@/utils/visits";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 export const url = (path) => (API_BASE_URL ? `${API_BASE_URL}/${path}` : null);
@@ -25,6 +26,7 @@ export function useLiveNumbers({ extension, stats }) {
 
 // Counts one extension download on the server, and adds it on this visitor's screen right away
 export function countExtensionDownload() {
+  sendAction("download");
   if (!API_BASE_URL) return;
   const show = (next) => mutate(COUNT_URL, next, { revalidate: false });
   show((now) => now?.data && { ...now, data: { ...now.data, count: now.data.count + 1 } });

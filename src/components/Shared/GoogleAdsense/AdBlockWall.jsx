@@ -18,6 +18,7 @@ import {
   sawWall,
   shouldShowWall,
 } from "@/utils/adBlock";
+import { sendAction } from "@/utils/visits";
 import { loadAdScript } from "./AdUnit";
 
 const enabled = process.env.NEXT_PUBLIC_ADBLOCK_WALL !== "off";
@@ -163,6 +164,7 @@ export default function AdBlockWall() {
     reportedRef.current = true;
     rememberWall();
     sendGAEvent("event", "adblock_wall_shown", { reason });
+    sendAction("wall");
   }, [show, reason]);
 
   // 6. Visitors who have seen the wall get a real page load on link clicks, so check 1 runs on every page and

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FiHome, FiGrid } from "react-icons/fi";
+import { ReportNotFound } from "@/components/Shared/ReportEvents";
 
 export const metadata = {
   title: "404 - Page Not Found",
@@ -13,6 +14,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-canvas px-4 py-16 text-fg">
+      <ReportNotFound />
       <div className="relative max-w-xl w-full mx-auto p-8 sm:p-12 rounded-panel bg-surface/80 border border-line backdrop-blur-md text-center">
         {/* Subtle decorative CAD grid glow */}
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-40 h-40 bg-action/10 rounded-full blur-3xl pointer-events-none" />

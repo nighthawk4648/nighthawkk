@@ -10,6 +10,8 @@ import ResponsiveBannerAd from "@/components/Shared/GoogleAdsense/ResponsiveBann
 import { formatLabel } from "@/utils/formatAssetSize";
 import { canDownloadFree, countFreeDownload, getStore } from "@/utils/freeDownloads";
 import { viewerImages } from "@/utils/assetImages";
+import { sendEvent } from "@/utils/siteEvents";
+import { sendAction } from "@/utils/visits";
 import { useAssetAccess } from "./useAssetAccess";
 import { useModelViewer } from "./useModelViewer";
 import AssetBreadcrumb from "./AssetBreadcrumb";
@@ -26,7 +28,7 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
   const [toast, setToast] = useState(null);
 
   const access = useAssetAccess(assetDetails);
-  const { isPatron, isAuthenticated, authLoading } = access;
+  const { isPatron, isAuthenticated, isBlocked, authLoading } = access;
 
   const images = useMemo(() => viewerImages(assetDetails), [assetDetails]);
   const viewer = useModelViewer(images);
@@ -39,13 +41,19 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
     }, 3200);
   };
 
+  // The box of a locked PRO model; a signed-in member without PRO who wanted it is counted
+  const openLocked = () => {
+    if (isAuthenticated && !isBlocked) sendEvent({ type: "wanted_pro", assetId: assetDetails.id });
+    setShowModal(true);
+  };
+
   // Download handler
   const handleDownload = () => {
     if (!assetDetails?.id) return;
 
     // PRO models need a signed-in PRO account; everything else downloads directly
     if (assetDetails?.access_type === "paid" && !isPatron) {
-      setShowModal(true);
+      openLocked();
       return;
     }
 
@@ -60,6 +68,7 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
     }
 
     setIsDownloading(true);
+    sendAction("download");
 
     // The session cookie proves who is downloading; no token goes in the URL
     const downloadUrl = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/assets/${assetDetails.id}/download`;
@@ -188,7 +197,7 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
               formatName={formatLabel(categoryName)}
               isDownloading={isDownloading}
               onDownload={handleDownload}
-              onLocked={() => setShowModal(true)}
+              onLocked={openLocked}
             />
 
             {/* 3D Asset License & Model Guarantee Card (Separates Download from Ad) */}

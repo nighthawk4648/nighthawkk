@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FiCheck } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext";
@@ -9,6 +9,7 @@ import { useOffer } from "@/hooks/useOffer";
 import { authRequest, startCheckout } from "@/utils/authApi";
 import { hasLivePolar, isAdFree, polarProblem } from "@/utils/membership";
 import { PLANS, halfPrice, nextCheckDelay, yearlyPrice, yearlyFullPrice } from "@/utils/pricing";
+import { sendEvent } from "@/utils/siteEvents";
 import ManageBillingButton from "./ManageBillingButton";
 
 const planButton = (popular) =>
@@ -33,6 +34,14 @@ export default function PricingClient() {
     `px-4 py-1.5 rounded-full text-xs font-semibold transition-colors ${
       active ? "bg-action text-canvas" : "text-fg-secondary hover:text-fg"
     }`;
+
+  // A signed-in member saw the prices: once per visit to the page
+  const sentPrices = useRef(false);
+  useEffect(() => {
+    if (loading || !user || sentPrices.current) return;
+    sentPrices.current = true;
+    sendEvent({ type: "prices" });
+  }, [loading, user]);
 
   // Polar tells our server about the payment a moment after the visitor returns, so ask again until it shows
   useEffect(() => {

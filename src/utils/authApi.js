@@ -3,9 +3,10 @@ import { errorText } from "./errorText.js";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
-// Full-page link that starts "Continue with Google" and brings the visitor back to `next`
-export const googleStartUrl = (next = "/") =>
-  `${API_BASE_URL}/google/start?next=${encodeURIComponent(next)}`;
+// Full-page link that starts "Continue with Google" and brings the visitor back to `next`.
+// `from` and `page` are where they first came from and the first page they saw.
+export const googleStartUrl = (next = "/", from, page) =>
+  `${API_BASE_URL}/google/start?next=${encodeURIComponent(next)}${from ? `&from=${encodeURIComponent(from)}` : ""}${page ? `&page=${encodeURIComponent(page)}` : ""}`;
 
 // The session lives in an HttpOnly cookie, so the browser must send credentials.
 async function apiRequest(path, { method = "POST", body } = {}) {

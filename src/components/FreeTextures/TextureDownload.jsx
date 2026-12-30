@@ -4,6 +4,7 @@ import { FiDownload } from "react-icons/fi";
 import { useAuth } from "@/contexts/AuthContext";
 import { canDownloadFree, countFreeDownload, getStore } from "@/utils/freeDownloads";
 import { RESOLUTIONS, textureMaps } from "@/utils/polyhaven";
+import { sendAction } from "@/utils/visits";
 
 const fail = (what) => {
   throw new Error(what);
@@ -81,6 +82,7 @@ export default function TextureDownload({ id, name }) {
       a.download = `${id}_${resolution}.zip`;
       document.body.appendChild(a);
       a.click();
+      sendAction("download");
       document.body.removeChild(a);
       // Revoking at once breaks the save in some browsers
       setTimeout(() => URL.revokeObjectURL(url), 60000);

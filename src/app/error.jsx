@@ -3,8 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { FiAlertTriangle, FiHome, FiRefreshCw } from "react-icons/fi";
+import { useReportError } from "@/components/Shared/ReportEvents";
 
 export default function ErrorPage({ error, reset }) {
+  useReportError(error);
+
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-canvas px-4 py-16 text-fg">
       <div className="relative max-w-xl w-full mx-auto p-8 sm:p-12 rounded-panel bg-surface/80 border border-line backdrop-blur-md text-center">

@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import { useHydrated } from "@/hooks/useHydrated";
 import { FcGoogle } from "react-icons/fc";
 import { approveExtension, authRequest, googleStartUrl } from "@/utils/authApi";
 import { cleanConnectCode, forgetConnect, recallConnectPath, rememberConnect } from "@/utils/extensionConnect";
+import { getStore } from "@/utils/freeDownloads";
 import { authPath, safeReturnPath } from "@/utils/safeReturnPath";
+import { visitPage, visitSource } from "@/utils/visitSource";
 import { Field, Message, buttonClass, checkboxClass, linkClass, socialClass, useSubmit } from "./formParts";
 
 // Reasons the backend sends back after a Google sign-in did not finish (/login?error=...)
@@ -47,9 +50,12 @@ function Panel({ title, subtitle, children, footer, modal = false }) {
 
 // Google, then "or": the same for signing in and signing up (it creates the account when it is new)
 function SocialOptions({ next }) {
+  const hydrated = useHydrated(); // the server does not know the source
+  const from = hydrated ? visitSource(getStore()) : undefined;
+  const page = hydrated ? visitPage(getStore()) : undefined;
   return (
     <>
-      <a href={googleStartUrl(next)} className={socialClass}>
+      <a href={googleStartUrl(next, from, page)} className={socialClass}>
         <FcGoogle className="h-5 w-5" /> Continue with Google
       </a>
       <div className="my-[22px] flex items-center gap-3 text-[13px] text-fg-muted">
@@ -125,7 +131,14 @@ export function SignUpPanel({ next, team, modal = false, onSwitch }) {
   const { busy, error, submit } = useSubmit(async (form) => {
     const email = form.get("email");
     const res = await authRequest("/register", {
-      body: { name: form.get("name"), email, password: form.get("password"), marketingOptIn: form.get("marketingOptIn") === "on" },
+      body: {
+        name: form.get("name"),
+        email,
+        password: form.get("password"),
+        marketingOptIn: form.get("marketingOptIn") === "on",
+        source: visitSource(getStore()),
+        firstPage: visitPage(getStore()),
+      },
     });
     if (res.ok) setSentTo(email);
     return res;

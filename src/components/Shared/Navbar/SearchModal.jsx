@@ -10,6 +10,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { sawWall } from "@/utils/adBlock";
 import { isAdFree } from "@/utils/membership";
 import { hasFiles, pastedImage } from "@/utils/photoSearch";
+import { searchReporter, sendEvent } from "@/utils/siteEvents";
+import { sendAction } from "@/utils/visits";
 import { usePhotoPicker } from "@/hooks/usePhotoPicker";
 
 // Module-scope LRU cache: survives unmounts, capped at 40 entries
@@ -44,6 +46,13 @@ export default function SearchModal({
   const dragDepth = useRef(0);
   const fileInputRef = useRef(null);
   const { choosePhoto: searchPhoto } = usePhotoPicker();
+  const [reportSearch] = useState(() =>
+    searchReporter((body) => {
+      sendEvent(body);
+      sendAction("search");
+    }),
+  );
+  const typed = useRef(false); // the words of a suggestion chip are ours, not the visitor's
 
   // Focus the input on open
   useEffect(() => {
@@ -129,7 +138,17 @@ export default function SearchModal({
     };
   }, [searchable, cacheKey, trimmed]);
 
+  // Words that stayed for a moment and got an answer are counted
+  const answered = searchable && !loading && !!results;
+  useEffect(() => {
+    if (!answered || !typed.current) return;
+    const timer = setTimeout(() => reportSearch(trimmed), 1500);
+    return () => clearTimeout(timer);
+  }, [answered, trimmed, reportSearch]);
+
+  // Enter and a chosen result both end here
   const handleSelect = (url) => {
+    if (typed.current) reportSearch(query);
     onClose();
     // Visitors who have seen the ad-block wall get a real page load, so its check runs again (see AdBlockWall)
     if (!isAdFree(user) && sawWall()) window.location.assign(url);
@@ -284,6 +303,7 @@ export default function SearchModal({
             value={query}
             onChange={(e) => {
               const next = e.target.value;
+              typed.current = true;
               setQuery(next);
               setSelectedIndex(-1);
               if (next.trim().length < 2) setAnswer({ key: "", data: null });
@@ -505,6 +525,7 @@ export default function SearchModal({
                   <div
                     key={idx}
                     onClick={() => {
+                      typed.current = false;
                       setQuery(item.query);
                       inputRef.current?.focus();
                     }}
