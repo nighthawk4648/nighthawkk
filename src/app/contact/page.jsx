@@ -1,6 +1,10 @@
 import React from "react";
 import ContactPageClient from "@/components/Contact/ContactPageClient";
+import { SocialIcons } from "@/components/Shared/SocialLinks";
+import getData, { getOptional } from "@/utils/getData";
+import { iconItems } from "@/utils/socialView";
 import { buildPageMetadata } from "@/utils/seo";
+import { siteInfo } from "@/utils/siteInfo";
 import { JsonLd, generateBreadcrumbSchema } from "@/utils/schema";
 
 export const metadata = buildPageMetadata({
@@ -10,7 +14,7 @@ export const metadata = buildPageMetadata({
   pathname: "/contact",
 });
 
-const contactPageSchema = {
+const contactPageSchema = (email) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -27,16 +31,20 @@ const contactPageSchema = {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "Customer Support & Studio Commissions",
-          email: "support@sketchshaper.com",
-          telephone: "+8801956274648",
+          email,
           availableLanguage: ["English", "Bengali"],
         },
       },
     },
   ],
-};
+});
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [social, site] = await Promise.all([getOptional("social/site"), getData("general/site")]);
+  const { email, whatsappUrl } = siteInfo(site?.data);
+  const { look, items } = social?.data ?? {};
+  const follow = look?.contact && iconItems(items).length > 0 ? <SocialIcons look={look} items={items} /> : null;
+
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Contact & Studio Commission", url: "/contact" },
@@ -44,9 +52,9 @@ export default function ContactPage() {
 
   return (
     <>
-      <JsonLd data={contactPageSchema} />
+      <JsonLd data={contactPageSchema(email)} />
       <JsonLd data={breadcrumbSchema} />
-      <ContactPageClient />
+      <ContactPageClient follow={follow} whatsappUrl={whatsappUrl} />
     </>
   );
 }

@@ -252,6 +252,14 @@ html[data-auth="pro"] .auth-pending {
 html[data-auth="pro"] .ad-slot {
   display: none;
 }
+/* The announcement bar, before the first paint: over, closed by this visitor, or a member who gets none */
+html[data-bar-over] .site-bar,
+html[data-bar="closed"] .bar-can-close,
+html[data-auth="pro"] .bar-not-for-members,
+html[data-auth="pro"] .bar-visitor,
+html:not([data-auth="pro"]) .bar-member {
+  display: none;
+}
 
 /* View transitions: card picture morphs into the page picture, header stays put, no motion for reduced-motion users */
 ::view-transition {
@@ -346,6 +354,27 @@ html:active-view-transition .site-header {
   }
 }
 
+/* Homepage slider: the new photo pushes the old one out (--shift is 100% or -100%), or fades in over it.
+   Reduced motion: the rule above makes these instant */
+@keyframes hero-in {
+  from { transform: translateX(var(--shift)); }
+}
+@keyframes hero-out {
+  to { transform: translateX(calc(var(--shift) * -1)); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+}
+.hero-in {
+  animation: hero-in 750ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+.hero-out {
+  animation: hero-out 750ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+.hero-fade {
+  animation: hero-fade 900ms ease both;
+}
+
 /* Site numbers: arrowheads on the lines either side of each number; they take the line's colour */
 .sn-line::after {
   content: "";
@@ -363,4 +392,101 @@ html:active-view-transition .site-header {
 .sn-line:last-child::after {
   right: 0;
   transform: rotate(225deg);
+}
+
+/* Supported by: --sup-n cards side by side (--sup-phone below 640px, --sup-cols from there), heights by size */
+.sup {
+  --sup-g: 10px;
+  --sup-n: var(--sup-phone);
+}
+.sup-small { --sup-card: 72px; --sup-logo: 36px; }
+.sup-medium { --sup-card: 88px; --sup-logo: 52px; }
+.sup-large { --sup-card: 112px; --sup-logo: 72px; }
+.sup-card {
+  flex: none;
+  /* The 0.02px keeps a full row from wrapping on rounding */
+  width: calc((100% - var(--sup-g) * (var(--sup-n) - 1)) / var(--sup-n) - 0.02px);
+  height: var(--sup-card);
+}
+.sup-logo {
+  width: auto;
+  height: min(100%, calc(var(--sup-logo) * var(--sup-zoom)));
+  min-width: 0;
+  max-width: calc(90% * min(1, var(--sup-zoom)));
+}
+@media (min-width: 640px) {
+  .sup {
+    --sup-g: 1.5rem;
+    --sup-n: var(--sup-cols);
+  }
+  .sup-small { --sup-card: 104px; --sup-logo: 44px; }
+  .sup-medium { --sup-card: 128px; --sup-logo: 64px; }
+  .sup-large { --sup-card: 152px; --sup-logo: 96px; }
+  .sup-logo {
+    max-width: calc(85% * min(1, var(--sup-zoom)));
+  }
+}
+@media (min-width: 1024px) {
+  .sup {
+    --sup-g: 2rem;
+  }
+  .sup-small { --sup-card: 128px; --sup-logo: 64px; }
+  .sup-medium { --sup-card: 160px; --sup-logo: 96px; }
+  .sup-large { --sup-card: 192px; --sup-logo: 136px; }
+}
+
+/* Its moving row: two equal sets, moved by half. The padding leaves room for the hover glow */
+.sup-view {
+  container-type: inline-size;
+  overflow: hidden;
+  padding-block: 24px;
+  margin-block: -24px;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.sup-track {
+  display: flex;
+  width: max-content;
+  animation: sup-move linear infinite;
+}
+.sup-track .sup-card {
+  width: calc((100cqw - var(--sup-g) * (var(--sup-n) - 1)) / var(--sup-n) - 0.02px);
+  margin-right: var(--sup-g);
+}
+.sup-view:hover .sup-track,
+.sup-stopped .sup-track {
+  animation-play-state: paused;
+}
+/* A logo reached with the keyboard: the row stands still, so the browser can bring it into view */
+.sup-view:has(:focus-visible) {
+  mask-image: none;
+}
+.sup-view:has(:focus-visible) .sup-track {
+  animation: none;
+}
+.sup-view :focus-visible {
+  outline-offset: -2px;
+}
+@keyframes sup-move {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sup-view {
+    mask-image: none;
+  }
+  .sup-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sup-g);
+    animation: none;
+  }
+  .sup-left .sup-track {
+    justify-content: flex-start;
+  }
+  .sup-track .sup-card {
+    margin-right: 0;
+  }
+  .sup-track > [aria-hidden] {
+    display: none;
+  }
 }

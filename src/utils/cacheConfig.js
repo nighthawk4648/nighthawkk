@@ -11,10 +11,8 @@ const LONG_LIVED = [
   "categories",
   "categories/nav",
   "sub-categories",
-  "social",
+  "social/site",
   "pages",
-  "supportedby",
-  "sliders",
   "polar/offer", // in the layout: a shorter time would rebuild every page that often
 ];
 

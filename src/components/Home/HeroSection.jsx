@@ -1,67 +1,21 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import HeroSlider from "@/components/Home/HeroSlider";
+import TestBar from "@/components/Shared/TestBar";
 import { useOffer } from "@/hooks/useOffer";
-import { getOriginalImageUrl } from "@/utils/imageUrl";
+import { useTryDraft } from "@/hooks/useTryDraft";
 
 export default function HeroSection({
   totalModels = 4280,
-  sliders = [],
+  settings,
+  slides,
   onOpenSearch,
 }) {
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const newYear = useOffer();
-  const touchStartX = useRef(null);
-  const touchEndX = useRef(null);
-
-  // Auto-advance slides every 6 seconds if multiple sliders exist
-  useEffect(() => {
-    if (!sliders || sliders.length <= 1) return;
-    const interval = setInterval(() => {
-      setActiveSlideIndex((prev) => (prev + 1) % sliders.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [sliders]);
-
-  // Touch swipe gesture handlers for mobile
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStartX.current || !touchEndX.current) {
-      touchStartX.current = null;
-      touchEndX.current = null;
-      return;
-    }
-    const distance = touchStartX.current - touchEndX.current;
-    const minSwipeDistance = 45;
-
-    if (distance > minSwipeDistance && sliders.length > 1) {
-      // Swiped left -> next slide
-      setActiveSlideIndex((prev) => (prev + 1) % sliders.length);
-    } else if (distance < -minSwipeDistance && sliders.length > 1) {
-      // Swiped right -> prev slide
-      setActiveSlideIndex((prev) => (prev - 1 + sliders.length) % sliders.length);
-    }
-
-    touchStartX.current = null;
-    touchEndX.current = null;
-  };
-
-  const hasRealSlides = Array.isArray(sliders) && sliders.length > 0;
-  const currentSlide = hasRealSlides ? sliders[activeSlideIndex] : null;
-  const currentSlideImage = currentSlide?.image
-    ? getOriginalImageUrl(currentSlide.image)
-    : null;
-  const currentSlideLogo = currentSlide?.logo
-    ? getOriginalImageUrl(currentSlide.logo)
-    : null;
+  const draft = useTryDraft("slider"); // in the panel's test window: its unsaved slider
+  const hero = draft || { settings, slides };
+  const photos = (hero.slides || []).filter((slide) => slide.image);
 
   return (
     <section className="relative min-h-0 lg:min-h-[calc(100vh-5.5rem)] flex flex-col justify-center pt-4 sm:pt-6 pb-12 sm:pb-16 lg:pb-20 px-4 md:px-[0.5in] w-full overflow-hidden">
@@ -87,9 +41,9 @@ export default function HeroSection({
           </h1>
 
           {/* Lead Paragraph */}
-          {(currentSlide?.short_description || currentSlide?.description) && (
+          {hero.settings?.text && (
             <p className="text-sm sm:text-lg lg:text-xl text-fg-secondary leading-relaxed mb-6 sm:mb-8 max-w-lg transition-opacity duration-300">
-              {currentSlide?.short_description || currentSlide?.description}
+              {hero.settings.text}
             </p>
           )}
 
@@ -186,67 +140,9 @@ export default function HeroSection({
 
         {/* Right Major Column: Viewport Frame (Real Slider OR Designed Typographic CAD Empty State) */}
         <div className="relative w-full min-w-0">
-          {hasRealSlides && currentSlideImage ? (
-            <div
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] min-h-[220px] sm:min-h-[440px] lg:min-h-[490px] w-full rounded-panel overflow-hidden border border-line bg-surface relative group touch-pan-y"
-            >
-              <Image
-                src={currentSlideImage}
-                alt={currentSlide.name || "Curated scene"}
-                fill
-                priority
-                fetchPriority="high"
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/25 to-transparent pointer-events-none" />
-
-              {/* Center Brand Overlay (Logo & Title) */}
-              {(currentSlideLogo || currentSlide.name) && (
-                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-6 text-center pointer-events-none">
-                  {currentSlideLogo && (
-                    <div className="mb-2 sm:mb-3 drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)]">
-                      <Image
-                        src={currentSlideLogo}
-                        alt={currentSlide.name ? `${currentSlide.name} logo` : "Collection logo"}
-                        width={320}
-                        height={80}
-                        className="h-12 sm:h-20 lg:h-24 w-auto max-w-[220px] sm:max-w-[340px] object-contain"
-                      />
-                    </div>
-                  )}
-                  {currentSlide.name && (
-                    <h3 className="text-lg sm:text-2xl lg:text-3xl font-semibold text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] tracking-tight font-sans">
-                      {currentSlide.name}
-                    </h3>
-                  )}
-                </div>
-              )}
-
-              {/* Carousel Pagination Indicator Dots (Thumb accessible) */}
-              {sliders.length > 1 && (
-                <div className="absolute bottom-4 right-4 sm:top-6 sm:right-6 sm:bottom-auto flex items-center gap-2 glass-panel px-3 py-1.5 rounded-full z-10">
-                  {sliders.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setActiveSlideIndex(idx)}
-                      aria-label={`Go to slide ${idx + 1}`}
-                      className={`rounded-full transition-all cursor-pointer ${
-                        idx === activeSlideIndex
-                          ? "w-4 h-2 bg-action"
-                          : "w-2 h-2 bg-fg-secondary/50 hover:bg-fg-secondary"
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
+          {photos.length > 0 ? (
+            // The key starts a draft from its first photo
+            <HeroSlider key={draft ? "test" : "live"} settings={hero.settings || {}} slides={photos} test={Boolean(draft)} />
           ) : (
             /* Designed Typographic CAD Empty State */
             <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] min-h-[220px] sm:min-h-[440px] lg:min-h-[490px] w-full rounded-panel overflow-hidden border border-line bg-surface relative flex flex-col justify-between p-4 sm:p-8 lg:p-10">
@@ -288,6 +184,7 @@ export default function HeroSection({
           )}
         </div>
       </div>
+      {draft && <TestBar />}
     </section>
   );
 }

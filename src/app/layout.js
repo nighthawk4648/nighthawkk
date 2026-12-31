@@ -5,12 +5,14 @@ import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ErrorFallback } from "@/components/Shared/ErrorFallback/ErrorFallback";
-import SaleBar from "@/components/Shared/SaleBar";
+import AnnouncementBar from "@/components/Shared/AnnouncementBar";
 import SiteFrame from "@/components/Shared/SiteFrame";
 import Providers from "@/components/Providers";
 import { AUTH_NOTE_SCRIPT } from "@/utils/authNote";
+import { utcDay } from "@/utils/announcementBar";
+import { barScript, siteInfo } from "@/utils/siteInfo";
 import localFont from "next/font/local";
-import { cleanText } from "@/utils/seo";
+import { cleanText, getOgImageUrl } from "@/utils/seo";
 import { JsonLd, generateWebsiteAndOrgSchema } from "@/utils/schema";
 import { loadTextures, withTextureCounts } from "@/utils/polyhaven";
 
@@ -27,18 +29,17 @@ const geistMono = localFont({
 });
 
 export async function generateMetadata() {
-  let applicationSettings;
+  let site;
   try {
-    applicationSettings = await getData("general/application-settings");
+    site = await getData("general/site");
   } catch (e) {
     console.error("Failed to load site metadata:", e);
   }
 
+  const { googleText, shareImage } = siteInfo(site?.data);
   const siteName = "Sketch shaper";
-  const description =
-    cleanText(applicationSettings?.data?.site_description, 160) ||
-    "Free and pro 3D models, textures, and plugins for SketchUp.";
-  const defaultImage = "/assets/seo/social-card-v3.jpg";
+  const description = cleanText(googleText, 160);
+  const defaultImage = shareImage ? getOgImageUrl(shareImage) : "/assets/seo/social-card-v3.jpg";
 
   return {
     metadataBase: new URL("https://www.sketchshaper.com"),
@@ -68,18 +69,18 @@ export default async function RootLayout({ children }) {
   // Only the navbar's featured card: the navbar has its own fallback if this fails
   const featuredAssetPromise = getOptional("assets/247");
   const footerPagesPromise = getData("pages");
-  const socialsPromise = getData("social");
-  const settingsPromise = getOptional("general/application-settings");
+  const socialPromise = getData("social/site");
+  const sitePromise = getData("general/site");
   // Never throws or waits long: only adds the Poly Haven textures to the menu counts
   const texturesPromise = loadTextures();
 
   // Parallel fetch data required by Navbar and Footer
-  const [categories, featuredAsset, footerPages, socials, settings, textures, offer] = await Promise.all([
+  const [categories, featuredAsset, footerPages, social, site, textures, offer] = await Promise.all([
     categoriesPromise,
     featuredAssetPromise,
     footerPagesPromise,
-    socialsPromise,
-    settingsPromise,
+    socialPromise,
+    sitePromise,
     texturesPromise,
     getOptional("polar/offer"),
   ]);
@@ -119,10 +120,10 @@ export default async function RootLayout({ children }) {
     );
   }
 
-  const socialUrls = (socials?.data || []).map((s) => s.url).filter(Boolean);
-  const description =
-    cleanText(settings?.data?.site_description, 300) ||
-    "Free and pro 3D models, textures, and plugins for SketchUp.";
+  const socialUrls = (social?.data?.items || []).map((s) => s.url).filter(Boolean);
+  const { bar, email, footerText, googleText } = siteInfo(site?.data);
+  const description = cleanText(googleText, 300);
+  const hideBarScript = barScript(bar);
 
   return (
     <html
@@ -133,12 +134,13 @@ export default async function RootLayout({ children }) {
       <head>
         {/* data-cfasync: Cloudflare must not delay it, it has to run before the first paint */}
         <script data-cfasync="false" dangerouslySetInnerHTML={{ __html: AUTH_NOTE_SCRIPT }} />
+        {hideBarScript && <script data-cfasync="false" dangerouslySetInnerHTML={{ __html: hideBarScript }} />}
       </head>
       <body className={geistSans.className}>
         <JsonLd data={generateWebsiteAndOrgSchema(socialUrls, { description })} />
         <Providers offer={offer}>
           <SiteFrame>
-            <SaleBar />
+            <AnnouncementBar bar={bar} today={utcDay()} />
             <Navbar
               categories={withTextureCounts(categories?.data || [], textures)}
               featuredAsset={featuredCard || null}
@@ -151,7 +153,9 @@ export default async function RootLayout({ children }) {
             <Footer
               categories={categories?.data || []}
               footerPages={footerPages?.data || []}
-              socials={socials?.data || []}
+              social={social?.data}
+              footerText={footerText}
+              email={email}
             />
           </SiteFrame>
         </Providers>

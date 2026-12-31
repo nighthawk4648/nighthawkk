@@ -23,9 +23,6 @@ import {
   FiChevronDown,
 } from "react-icons/fi";
 
-const WHATSAPP_NUMBER = "+880 1956274648";
-const phoneFormatted = WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
-const WHATSAPP_URL = `https://wa.me/${phoneFormatted}`;
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // the server refuses more
 
 const REQUEST_OPTIONS = [
@@ -127,7 +124,7 @@ const RECENT_PROJECTS = [
   },
 ];
 
-export default function ContactPageClient() {
+export default function ContactPageClient({ follow, whatsappUrl }) {
   const cardRef = useRef(null);
   const glowRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -377,7 +374,9 @@ export default function ContactPageClient() {
         success: false,
         message:
           err.message ||
-          "Failed to send your request. Please try again or reach out directly via WhatsApp.",
+          (whatsappUrl
+            ? "Failed to send your request. Please try again or reach out directly via WhatsApp."
+            : "Failed to send your request. Please try again."),
       });
     } finally {
       setIsSubmitting(false);
@@ -411,23 +410,32 @@ export default function ContactPageClient() {
             </div>
 
             {/* Direct WhatsApp Action Bar */}
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-between gap-3 rounded-tile border border-hairline bg-surface-raised/40 hover:border-action/40 p-3 text-xs text-fg transition-all cursor-pointer backdrop-blur-sm"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-control bg-action-tintBg text-action shrink-0">
-                  <FiPhone className="h-4 w-4" />
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-between gap-3 rounded-tile border border-hairline bg-surface-raised/40 hover:border-action/40 p-3 text-xs text-fg transition-all cursor-pointer backdrop-blur-sm"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-control bg-action-tintBg text-action shrink-0">
+                    <FiPhone className="h-4 w-4" />
+                  </div>
+                  <div className="text-left font-mono text-[11px]">
+                    <div className="font-semibold text-fg text-[13px]">Direct WhatsApp Desk</div>
+                    <span className="text-action text-xs">Instant chat with studio</span>
+                  </div>
                 </div>
-                <div className="text-left font-mono text-[11px]">
-                  <div className="font-semibold text-fg text-[13px]">Direct WhatsApp Desk</div>
-                  <span className="text-action text-xs">Instant chat with studio</span>
-                </div>
+                <FiExternalLink className="h-3.5 w-3.5 text-fg-muted shrink-0" />
+              </a>
+            )}
+
+            {follow && (
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wide text-fg-secondary mb-3">Follow us</p>
+                {follow}
               </div>
-              <FiExternalLink className="h-3.5 w-3.5 text-fg-muted shrink-0" />
-            </a>
+            )}
 
             {/* The 5 Option Buttons in 2-Column Grid */}
             <div className="pt-1">

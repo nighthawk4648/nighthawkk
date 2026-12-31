@@ -8,22 +8,27 @@ import SupportDesk from "@/components/Home/SupportDesk";
 import SupportedBy from "@/components/Shared/SupportedBy/SupportedBy";
 import getData, { getOptional } from "@/utils/getData";
 import { buildPageMetadata } from "@/utils/seo";
+import { siteInfo } from "@/utils/siteInfo";
 
-export const metadata = buildPageMetadata({
-  title: "Sketch shaper: Free SketchUp 3D Models, Textures & Plugins",
-  description:
-    "Discover free and pro SketchUp 3D models, high-quality textures, and helpful plugins for your next creative project.",
-  pathname: "/",
-});
+export async function generateMetadata() {
+  const { googleText, shareImage } = siteInfo((await getData("general/site"))?.data);
+  return buildPageMetadata({
+    title: "Sketch shaper: Free SketchUp 3D Models, Textures & Plugins",
+    description: googleText,
+    image: shareImage,
+    pathname: "/",
+  });
+}
 
 export default async function Home() {
-  const carouselsPromise = getData("sliders");
+  const carouselsPromise = getData("sliders/home");
   const categoriesPromise = getData("categories/nav");
   const latestAssetsPromise = getData("assets/pages?page=1&limit=18&order=desc");
   const extensionPromise = getOptional("extension-downloads/MyExtension");
   const statsPromise = getOptional("site-stats");
   const blogsPromise = getData("blogs");
-  const supportedByPromise = getData("supportedby");
+  const supportedByPromise = getData("supportedby/site");
+  const sitePromise = getData("general/site");
 
   const [
     carousels,
@@ -33,6 +38,7 @@ export default async function Home() {
     stats,
     blogs,
     supportedby,
+    site,
   ] = await Promise.all([
     carouselsPromise,
     categoriesPromise,
@@ -41,6 +47,7 @@ export default async function Home() {
     statsPromise,
     blogsPromise,
     supportedByPromise,
+    sitePromise,
   ]);
 
   // Calculate live total models from database or fallback to 4,280
@@ -77,7 +84,8 @@ export default async function Home() {
     <main className="w-full overflow-x-hidden selection:bg-action selection:text-canvas">
       {/* 1. Hero Section (CAD Viewport Golden Split 1fr : 1.618fr) */}
       <HeroSection
-        sliders={carousels?.data || []}
+        settings={carousels?.data?.settings}
+        slides={carousels?.data?.slides}
         totalModels={totalModels}
       />
 
@@ -100,10 +108,10 @@ export default async function Home() {
       <ArticlesSection blogs={blogs?.data || []} />
 
       {/* 8. Support & Custom 3D Modeling Desk */}
-      <SupportDesk />
+      <SupportDesk whatsappUrl={siteInfo(site?.data).whatsappUrl} />
 
       {/* 9. Supported By Partners */}
-      <SupportedBy supportedby={supportedby?.data || []} />
+      <SupportedBy section={supportedby?.data} />
     </main>
   );
 }

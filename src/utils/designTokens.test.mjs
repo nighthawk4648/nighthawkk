@@ -8,7 +8,8 @@ const SRC = fileURLToPath(new URL("..", import.meta.url));
 
 // Class names the design tokens in tailwind.config.js replaced; each hit means a stray ad-hoc class
 const BANNED = [
-  [/(?<![\w-])rounded(?!(?:-(?:t|b|l|r|tl|tr|bl|br|s|e|ss|se|es|ee))?-(?:tag|control|tile|panel|full|none)(?![\w-]))/, "radius: use rounded-tag/control/tile/panel/full"],
+  // shape === "rounded" is a footer icon shape's name, not a class
+  [/(?<![\w-])(?<!shape === ")rounded(?!(?:-(?:t|b|l|r|tl|tr|bl|br|s|e|ss|se|es|ee))?-(?:tag|control|tile|panel|full|none)(?![\w-]))/, "radius: use rounded-tag/control/tile/panel/full"],
   [/(?<![\w-])shadow-(?:(?:xs|sm|md|lg|xl|2xl|inner)(?![\w-])|(?:black|action)\/|\[)/, "shadow: use shadow-raise/float/glow or none"],
   [/(bg|border)-white\//, "white tint: use bg-tint-N or border-hairline(-strong)"],
   [/text-fg-secondary\/|text-line-control/, "faint text: use text-fg-muted"],

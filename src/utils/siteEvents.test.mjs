@@ -21,6 +21,20 @@ test("an automated browser sends nothing", (t) => {
   assert.equal(fetchMock.mock.callCount(), 0);
 });
 
+test("the panel's test window sends nothing", (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => {});
+  t.after(() => {
+    delete globalThis.location;
+    delete globalThis.opener;
+  });
+  globalThis.location = { search: "?try=popup" };
+  sendEvent({ type: "prices" });
+  assert.equal(fetchMock.mock.callCount(), 1, "a visitor who types ?try= still counts");
+  globalThis.opener = {};
+  sendEvent({ type: "prices" });
+  assert.equal(fetchMock.mock.callCount(), 1);
+});
+
 test("a failed send never throws", (t) => {
   const fetchMock = t.mock.method(globalThis, "fetch", () => Promise.reject(new Error("offline")));
   assert.doesNotThrow(() => sendEvent({ type: "prices" }));

@@ -5,6 +5,8 @@ import img2 from "../../../public/assets/aboutus/img2.jpg";
 import img3 from "../../../public/assets/aboutus/img3.jpg";
 import { buildPageMetadata } from "@/utils/seo";
 import { JsonLd, generateBreadcrumbSchema, ORG_REF } from "@/utils/schema";
+import getData from "@/utils/getData";
+import { siteInfo } from "@/utils/siteInfo";
 
 export const metadata = buildPageMetadata({
   title: "About Us & Team",
@@ -60,6 +62,8 @@ const panelClass =
   "bg-surface/30 backdrop-blur-2xl rounded-panel border border-hairline p-6 sm:p-8";
 
 const AboutUs = async () => {
+  const { email } = siteInfo((await getData("general/site"))?.data);
+
   return (
     <div className="w-full min-h-screen text-fg font-sans py-8 sm:py-12 px-4 md:px-[0.5in]">
       <JsonLd data={aboutPageSchema} />
@@ -152,7 +156,7 @@ const AboutUs = async () => {
               <br />
               <br />
               The easiest way to get in touch with us is via email:{" "}
-              <strong className="text-fg">support@sketchshaper.com</strong>.
+              <strong className="text-fg">{email}</strong>.
             </p>
           </div>
         </div>
