@@ -18,3 +18,15 @@ test("real scripts, handlers and javascript: urls are removed", () => {
 test("plain entities are left for the browser to render", () => {
   assert.equal(sanitizeHtml("<p>Extensions &gt; Manager &amp; more</p>"), "<p>Extensions &gt; Manager &amp; more</p>");
 });
+
+test('a ">" inside a quoted attribute does not end the tag', () => {
+  assert.equal(sanitizeHtml('<p><img alt="size > 2 m" src="/x.png">ok</p>'), '<p><img alt="size > 2 m" src="/x.png">ok</p>');
+  assert.equal(sanitizeHtml('<p class="a" ">ok</p>'), '<p class="a">ok</p>');
+});
+
+test("removing one tag never builds another", () => {
+  for (const html of ["<<x>img src=x onerror=alert(1)>", "<<<x>x>img src=x onerror=alert(1)>", "</<x>script>"]) {
+    assert.ok(!/<[a-z/]/i.test(sanitizeHtml(html)), sanitizeHtml(html));
+  }
+  assert.equal(sanitizeHtml("<p>a < b</p>"), "<p>a &lt; b</p>");
+});

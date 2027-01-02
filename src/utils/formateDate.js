@@ -6,5 +6,6 @@ export function formatDate(isoString) {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC", // the same day on the server and in every browser
   }).format(date);
 }

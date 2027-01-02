@@ -23,7 +23,7 @@ const namedEntities = {
   trade: "™",
 };
 
-function decodeHtmlEntities(value) {
+export function decodeHtmlEntities(value) {
   return value
     .replace(/&(#x[\da-f]+|#\d+|[a-z][\da-z]+);/gi, (entity, code) => {
       if (code[0] !== "#") return namedEntities[code.toLowerCase()] ?? entity;

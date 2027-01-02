@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { notFound } from "next/navigation";
-import { buildPageMetadata, cleanText } from "@/utils/seo";
+import { buildPageMetadata, cleanText, decodeHtmlEntities } from "@/utils/seo";
 import { JsonLd, generateBreadcrumbSchema, ORG_REF } from "@/utils/schema";
 import { notFoundMeta } from "@/utils/validateSlug";
 import { FiArrowLeft, FiArrowUpRight, FiCalendar, FiClock, FiUser } from "react-icons/fi";
@@ -53,7 +53,7 @@ function extractHeadingsAndInjectIds(sections) {
         }
         existingIds.add(slug);
 
-        toc.push({ id: slug, text: plainText, level: tag.toLowerCase() });
+        toc.push({ id: slug, text: decodeHtmlEntities(plainText), level: tag.toLowerCase() });
 
         if (idMatch) {
           return match;

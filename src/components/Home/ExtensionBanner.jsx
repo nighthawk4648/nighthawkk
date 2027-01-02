@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { EXTENSION_FILE, EXTENSION_VERSION } from "@/utils/constants";
 import { countExtensionDownload } from "@/hooks/useLiveNumbers";
 import Link from "next/link";
@@ -8,6 +8,13 @@ import Link from "next/link";
 export default function ExtensionBanner() {
   const [isDownloading, setIsDownloading] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isVideoOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsVideoOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isVideoOpen]);
 
   // The link is a real <a download>: the browser downloads the file, this only counts it
   const handleDownload = () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -276,27 +276,42 @@ export function SignUpForm() {
 export function VerifyEmailForm() {
   const token = useSearchParams().get("token");
   const { setUser } = useAuth();
-  const [state, setState] = useState(token ? "working" : "failed");
-  const [message, setMessage] = useState("");
-  const started = useRef(false);
+  const [state, setState] = useState(token ? "ask" : "failed");
+  // The link alone is not enough: a stranger may have signed up with this address
+  const { busy, error, submit } = useSubmit(async (form) => {
+    const res = await authRequest("/verify-email", { body: { token, password: form.get("password") } });
+    if (res.ok) {
+      setUser(res.data.user);
+      setState("done");
+    } else if (/expired|invalid/i.test(res.message)) {
+      setState("failed");
+    }
+    return res;
+  });
 
-  useEffect(() => {
-    // The link works once, so make sure React's dev double-run does not spend it twice
-    if (!token || started.current) return;
-    started.current = true;
-    authRequest("/verify-email", { body: { token } }).then((res) => {
-      if (res.ok) {
-        setUser(res.data.user);
-        setState("done");
-      } else {
-        setMessage(res.message);
-        setState("failed");
-      }
-    });
-  }, [token, setUser]);
-
-  if (state === "working") {
-    return <AuthCard title="Confirming your email..."><p className="text-sm text-fg-secondary">One moment.</p></AuthCard>;
+  if (state === "ask") {
+    return (
+      <AuthCard
+        title="Confirm your email"
+        subtitle="Enter the password you chose when you signed up."
+        footer="Didn't sign up? You can close this page."
+      >
+        <form onSubmit={submit} className="space-y-4" noValidate>
+          <Field
+            label="Password"
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            aside={<Link href="/forgot-password" className={linkClass}>Forgot it?</Link>}
+          />
+          {error && <Message>{error}</Message>}
+          <button type="submit" disabled={busy} className={buttonClass}>
+            {busy ? "Confirming..." : "Confirm email"}
+          </button>
+        </form>
+      </AuthCard>
+    );
   }
   if (state === "done") {
     const connectPath = recallConnectPath(); // they came here from the SketchUp extension
@@ -314,7 +329,7 @@ export function VerifyEmailForm() {
   return (
     <AuthCard
       title="This link did not work"
-      subtitle={message || "The link is missing, already used, or expired."}
+      subtitle="The link is missing, already used, or expired."
       footer={<Link href="/login" className={linkClass}>Sign in to request a new one</Link>}
     >
       <p className="text-xs text-fg-secondary">Sign in and we will offer to send a fresh link, or create the account again with the same email.</p>

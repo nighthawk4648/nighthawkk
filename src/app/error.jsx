@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FiAlertTriangle, FiHome, FiRefreshCw } from "react-icons/fi";
 import { useReportError } from "@/components/Shared/ReportEvents";
 
-export default function ErrorPage({ error, reset }) {
+export default function ErrorPage({ error }) {
   useReportError(error);
 
   return (
@@ -27,7 +27,7 @@ export default function ErrorPage({ error, reset }) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             type="button"
-            onClick={() => (reset ? reset() : window.location.reload())}
+            onClick={() => window.location.reload()}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-action hover:bg-action-hover active:bg-action-pressed text-canvas font-semibold text-sm transition-all shadow-glow hover:scale-105 cursor-pointer"
           >
             <FiRefreshCw className="w-4 h-4" />

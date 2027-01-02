@@ -13,6 +13,9 @@ import AdUnit from "@/components/Shared/GoogleAdsense/AdUnit";
 import { blogPath } from "@/utils/paths";
 import { EXTENSION_VERSION } from "@/utils/constants";
 
+const readingTime = (blog) =>
+  estimateReadingTime([blog.short_description, blog.paragraph_one, blog.paragraph_two, blog.paragraph_three].join(" "));
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
 
 const BlogsPage = ({ initialData = null }) => {
@@ -152,10 +155,7 @@ const BlogsPage = ({ initialData = null }) => {
                       <span className="text-action">Featured</span>
                       <span>&bull;</span>
                       <span>
-                        {estimateReadingTime(
-                          featuredArticle.short_description ||
-                            featuredArticle.paragraph_one,
-                        )}
+                        {readingTime(featuredArticle)}
                       </span>
                       <span>&bull;</span>
                       <span>
@@ -243,7 +243,7 @@ const BlogsPage = ({ initialData = null }) => {
               <p className="text-xs font-mono text-fg-secondary mt-1">
                 {hasSearch
                   ? `${filteredArticles.length} article${filteredArticles.length === 1 ? "" : "s"} found`
-                  : `${blogs?.length || 0} articles available in library`}
+                  : `${initialData?.pagination?.total ?? (blogs?.length || 0)} articles available in library`}
               </p>
             </div>
 
@@ -315,9 +315,7 @@ const BlogsPage = ({ initialData = null }) => {
                         </span>
                         <span>&bull;</span>
                         <span>
-                          {estimateReadingTime(
-                            article.short_description || article.paragraph_one,
-                          )}
+                          {readingTime(article)}
                         </span>
                         <span>&bull;</span>
                         <span className="truncate max-w-[120px]">
@@ -488,7 +486,7 @@ function CompactArticle({ article }) {
           <span className="text-action">Guide</span>
           <span>&bull;</span>
           <span>
-            {estimateReadingTime(article.short_description || article.paragraph_one)}
+            {readingTime(article)}
           </span>
         </div>
         <h3 className="text-sm sm:text-base font-semibold text-fg group-hover:text-action transition-colors leading-snug line-clamp-2 mb-1">

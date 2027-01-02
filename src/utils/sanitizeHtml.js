@@ -92,7 +92,11 @@ export function sanitizeHtml(html) {
     .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
     .replace(/<(iframe|object|embed|link|meta)[^>]*>/gi, "");
 
-  return withoutUnsafeTags.replace(/(<\/?)([a-zA-Z0-9]+)([^>]*)>/g, (fullMatch, opener, tagName, attributeString) => {
+  // A ">" inside a quoted attribute does not end the tag. A "<" that starts no tag becomes text,
+  // or removing the tag after it could build a new, unchecked one
+  const tags = /(<\/?)([a-zA-Z0-9]+)((?:"[^"]*"|'[^']*'|[^'"<>])*|[^<>]*)>|<(?![!?])/g;
+  return withoutUnsafeTags.replace(tags, (fullMatch, opener, tagName, attributeString) => {
+    if (!opener) return "&lt;";
     const normalizedTag = tagName.toLowerCase();
 
     if (!allowedTags.has(normalizedTag)) {
