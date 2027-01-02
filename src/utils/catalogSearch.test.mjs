@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { catalogApiPath, toCatalogCard, toPhotoMatch, loadCatalogPage, subCategoryOwnItems } from "./catalogSearch.js";
-import { toCatalogItem } from "./polyhaven.js";
 
 process.env.API_URL_INTERNAL = "http://backend.test";
 
@@ -32,7 +31,7 @@ test("toCatalogCard shapes an own item without a source key", () => {
   assert.equal(card.cover, "c.jpg");
 });
 
-test("toCatalogCard shapes a Poly Haven item like toCatalogItem", () => {
+test("toCatalogCard shapes a Poly Haven item", () => {
   const card = toCatalogCard(poly);
   assert.equal(card.href, "/textures/wood-floors/oak-veneer-01-texture");
   assert.deepEqual(card, {
@@ -45,12 +44,6 @@ test("toCatalogCard shapes a Poly Haven item like toCatalogItem", () => {
     sub_category_name: "Wood Floors",
     source: "Poly Haven",
   });
-  const viaCatalogItem = toCatalogItem(
-    poly.sub_category.category,
-    poly.sub_category,
-    { id: "oak_veneer_01", name: "Oak Veneer 01", slug: "oak-veneer-01" },
-  );
-  assert.deepEqual(Object.keys(card), Object.keys(viaCatalogItem));
 });
 
 test("toPhotoMatch is the catalog card plus the match", () => {

@@ -7,9 +7,6 @@ import {
   FiCheckCircle,
   FiAlertCircle,
   FiDownload,
-  FiArrowRight,
-  FiLayers,
-  FiBox,
 } from "react-icons/fi";
 
 export default function RbzConverterClient() {

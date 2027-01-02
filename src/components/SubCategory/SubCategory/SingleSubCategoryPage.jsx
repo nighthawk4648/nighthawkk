@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Loader from "@/components/Shared/Loader/Loader";
 import { ErrorFallback } from "@/components/Shared/ErrorFallback/ErrorFallback";
 import CatalogLayout from "@/components/Catalog/CatalogLayout";
 

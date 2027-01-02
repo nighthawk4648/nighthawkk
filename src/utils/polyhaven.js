@@ -136,23 +136,6 @@ export function texturesForSub(list, sub) {
 export const texturePath = (cat, sub, texture) =>
   `/${cat.slug || slugify(cat.name)}/${sub.slug || slugify(sub.name)}/${texture.slug}-texture`;
 
-// The plain object the catalog cards need (it is sent to the browser, so no raw Poly Haven data)
-export const toCatalogItem = (cat, sub, texture) => ({
-  id: `ph-${texture.id}`,
-  name: texture.name,
-  href: texturePath(cat, sub, texture),
-  thumbnail: textureThumbnail(texture, 384),
-  access_type: "free",
-  size: textureSizeText(texture.dimensions),
-  sub_category_name: sub.name,
-  source: "Poly Haven",
-});
-
-// Catalog items for the given sub-categories of the Textures category. Own assets are never touched
-export function catalogTextures(cat, subs, list) {
-  return subs.flatMap((sub) => texturesForSub(list, sub).map((texture) => toCatalogItem(cat, sub, texture)));
-}
-
 // The Textures category and its sub-category for a sub key, from the nav tree. null if the site has none
 export function findTexturesSub(navCategories, key) {
   const category = (navCategories ?? []).find(isTextureCategory);

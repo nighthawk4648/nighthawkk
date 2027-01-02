@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  catalogTextures,
   describeTexture,
   findTexture,
   findTexturesSub,
@@ -17,7 +16,6 @@ import {
   textureThumbnail,
   texturePath,
   texturesForSub,
-  toCatalogItem,
   withTextureCounts,
 } from "./polyhaven.js";
 
@@ -235,32 +233,6 @@ test("texturesForSub matches the sub-category name, and a null list gives nothin
 test("texturePath uses the slugs, else slugified names, and ends in -texture", () => {
   assert.equal(texturePath(textures, sub("Wood", { slug: "wood-floors" }), oak), "/textures/wood-floors/oak-veneer-01-texture");
   assert.equal(texturePath({ name: "Textures", slug: null }, sub("Fabric & Leather"), oak), "/textures/fabric-leather/oak-veneer-01-texture");
-});
-
-test("toCatalogItem is the plain card object", () => {
-  const texture = {
-    ...oak,
-    thumbnail_url: "https://cdn.polyhaven.com/a.png?width=256",
-    dimensions: [1830, 1830],
-  };
-  const item = toCatalogItem(textures, wood, texture);
-  assert.deepEqual(item, {
-    id: "ph-oak_veneer_01",
-    name: "Oak Veneer 01",
-    href: "/textures/wood/oak-veneer-01-texture",
-    thumbnail: textureThumbnail(texture, 384),
-    access_type: "free",
-    size: "183 × 183 cm",
-    sub_category_name: "Wood",
-    source: "Poly Haven",
-  });
-  assert.match(item.thumbnail, /width=384&height=384/);
-});
-
-test("catalogTextures gathers the textures of the given sub-categories", () => {
-  const items = catalogTextures(textures, [wood, sub("Stones")], list);
-  assert.deepEqual(items.map((i) => i.id), ["ph-oak_veneer_01", "ph-plywood", "ph-oak_veneer_02", "ph-rock_wall"]);
-  assert.deepEqual(catalogTextures(textures, [wood], null), []);
 });
 
 test("findTexturesSub finds the Textures category and its sub-category by key", () => {

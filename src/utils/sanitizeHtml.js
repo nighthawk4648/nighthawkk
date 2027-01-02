@@ -53,7 +53,6 @@ const sanitizeAttributes = (attributeString, tagName = "") => {
         if (colonIdx === -1) continue;
 
         const prop = trimmed.slice(0, colonIdx).trim().toLowerCase();
-        const val = trimmed.slice(colonIdx + 1).trim().toLowerCase();
 
         // Strip text-indent
         if (prop === "text-indent") continue;

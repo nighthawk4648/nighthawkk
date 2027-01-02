@@ -158,7 +158,6 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
     cover: "cover-1757323725958.png",
     access_type: "free",
     size: "Native .SKP",
-    categoryName: "Sketchup 3D models",
     subCategoryName: "Sofa",
     href: "/sketchup-3d-models/sofa/stockholm-sundhamn-beige-sofa-by-ikea-247",
   };
@@ -170,8 +169,6 @@ export default function Navbar({ categories = [], featuredAsset = null }) {
   // Resolved metadata with guaranteed Stockholm sofa presentation
   const featuredCover = featuredAsset?.cover || STOCKHOLM_SOFA.cover;
   const featuredName = featuredAsset?.name || STOCKHOLM_SOFA.name;
-  const featuredCategoryName =
-    featuredCategory?.name || STOCKHOLM_SOFA.categoryName;
   const featuredSubCategoryName =
     featuredSubCategory?.name || STOCKHOLM_SOFA.subCategoryName;
   const featuredAccessType =

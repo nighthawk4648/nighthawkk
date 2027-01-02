@@ -210,30 +210,3 @@ export function buildPageMetadata({
     },
   };
 }
-
-export function generateCanonicalUrl(pathname) {
-  return buildCanonicalUrl(pathname);
-}
-
-export function getCleanMetadata(pathname, metadata = {}) {
-  const canonical = buildCanonicalUrl(pathname);
-  return {
-    ...metadata,
-    alternates: {
-      ...metadata.alternates,
-      canonical: metadata.alternates?.canonical || canonical,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-      ...metadata.robots,
-    },
-  };
-}
