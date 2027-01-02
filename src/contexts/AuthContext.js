@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { authRequest } from "@/utils/authApi";
 import { rememberAuth } from "@/utils/authNote";
+import { nextTryIn } from "@/utils/nextTryIn";
 
 const AuthContext = createContext(null);
 
@@ -17,14 +18,26 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let alive = true;
-    authRequest("/me", { method: "GET" }).then((res) => {
+    let timer;
+    const ask = async (failures = 0) => {
+      const res = await authRequest("/me", { method: "GET" });
       if (!alive) return;
-      setUserState(res.data?.user || null);
-      rememberAuth(res.data?.user);
+      // No answer does not mean signed out: ask again, and keep the saved note when it stays silent
+      const wait = res.ok ? null : nextTryIn(failures + 1);
+      if (wait) {
+        timer = setTimeout(() => ask(failures + 1), wait);
+        return;
+      }
+      if (res.ok) {
+        setUserState(res.data?.user || null);
+        rememberAuth(res.data?.user);
+      }
       setLoading(false);
-    });
+    };
+    ask();
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
   }, []);
 

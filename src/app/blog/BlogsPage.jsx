@@ -54,6 +54,8 @@ const BlogsPage = ({ initialData = null }) => {
     error,
     observerTarget,
     fetchAllRemaining,
+    retry,
+    stopped,
   } = useInfiniteScroll(fetchBlogs, 10, initialData);
 
   // When a search query is entered, fetch all remaining pages so the search scope covers 100% of the library
@@ -372,7 +374,7 @@ const BlogsPage = ({ initialData = null }) => {
           </div>
 
           {/* Infinite Scroll Observer Target */}
-          {hasMore && !isLoading && !hasSearch && (
+          {hasMore && !isLoading && !hasSearch && !stopped && (
             <div
               ref={observerTarget}
               className="flex justify-center items-center py-10"
@@ -381,6 +383,14 @@ const BlogsPage = ({ initialData = null }) => {
                 <span className="w-2 h-2 rounded-full bg-action animate-ping"></span>
                 <span>Loading more articles...</span>
               </div>
+            </div>
+          )}
+
+          {stopped && !isLoading && (
+            <div className="text-center py-10">
+              <button type="button" onClick={retry} className="text-xs font-mono text-action hover:underline cursor-pointer">
+                Couldn&apos;t load more. Try again
+              </button>
             </div>
           )}
 

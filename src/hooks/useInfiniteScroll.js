@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { nextTryIn } from '@/utils/nextTryIn';
 
 /**
  * Custom hook for infinite scroll pagination
@@ -7,7 +8,8 @@ import { useState, useEffect, useRef, useCallback } from 'react';
  */
 export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null) => {
   const [data, setData] = useState(initialData?.result || []);
-  const [page, setPage] = useState(initialData?.pagination?.currentPage || 1);
+  const [page, setPage] = useState(initialData?.result?.length ? initialData.pagination?.currentPage || 1 : 0); // the last page loaded, 0 = none yet
+  const [failures, setFailures] = useState(0); // in a row
   const [isLoading, setIsLoading] = useState(false);
   const [hasMore, setHasMore] = useState(
     initialData?.pagination
@@ -28,10 +30,11 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
     if (isFetchingRef.current) return;
     isFetchingRef.current = true;
     setIsLoading(true);
-    setError(null);
 
     try {
       const response = await fetchFunction(pageNum, limit);
+      setError(null);
+      setFailures(0);
       
       if (response && response.result && response.pagination) {
         setData(prev => {
@@ -52,6 +55,7 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
     } catch (err) {
       console.error('Error fetching data:', err);
       setError(err.message || 'Failed to fetch data');
+      setFailures(n => n + 1);
     } finally {
       isFetchingRef.current = false;
       setIsLoading(false);
@@ -63,7 +67,6 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
     if (isFetchingRef.current || !hasMoreRef.current) return;
     isFetchingRef.current = true;
     setIsLoading(true);
-    setError(null);
 
     try {
       let currentPageNum = pageRef.current + 1;
@@ -71,6 +74,8 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
 
       while (keepFetching) {
         const response = await fetchFunction(currentPageNum, limit);
+        setError(null);
+        setFailures(0);
         if (response?.result && response?.pagination) {
           setData(prev => {
             const existingIds = new Set(prev.map(item => item?.id));
@@ -95,6 +100,7 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
     } catch (err) {
       console.error('Error fetching all remaining items:', err);
       setError(err.message || 'Failed to fetch all items');
+      setFailures(n => n + 1);
     } finally {
       isFetchingRef.current = false;
       setIsLoading(false);
@@ -121,22 +127,31 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
       { rootMargin: "0px 0px 800px 0px", threshold: 0.1 }
     );
 
-    const target = observerTarget.current;
-    if (target) observer.observe(target);
+    // After a failure it waits before asking again, and stops after a few: then only retry() asks
+    const wait = nextTryIn(failures);
+    const timer = wait === null ? null : setTimeout(() => {
+      if (observerTarget.current) observer.observe(observerTarget.current);
+    }, wait);
 
-    return () => observer.disconnect();
-  }, [page, hasMore, isLoading, fetchData]);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [page, hasMore, isLoading, failures, fetchData]);
 
   // Reset function to fetch fresh data
   const reset = useCallback(() => {
     setData([]);
-    setPage(1);
-    pageRef.current = 1;
+    setPage(0);
+    pageRef.current = 0;
     setHasMore(true);
     hasMoreRef.current = true;
     setError(null);
+    setFailures(0);
     fetchData(1);
   }, [fetchData]);
+
+  const retry = useCallback(() => fetchData(pageRef.current + 1), [fetchData]);
 
   return {
     data,
@@ -145,6 +160,8 @@ export const useInfiniteScroll = (fetchFunction, limit = 10, initialData = null)
     error,
     observerTarget,
     reset,
+    retry,
+    stopped: nextTryIn(failures) === null, // gave up asking by itself
     page,
     fetchAllRemaining,
   };

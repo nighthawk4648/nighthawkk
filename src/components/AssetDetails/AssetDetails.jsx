@@ -48,8 +48,11 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
   };
 
   // Download handler
-  const handleDownload = () => {
-    if (!assetDetails?.id) return;
+  const handleDownload = async () => {
+    if (!assetDetails?.id || isDownloading) return;
+
+    // The session cookie proves who is downloading; no token goes in the URL
+    const downloadUrl = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/assets/${assetDetails.id}/download`;
 
     // PRO models need a signed-in PRO account; everything else downloads directly
     if (assetDetails?.access_type === "paid" && !isPatron) {
@@ -64,14 +67,19 @@ export default function AssetDetails({ assetDetails, relatedAssets = [] }) {
         setShowModal(true);
         return;
       }
+      // Only a file that is really there uses up the free download (the server never counts a HEAD)
+      setIsDownloading(true);
+      const file = await fetch(downloadUrl, { method: "HEAD" }).catch(() => null);
+      if (!file?.ok) {
+        setIsDownloading(false);
+        showToast("The download didn't start. Please try again in a moment.", "error");
+        return;
+      }
       countFreeDownload(store);
     }
 
     setIsDownloading(true);
     sendAction("download");
-
-    // The session cookie proves who is downloading; no token goes in the URL
-    const downloadUrl = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/assets/${assetDetails.id}/download`;
 
     const a = document.createElement("a");
     a.style.display = "none";

@@ -79,6 +79,7 @@ export default function SupportDesk({ whatsappUrl }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setFeedback({ visible: true, message: "Please fill in your name, email and message.", success: false });
       return;
     }
 

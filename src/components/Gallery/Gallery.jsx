@@ -44,6 +44,8 @@ export const Gallery = ({ initialData = null }) => {
     hasMore,
     error,
     observerTarget,
+    retry,
+    stopped,
   } = useInfiniteScroll(fetchGalleryImages, 12, initialData);
 
   const selectedImage =
@@ -248,7 +250,13 @@ export const Gallery = ({ initialData = null }) => {
         <div
           ref={observerTarget}
           className="h-14 mt-8 flex items-center justify-center"
-        />
+        >
+          {stopped && !isLoading && (
+            <button type="button" onClick={retry} className="text-xs font-mono text-action hover:underline cursor-pointer">
+              Couldn&apos;t load more. Try again
+            </button>
+          )}
+        </div>
       )}
 
       {/* 7. Empty State */}

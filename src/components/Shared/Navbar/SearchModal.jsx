@@ -95,6 +95,7 @@ export default function SearchModal({
   const cached = searchable ? searchCache.get(cacheKey) : undefined;
   const results = !searchable ? null : cached !== undefined ? cached : answer.data;
   const loading = searchable && cached === undefined && answer.key !== cacheKey;
+  const failed = searchable && cached === undefined && !loading && answer.failed;
 
   // Debounced search query using BFF route with AbortController cancellation & module cache
   useEffect(() => {
@@ -121,12 +122,12 @@ export default function SearchModal({
           setAnswer({ key: cacheKey, data });
           setSelectedIndex(-1);
         } else {
-          setAnswer({ key: cacheKey, data: null });
+          setAnswer({ key: cacheKey, data: null, failed: true });
         }
       } catch (err) {
         if (err.name !== "AbortError") {
           console.error("Search fetch error:", err);
-          setAnswer({ key: cacheKey, data: null });
+          setAnswer({ key: cacheKey, data: null, failed: true });
         }
       }
     }, 140);
@@ -188,22 +189,23 @@ export default function SearchModal({
       return;
     }
 
+    // While loading, the list still belongs to the words before
     // 2. If matching subcategory exists, take directly to that subcategory!
-    if (subCategories.length > 0) {
+    if (!loading && subCategories.length > 0) {
       handleSelect(subCategories[0].slug);
       return;
     }
 
     // 3. If matching category exists, take directly to that category!
-    if (categories.length > 0) {
+    if (!loading && categories.length > 0) {
       handleSelect(categories[0].slug);
       return;
     }
 
-    // 4. Default: navigate to catalog search page
+    // 4. Default: search everything, models and textures
     const trimmed = query.trim();
     if (trimmed) {
-      handleSelect(`/sketchup-3d-models-3?search=${encodeURIComponent(trimmed)}`);
+      handleSelect(`/all-assets?search=${encodeURIComponent(trimmed)}`);
     }
   };
 
@@ -497,7 +499,11 @@ export default function SearchModal({
             ) : (
               !loading && (
                 <div className="py-8 text-center text-sm text-fg-secondary">
-                  No models or categories found for &ldquo;{query}&rdquo;
+                  {failed ? (
+                    "The search didn't answer. Press Enter to try the full search."
+                  ) : (
+                    <>No models or categories found for &ldquo;{query}&rdquo;</>
+                  )}
                 </div>
               )
             )
